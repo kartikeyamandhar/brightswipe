@@ -1,0 +1,41 @@
+{
+  "questions": {
+    "remote": {"text": "Are you comfortable working in a hybrid role?", "type": "choice", "choices": ["Yes", "No"]},
+    "portfolio": {"text": "What is your portfolio URL?", "type": "text", "required": false},
+    "availability": {"text": "When are you available to start?", "type": "choice", "choices": ["May", "June", "July"]},
+    "availability_extended": {"text": "When are you available to start?", "type": "choice", "choices": ["May", "June", "July", "August"]},
+    "sponsorship": {"text": "Will you now or in the future require employment visa sponsorship?", "type": "choice", "choices": ["Yes", "No"], "sensitive": "Sponsorship"},
+    "sponsorship_at_start": {"text": "Would you need employer sponsorship to begin this role?", "type": "choice", "choices": ["Yes", "No"], "sensitive": "Sponsorship"},
+    "authorization": {"text": "Are you currently authorized to work in the United States?", "type": "choice", "choices": ["Yes", "No"], "sensitive": "Work authorization"},
+    "demographics": {"text": "Do you wish to self-identify as a veteran?", "type": "choice", "choices": ["Yes", "No", "Prefer not to answer"], "sensitive": "Demographics", "required": false},
+    "project": {"text": "In one or two sentences, describe a software project you are proud of.", "type": "text"},
+    "language": {"text": "Which programming language would you prefer to use in an interview?", "type": "choice", "choices": ["Python", "Java", "JavaScript", "Other"]}
+  },
+  "common_questions": ["remote", "portfolio", "availability", "sponsorship", "authorization", "demographics"],
+  "profile_fields": {
+    "email": "Application email",
+    "name": "Full name",
+    "phone": "Phone number",
+    "school": "College or university",
+    "graduation": "Expected or actual graduation"
+  },
+  "employers": [
+    {
+      "id": "northstar", "name": "Northstar Systems", "active": true, "monogram": "N", "color": "green",
+      "description": "Software for complex logistics and operations.",
+      "jobs": [
+        {"id": "northstar-platform", "title": "Platform Engineering Intern", "location": "Seattle, WA · Hybrid", "kind": "Internship", "open": true, "sponsorship": {"label": "Unknown", "detail": "The sample posting does not specify sponsorship."}, "description": "Help improve the internal platform behind shipment tracking. You’ll build a small service, add observability, and pair with an engineer to ship a reliability improvement. Familiarity with Python, APIs, and version control is helpful.", "form": ["remote", "portfolio", "availability", "authorization", "sponsorship"]},
+        {"id": "northstar-backend", "title": "Backend Software Engineering Intern", "location": "Seattle, WA · Hybrid", "kind": "Internship", "open": true, "sponsorship": {"label": "Stated", "detail": "The sample posting states that sponsorship may be considered for this role."}, "description": "Build APIs that help logistics teams track shipments and resolve delays. You’ll work with a mentor to design a change, write tests, and ship it to a staging environment. Coursework or project experience with a backend language and databases is helpful.", "form": ["remote", "portfolio", "availability_extended", "project", "sponsorship", "authorization", "demographics"]},
+        {"id": "northstar-product", "title": "Associate Software Engineer", "location": "Denver, CO · Hybrid", "kind": "Entry level", "open": true, "sponsorship": {"label": "Unknown", "detail": "The sample posting does not specify sponsorship."}, "description": "Join a small product team building features for logistics coordinators. You’ll pair on code reviews, learn the deployment process, and improve a customer workflow across the frontend and backend.", "form": ["remote", "portfolio", "language", "sponsorship"]}
+      ]
+    },
+    {
+      "id": "harborline", "name": "Harborline Labs", "active": true, "monogram": "H", "color": "blue",
+      "description": "Developer tools for teams that build with data.",
+      "jobs": [
+        {"id": "harborline-fullstack", "title": "Full Stack Engineering Intern", "location": "Austin, TX · Hybrid", "kind": "Internship", "open": true, "sponsorship": {"label": "Unknown", "detail": "The sample posting does not specify sponsorship."}, "description": "Work with a product engineer to build a new workflow in a developer dashboard. You’ll build and test a UI, connect it to an API, and share a short demo at the end of the internship.", "form": ["remote", "portfolio", "availability_extended", "project", "sponsorship_at_start", "authorization"]},
+        {"id": "harborline-software", "title": "Software Engineer, Early Career", "location": "Austin, TX · Hybrid", "kind": "Entry level", "open": true, "sponsorship": {"label": "Known history", "detail": "Simulated employer records indicate past sponsorship. The sample posting does not specify sponsorship for this role."}, "description": "Improve data ingestion workflows in a collaborative engineering team. You’ll work on small backend changes, write tests, and investigate reliability reports as you learn the system.", "form": ["remote", "portfolio", "availability", "language", "sponsorship", "demographics"]}
+      ]
+    }
+  ]
+}

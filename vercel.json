@@ -1,0 +1,14 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "fluid": true,
+  "functions": {
+    "api/index.py": {
+      "includeFiles": "{app.py,accounts.py,workflow.py,cloud_upload.py,cloud_upload.js,magic_link.js,catalog.json,swipe.js,ui.css,.streamlit/config.toml}",
+      "maxDuration": 300
+    }
+  },
+  "rewrites": [
+    { "source": "/(.*)", "destination": "/api/index" }
+  ]
+}
