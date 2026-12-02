@@ -4,7 +4,7 @@
   "fluid": true,
   "functions": {
     "api/index.py": {
-      "includeFiles": "{app.py,accounts.py,workflow.py,cloud_upload.py,cloud_upload.js,magic_link.js,catalog.json,swipe.js,ui.css,.streamlit/config.toml}",
+      "includeFiles": "{*.py,*.js,*.css,*.html,*.json,views/*.py,sample_resumes/*.pdf,.streamlit/config.toml}",
       "maxDuration": 300
     }
   },

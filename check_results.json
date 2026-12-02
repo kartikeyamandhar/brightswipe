@@ -1,0 +1,18 @@
+{
+  "checker": "check-v1",
+  "released": false,
+  "fingerprint": "fafa440321aad6ca5d445fc9e62dd9d967137087f5aecf2773c5601cef699ba9",
+  "blind": [
+    {
+      "date": "2026-12-01",
+      "set": "rewrites_blind_a.json",
+      "author": "a separate agent that never saw the checker",
+      "false": 50,
+      "caught": 48,
+      "honest": 50,
+      "flagged": 44,
+      "honest_rejected": 17,
+      "passed": false
+    }
+  ]
+}

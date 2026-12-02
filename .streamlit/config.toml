@@ -1,9 +1,12 @@
 [theme]
 base = "light"
-primaryColor = "#195B49"
-backgroundColor = "#F5F8F6"
+primaryColor = "#14573F"
+backgroundColor = "#EEF3EF"
 secondaryBackgroundColor = "#FFFFFF"
-textColor = "#13251F"
+textColor = "#0F2A22"
+borderColor = "#C3D2C8"
+showWidgetBorder = true
+baseFontSize = 17
 font = "sans serif"
 
 [browser]

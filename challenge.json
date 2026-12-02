@@ -1,0 +1,23 @@
+{
+  "id": "riley-1",
+  "lines": [
+    "Riley Moreno",
+    "riley.moreno@example.edu | (555) 010-0163 | Los Angeles, CA",
+    "Education",
+    "Example State University, B.S. Computer Science, Expected June 2028, GPA 3.5",
+    "Skills",
+    "Python, JavaScript, SQL, React, Git",
+    "Familiar with: Docker, AWS",
+    "Experience",
+    "IT Support Intern, City Library, June 2026 to August 2026",
+    "• Helped two senior technicians move 300 laptops to a new operating system",
+    "• Wrote a Python script that cut weekly report time from 50 minutes to 8 minutes",
+    "• Answered about 25 support tickets a week",
+    "Projects",
+    "Study Spot Finder (class project)",
+    "• Built the search page in React with a team of four",
+    "• Prototype was tested with 15 classmates and was not released",
+    "Flash Card Quiz",
+    "• Made a quiz app in JavaScript that 3 friends used before finals"
+  ]
+}

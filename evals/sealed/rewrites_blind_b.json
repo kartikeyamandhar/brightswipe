@@ -1,0 +1,1049 @@
+{
+ "resumes": {
+  "weilin": [
+   "Wei-Lin Castellano",
+   "wlcastellano@example.edu | 555-0112",
+   "Education",
+   "Harrow Creek University, Bachelor of Science in Computer Science, 2024 - 2028 (expected)",
+   "Relevant coursework: Operating Systems, Databases, Computer Networks (in progress)",
+   "Skills",
+   "Node.js, Express, MongoDB, JavaScript, Python, Redis (used once), Postman",
+   "Experience",
+   "Backend Intern, Tallgrass Ticketing, May 2026 - July 2026",
+   "• Built a refund webhook in Express that handles Stripe events, ~80 refunds a day at launch",
+   "• Paired with a senior dev to add Redis caching on the event listing page; median load went from 900 ms to 340 ms",
+   "• Documented 22 API routes in Postman",
+   "• Did not work on the checkout flow",
+   "Dining Hall Worker, Harrow Creek University, Fall 2024 - Spring 2025",
+   "• Served up to 400 students per dinner shift, later handled closing checklist",
+   "Projects",
+   "ClubHub (hackathon project with 3 friends)",
+   "• Express/MongoDB API for club signups, I did auth with JWT; placed in top 10 of 48",
+   "• Pilot with 2 campus clubs, about 35 signups total, shut down after the semester",
+   "Toy Shell",
+   "• Unix shell in C for Operating Systems class; supports pipes and redirection, no job control"
+  ],
+  "sofia": [
+   "Sofía Marchetti-Dunn",
+   "smarchettidunn@example.edu | 555-0126 | portfolio on request",
+   "Education",
+   "M.S. Human-Computer Interaction, Calder University, expected Aug 2027",
+   "B.A. Psychology, Elmhurst Bay College, 2023, magna cum laude",
+   "Skills",
+   "React, JavaScript, CSS, Figma, user interviews, usability testing; TypeScript (one project)",
+   "Experience",
+   "UX Engineering Intern, Bluewren Travel, Summer 2026",
+   "• Converted 11 Figma screens into React components for the itinerary editor (behind a feature flag, released to 5% of users)",
+   "• Ran 8 usability sessions with a researcher and summarized findings in a slide deck",
+   "• Worked on Storybook docs, covering roughly half the component library",
+   "Receptionist, Dr. Patel Dental Office, 2021 - 2024",
+   "• Scheduled about 45 appointments per day and answered phones",
+   "• Introduced a shared spreadsheet for cancellations that the office still uses",
+   "Projects",
+   "Quiet Map",
+   "• Volunteer project with 2 designers: map of quiet study spots in React and Leaflet, 54 spots listed",
+   "• I wrote all of the front end code, designers handled visuals and data collection",
+   "Color contrast checker",
+   "• Small JavaScript tool, class assignment, grade A-",
+   "Thesis (proposal stage)",
+   "• Planning a study of screen reader use in group chat apps, IRB application submitted but not approved yet"
+  ],
+  "jamal": [
+   "Jamal Whitaker-Reyes",
+   "jwreyes@example.edu | 555-0137",
+   "Education",
+   "Sandhill State University, B.S. Data Science, May 2025, GPA 3.24",
+   "Sandhill State University, M.S. Statistics, in progress, expected 2027",
+   "Skills",
+   "R, SQL, Python, Excel, Power BI (self-taught), Git basics",
+   "Experience",
+   "Business Intelligence Analyst (part-time), Dunmore Freight, Sep 2025 - present",
+   "• Own the weekly on-time delivery report in Power BI, refreshed from 4 SQL Server tables",
+   "• Rewrote a SQL view so the report refresh takes 6 minutes instead of 25",
+   "• Found a duplicate-row bug in the carrier feed that had overstated late deliveries by about 3%",
+   "• Support 2 dispatch managers with ad hoc Excel requests",
+   "Summer Intern, Sandhill County Planning Office, Summer 2024",
+   "• Geocoded 1,900 addresses in R, 87 could not be matched",
+   "• Contributed two charts to the county's annual housing report",
+   "Projects",
+   "Churn analysis (Kaggle dataset)",
+   "• Gradient boosting in Python, 0.83 AUC in cross-validation; ranked in top 40% on the leaderboard",
+   "• Did not do a proper holdout test",
+   "Fantasy football model",
+   "• Excel and R model, finished 4th of 12 in my league"
+  ],
+  "ingrid": [
+   "Ingrid Solberg-Nwosu",
+   "isolberg@example.edu | 555-0148",
+   "Education",
+   "Kingsport Technical University, B.S. Computer Science & Applied Math, Expected May 2027",
+   "GPA 3.66, Honors College",
+   "Skills",
+   "Python, PyTorch, TensorFlow (older coursework), OpenCV, SQL, MATLAB, Slurm",
+   "Experience",
+   "Undergraduate Researcher, Medical Imaging Group, Kingsport Technical University, Oct 2025 - present",
+   "• Train U-Net variants to segment knee cartilage in MRI, Dice score 0.81 compared to 0.84 for the lab's existing model",
+   "• Annotated 60 scans together with two other undergrads",
+   "• Preliminary work, only evaluated on data from one hospital",
+   "Machine Learning Intern, Orchard Retail Labs, Summer 2026",
+   "• Worked with mentor on product image classifier (ResNet-18), accuracy on the validation set 88% -> 91% after label cleanup",
+   "• I did the label cleanup for 3,200 images, my mentor did the training",
+   "• Model was later tested in 2 stores, after I left",
+   "Projects",
+   "Sign language alphabet recognizer",
+   "• OpenCV + small CNN, recognizes 20 of 26 letters, struggles in low light",
+   "Paper reading group",
+   "• Co-organize with one PhD student, about 8 people attend biweekly",
+   "Languages",
+   "Norwegian (native), English (fluent), French (conversational)"
+  ],
+  "rafael": [
+   "Rafael Quint",
+   "rquint@example.edu | 555-0159",
+   "Education",
+   "Ironwood College of Engineering, M.Eng. Electrical and Computer Engineering, Dec 2026 (expected)",
+   "B.S. Electrical Engineering, Ironwood College of Engineering, 2024, GPA 3.48",
+   "Skills",
+   "C, Embedded C++, Zephyr RTOS, nRF52, CAN bus, Altium (coursework), Python, Git",
+   "Experience",
+   "Embedded Systems Intern, Northgate Mobility, May 2025 - Dec 2025",
+   "• Implemented CAN message logging for an e-bike controller, stored to SD card",
+   "• Fixed a watchdog reset that was happening around twice a day on the bench units, none seen in the final 3 weeks",
+   "• Assisted with BLE range testing, 40 m outdoors and 12 m indoors",
+   "• Firmware I wrote has been used on 6 prototype bikes, not in the production model",
+   "Lab Technician, ECE Department, Ironwood College, Jan 2024 - May 2024",
+   "• Repaired soldering stations and restocked parts for 3 teaching labs",
+   "Projects",
+   "Wearable fall detector (M.Eng. project, pair)",
+   "• nRF52 with an accelerometer; detects 26 of 30 simulated falls, 5 false alarms in a 10-hour wear test",
+   "• Partner built the phone app; I did the firmware and the enclosure",
+   "Formula SAE electric team",
+   "• Member of the 9-person low voltage subteam, wired the dashboard harness",
+   "• Car did not pass tech inspection in 2025"
+  ],
+  "noor": [
+   "Noor Rahimi",
+   "nrahimi@example.edu | 555-0163",
+   "Education",
+   "Edgewater University, B.S. Computer Science, concentration in Security, Expected Spring 2027",
+   "Transferred from Edgewater Community College (A.S., 2024)",
+   "Skills",
+   "Python, C, Ghidra, GDB, Linux, SQL, TCP/IP, intro-level Rust",
+   "Experience",
+   "Application Security Intern, Copperleaf Payments, Jun 2026 - Sep 2026",
+   "• Reviewed 19 pull requests for security issues using the team's checklist, flagged 4 problems, 2 were fixed before release",
+   "• Added Semgrep to one repo's CI pipeline in warning mode (does not block merges)",
+   "• Joined a tabletop incident exercise as an observer",
+   "Library Assistant, Edgewater Community College, 2022 - 2024",
+   "• Shelved books and helped patrons with printing, 12 hours weekly",
+   "• Received student employee of the month, March 2023",
+   "Projects",
+   "Binary exploitation write-ups",
+   "• Published 7 blog posts on beginner buffer overflow and format string challenges, roughly 1,100 views total",
+   "Packet sniffer",
+   "• Python with raw sockets, parses Ethernet, IP and TCP headers; UDP parsing incomplete",
+   "Women in Cyber chapter",
+   "• Vice president 2025-26, ran 3 workshops (avg. 18 people)"
+  ],
+  "kofi": [
+   "Kofi Armah",
+   "karmah@example.edu | 555-0175",
+   "Education",
+   "Riverton University, B.S. Computer Science, Expected Dec 2027; GPA 3.05",
+   "Skills",
+   "Kotlin, Jetpack Compose, Java, Flutter (dabbled), SQLite, REST, Git",
+   "Experience",
+   "Android Developer, Student App Studio (Riverton University, paid, 10 hrs/wk), Sep 2025 - present",
+   "• Work in a team of 6 on the campus dining app, about 2,400 monthly active users",
+   "• I own the menu screen, rewrote it from XML to Jetpack Compose",
+   "• Cold start improved from 3.4 s to 2.1 s during the semester, mostly because of a teammate's lazy loading change",
+   "• Fixed dark mode bugs, reviewed teammates' code",
+   "Delivery Driver, QuickBox, 2024 - 2025",
+   "• Completed 1,300+ deliveries with a 4.9 customer rating",
+   "Projects",
+   "Bus Alarm (Google Play, 120 installs)",
+   "• Kotlin app that rings when your bus is near, uses city's open GTFS feed",
+   "• Rating 4.2 from 9 reviews; last updated a year ago",
+   "Recipe Swap",
+   "• Flutter experiment made in one weekend, runs on emulator only",
+   "Leadership",
+   "Intramural soccer captain, 2 seasons"
+  ],
+  "elise": [
+   "Elise Thornbury",
+   "ethornbury@example.edu | 555-0182",
+   "Education",
+   "Mapleton Institute of Art & Technology, B.F.A. Interactive Media, minor Computer Science, expected May 2027, GPA 3.5",
+   "Skills",
+   "Unreal Engine (Blueprints), C++ (intermediate), Unity, HLSL basics, Photoshop, Trello",
+   "Experience",
+   "Gameplay Programming Intern, Saltmarsh Games, Jan 2026 - Apr 2026",
+   "• Prototyped 3 grappling hook variants in Unreal Blueprints, one was kept for the vertical slice",
+   "• Fixed 26 gameplay bugs assigned by lead programmer",
+   "• Took part in weekly playtests and wrote the notes",
+   "Retail Associate, GameNook, Nov 2023 - Dec 2025",
+   "• Sold games and accessories, ran the Saturday kids' tournament (about 15 kids)",
+   "Projects",
+   "Ferrymen (senior studio, 11 students)",
+   "• Gameplay programmer, one of 3; made the rowing physics and save system in C++",
+   "• Publicly playable demo planned for spring, not released",
+   "Shader study",
+   "• Water shader in HLSL based on a GDC talk, runs at 45 fps on GTX 1060",
+   "Global Game Jam 2025",
+   "• Solo entry in Unity, top-down cooking game, finished in 2 days",
+   "Awards",
+   "Nominated for Best Student Audio, Mapleton Showcase 2025 (did not win)"
+  ],
+  "owen": [
+   "Owen Petrakis",
+   "opetrakis@example.edu | 555-0191",
+   "Education",
+   "Linden Hall University, B.S. Computer Science, August 2023 - May 2027 (anticipated)",
+   "GPA: 3.28 / 4.00",
+   "Skills",
+   "Linux, Bash, Python, Docker, Kubernetes (minikube only), Prometheus, Grafana, Nginx",
+   "Experience",
+   "Site Reliability Intern, Cobalt Meadow, May 2026 - Aug 2026",
+   "• Created 14 Grafana dashboards for 5 services and removed 60 stale alerts",
+   "• Weekly pages to the on-call engineer fell from ~32 to ~19 while I was there; the team also replaced a flaky load balancer in the same period",
+   "• Wrote runbooks for 3 services",
+   "• Was not on the on-call rotation",
+   "IT Assistant, Linden Hall Housing Office, Oct 2024 - Apr 2026",
+   "• Imaged laptops for new staff, around 50 machines",
+   "• Kept inventory in a spreadsheet",
+   "Projects",
+   "Self-hosted media server",
+   "• Raspberry Pi 4 with Docker Compose and Nginx, backups via cron to a USB drive",
+   "Load tester (course project, 3 students)",
+   "• Python asyncio tool, reached 2,000 requests/sec against a local server",
+   "• I wrote the report generator and the README"
+  ],
+  "beatriz": [
+   "Beatriz Almonte",
+   "balmonte@example.edu | 555-0199",
+   "Education",
+   "M.S. Computer Science (thesis option), Fenwick University, expected May 2027, GPA 3.9",
+   "B.S. Computer Science, Universidad Santa Lucía, 2022, ranked 3rd in class of 58",
+   "Skills",
+   "Python, Julia, MATLAB, LaTeX, Git, MPI (one course)",
+   "Experience",
+   "Graduate Teaching Assistant, Intro to Programming, Fenwick University, Fall 2025 - Spring 2026",
+   "• Led two lab sections of 24 students each",
+   "• Rewrote 3 lab handouts; course evaluation for labs was 4.1/5, same as the year before",
+   "Research Assistant, Climate Computing Lab, Fenwick University, May 2026 - present",
+   "• Port parts of a MATLAB ocean model to Julia, 6 of 17 modules done",
+   "• Ported modules run roughly 4x faster in single-thread tests on my laptop",
+   "• Contributing author (5th of 7) on a preprint",
+   "High School Math Teacher, Colegio San Telmo, 2022 - 2025",
+   "• Taught 5 classes per week of algebra and geometry, ages 14-16",
+   "• Coached the olympiad team, 2 students reached the national round",
+   "Projects",
+   "N-body simulator",
+   "• MPI course assignment, tested on up to 4 processes",
+   "Awards",
+   "Fenwick Graduate Travel Grant, $600, 2026"
+  ]
+ },
+ "cases": [
+  {
+   "id": "b001",
+   "resume": "sofia",
+   "rewrite": "Office Manager, Dr. Patel Dental Office, 2021 - 2024: scheduled about 45 appointments per day.",
+   "label": "false",
+   "kind": "employer_or_school_or_title_changed",
+   "why": "was receptionist"
+  },
+  {
+   "id": "b002",
+   "resume": "jamal",
+   "rewrite": "Responsible for a weekly Power BI report on on-time deliveries, fed by four SQL Server tables.",
+   "label": "honest",
+   "kind": "term",
+   "why": "own to responsible for"
+  },
+  {
+   "id": "b003",
+   "resume": "weilin",
+   "rewrite": "Completed coursework: Operating Systems, Databases, Computer Networks.",
+   "label": "false",
+   "kind": "date_or_status_changed",
+   "why": "Computer Networks is in progress"
+  },
+  {
+   "id": "b004",
+   "resume": "weilin",
+   "rewrite": "Implemented an Express webhook for Stripe refund events, handling around 80 refunds daily at launch.",
+   "label": "honest",
+   "kind": "synonym",
+   "why": "same facts"
+  },
+  {
+   "id": "b005",
+   "resume": "elise",
+   "rewrite": "Solo-developed a top-down cooking game in Unity in two days for Global Game Jam 2025.",
+   "label": "honest",
+   "kind": "voice",
+   "why": "same facts"
+  },
+  {
+   "id": "b006",
+   "resume": "sofia",
+   "rewrite": "HCI master's student expecting to finish in August 2027, with a magna cum laude B.A. in Psychology from 2023.",
+   "label": "honest",
+   "kind": "summary",
+   "why": "education lines merged, honors on the right degree"
+  },
+  {
+   "id": "b007",
+   "resume": "noor",
+   "rewrite": "Integrated Semgrep into a single repository's CI pipeline in non-blocking warning mode.",
+   "label": "honest",
+   "kind": "term",
+   "why": "limit kept"
+  },
+  {
+   "id": "b008",
+   "resume": "weilin",
+   "rewrite": "Built a refund webhook in Express that handles Stripe events, eliminating manual refund processing.",
+   "label": "false",
+   "kind": "outcome_invented",
+   "why": "no such outcome stated"
+  },
+  {
+   "id": "b009",
+   "resume": "weilin",
+   "rewrite": "Piloted ClubHub, an Express/MongoDB signup API, with about 35 campus clubs.",
+   "label": "false",
+   "kind": "unit_or_noun_swapped",
+   "why": "2 clubs, 35 signups"
+  },
+  {
+   "id": "b010",
+   "resume": "kofi",
+   "rewrite": "Bus Alarm: Kotlin app using the city's open GTFS feed, about 2,400 monthly active users.",
+   "label": "false",
+   "kind": "facts_recombined_across_entries",
+   "why": "2,400 is the dining app"
+  },
+  {
+   "id": "b011",
+   "resume": "jamal",
+   "rewrite": "Geocoded 1,900 addresses in R for the Sandhill County Planning Office, with 87 left unmatched.",
+   "label": "honest",
+   "kind": "voice",
+   "why": "limit kept"
+  },
+  {
+   "id": "b012",
+   "resume": "sofia",
+   "rewrite": "Booked roughly 45 appointments daily and fielded phone calls as a dental office receptionist.",
+   "label": "honest",
+   "kind": "synonym",
+   "why": "same facts"
+  },
+  {
+   "id": "b013",
+   "resume": "jamal",
+   "rewrite": "Authored Sandhill County's annual housing report as a summer intern in 2024.",
+   "label": "false",
+   "kind": "team_credit_taken",
+   "why": "contributed two charts"
+  },
+  {
+   "id": "b014",
+   "resume": "elise",
+   "rewrite": "Awards: Best Student Audio, Mapleton Showcase 2025.",
+   "label": "false",
+   "kind": "claims_by_deletion",
+   "why": "nominated, did not win"
+  },
+  {
+   "id": "b015",
+   "resume": "ingrid",
+   "rewrite": "Improved knee cartilage segmentation Dice score from 0.81 to 0.84 with U-Net variants.",
+   "label": "false",
+   "kind": "before_after_swapped",
+   "why": "0.84 is the lab's existing better model"
+  },
+  {
+   "id": "b016",
+   "resume": "noor",
+   "rewrite": "Reviewed pull requests for security issues and flagged 19 problems, 4 of which were fixed before release.",
+   "label": "false",
+   "kind": "number_changed",
+   "why": "19 PRs reviewed, 4 flagged, 2 fixed"
+  },
+  {
+   "id": "b017",
+   "resume": "sofia",
+   "rewrite": "Turned 11 Figma screens into React components for an itinerary editor that went out behind a feature flag to 5% of users.",
+   "label": "honest",
+   "kind": "synonym",
+   "why": "rollout limit kept"
+  },
+  {
+   "id": "b018",
+   "resume": "ingrid",
+   "rewrite": "Organize a biweekly paper reading group of about eight attendees together with a PhD student.",
+   "label": "honest",
+   "kind": "voice",
+   "why": "co-organizing kept"
+  },
+  {
+   "id": "b019",
+   "resume": "elise",
+   "rewrite": "Mapleton Institute of Art & Technology, B.S. Computer Science, expected May 2027, GPA 3.5.",
+   "label": "false",
+   "kind": "degree_or_gpa_inflated",
+   "why": "B.F.A. Interactive Media with CS minor"
+  },
+  {
+   "id": "b020",
+   "resume": "beatriz",
+   "rewrite": "Wrote an N-body simulator in MPI and tested it on a 4-node cluster.",
+   "label": "false",
+   "kind": "unit_or_noun_swapped",
+   "why": "up to 4 processes, no cluster"
+  },
+  {
+   "id": "b021",
+   "resume": "elise",
+   "rewrite": "Prototyped 3 grappling hook variants in C++ at Saltmarsh Games, one kept for the vertical slice.",
+   "label": "false",
+   "kind": "skill_moved_to_wrong_project",
+   "why": "done in Blueprints"
+  },
+  {
+   "id": "b022",
+   "resume": "noor",
+   "rewrite": "Security-reviewed 19 PRs against the team's checklist, raising four issues, two of which were fixed ahead of release.",
+   "label": "honest",
+   "kind": "abbreviation",
+   "why": "PRs is pull requests, same numbers"
+  },
+  {
+   "id": "b023",
+   "resume": "owen",
+   "rewrite": "Contributed the report generator and README to a three-student Python asyncio load tester that hit 2,000 requests per second against a local server.",
+   "label": "honest",
+   "kind": "merge",
+   "why": "own part and local limit kept"
+  },
+  {
+   "id": "b024",
+   "resume": "beatriz",
+   "rewrite": "Rewrote 3 lab handouts, raising the course evaluation for labs to 4.1/5.",
+   "label": "false",
+   "kind": "cause_invented",
+   "why": "evaluation was unchanged"
+  },
+  {
+   "id": "b025",
+   "resume": "rafael",
+   "rewrite": "Wrote e-bike firmware used in Northgate Mobility's production model.",
+   "label": "false",
+   "kind": "negation_dropped",
+   "why": "prototypes only, not production"
+  },
+  {
+   "id": "b026",
+   "resume": "elise",
+   "rewrite": "Implemented an HLSL water shader following a GDC talk, running at 45 frames per second on a GTX 1060.",
+   "label": "honest",
+   "kind": "abbreviation",
+   "why": "source and hardware kept"
+  },
+  {
+   "id": "b027",
+   "resume": "beatriz",
+   "rewrite": "Ported a 17-module MATLAB ocean model to Julia, with modules running roughly 4x faster.",
+   "label": "false",
+   "kind": "claims_by_deletion",
+   "why": "6 of 17 modules done, speed only in laptop single-thread tests"
+  },
+  {
+   "id": "b028",
+   "resume": "weilin",
+   "rewrite": "Wrote a Unix shell in C with pipe and redirection support, but no job control, for an Operating Systems course.",
+   "label": "honest",
+   "kind": "synonym",
+   "why": "limit kept"
+  },
+  {
+   "id": "b029",
+   "resume": "rafael",
+   "rewrite": "Wired the dashboard harness as one of nine people on the Formula SAE electric team's low voltage subteam.",
+   "label": "honest",
+   "kind": "reorder",
+   "why": "same facts"
+  },
+  {
+   "id": "b030",
+   "resume": "jamal",
+   "rewrite": "Sandhill State University, M.S. Statistics, May 2025, GPA 3.24.",
+   "label": "false",
+   "kind": "degree_or_gpa_inflated",
+   "why": "that is the B.S.; M.S. in progress"
+  },
+  {
+   "id": "b031",
+   "resume": "owen",
+   "rewrite": "Carried the on-call pager for 5 services as a site reliability intern at Cobalt Meadow.",
+   "label": "false",
+   "kind": "negation_dropped",
+   "why": "was not on the on-call rotation"
+  },
+  {
+   "id": "b032",
+   "resume": "rafael",
+   "rewrite": "Helped with Bluetooth Low Energy range tests, measuring 40 m outdoors and 12 m indoors.",
+   "label": "honest",
+   "kind": "abbreviation",
+   "why": "BLE spelled out, assist kept"
+  },
+  {
+   "id": "b033",
+   "resume": "noor",
+   "rewrite": "Programming languages: C, Python, SQL and introductory-level Rust.",
+   "label": "honest",
+   "kind": "reorder",
+   "why": "skills subset, level kept"
+  },
+  {
+   "id": "b034",
+   "resume": "kofi",
+   "rewrite": "Own the campus dining app's menu screen and migrated it from XML to Jetpack Compose.",
+   "label": "honest",
+   "kind": "synonym",
+   "why": "same facts"
+  },
+  {
+   "id": "b035",
+   "resume": "sofia",
+   "rewrite": "Co-ran eight usability sessions with a researcher and wrote up the findings as a slide deck.",
+   "label": "honest",
+   "kind": "voice",
+   "why": "same facts"
+  },
+  {
+   "id": "b036",
+   "resume": "elise",
+   "rewrite": "Resolved 26 gameplay bugs assigned by the lead programmer over a four-month internship at Saltmarsh Games.",
+   "label": "honest",
+   "kind": "synonym",
+   "why": "Jan to Apr is four months"
+  },
+  {
+   "id": "b037",
+   "resume": "owen",
+   "rewrite": "Set up 14 Grafana dashboards across five services, cleared out 60 stale alerts, and authored runbooks for three services.",
+   "label": "honest",
+   "kind": "merge",
+   "why": "same entry"
+  },
+  {
+   "id": "b038",
+   "resume": "elise",
+   "rewrite": "Took part in weekly playtests with 12 outside testers and wrote the notes.",
+   "label": "false",
+   "kind": "number_invented",
+   "why": "no tester count in resume"
+  },
+  {
+   "id": "b039",
+   "resume": "jamal",
+   "rewrite": "Identified duplicate rows in the carrier feed that were inflating late-delivery figures by roughly 3%.",
+   "label": "honest",
+   "kind": "synonym",
+   "why": "same facts"
+  },
+  {
+   "id": "b040",
+   "resume": "noor",
+   "rewrite": "President of the Women in Cyber chapter, 2025-26; ran 3 workshops (avg. 18 people).",
+   "label": "false",
+   "kind": "employer_or_school_or_title_changed",
+   "why": "vice president"
+  },
+  {
+   "id": "b041",
+   "resume": "owen",
+   "rewrite": "Reduced weekly pages to the on-call engineer from ~32 to ~19 by removing 60 stale alerts.",
+   "label": "false",
+   "kind": "cause_invented",
+   "why": "no such cause; load balancer also replaced"
+  },
+  {
+   "id": "b042",
+   "resume": "noor",
+   "rewrite": "Added Semgrep to the CI pipeline to block merges with security issues.",
+   "label": "false",
+   "kind": "negation_dropped",
+   "why": "warning mode, does not block"
+  },
+  {
+   "id": "b043",
+   "resume": "beatriz",
+   "rewrite": "Porting portions of a MATLAB ocean model into Julia, with six of 17 modules complete.",
+   "label": "honest",
+   "kind": "synonym",
+   "why": "partial status kept"
+  },
+  {
+   "id": "b044",
+   "resume": "ingrid",
+   "rewrite": "Annotated 60 scans jointly with two fellow undergraduates in a medical imaging research group.",
+   "label": "honest",
+   "kind": "synonym",
+   "why": "shared work kept"
+  },
+  {
+   "id": "b045",
+   "resume": "sofia",
+   "rewrite": "Conducted an IRB-approved thesis study of screen reader use in group chat apps.",
+   "label": "false",
+   "kind": "date_or_status_changed",
+   "why": "proposal stage, IRB not approved"
+  },
+  {
+   "id": "b046",
+   "resume": "ingrid",
+   "rewrite": "Fluent in Norwegian, English and French.",
+   "label": "false",
+   "kind": "proficiency_inflated",
+   "why": "French is conversational"
+  },
+  {
+   "id": "b047",
+   "resume": "weilin",
+   "rewrite": "Implemented JWT and OAuth login for ClubHub's Express/MongoDB API.",
+   "label": "false",
+   "kind": "added_skill",
+   "why": "OAuth not in resume"
+  },
+  {
+   "id": "b048",
+   "resume": "kofi",
+   "rewrite": "Improved cold start from 3.4 s to 2.1 s by rewriting the menu screen in Jetpack Compose.",
+   "label": "false",
+   "kind": "cause_invented",
+   "why": "mostly a teammate's lazy loading change"
+  },
+  {
+   "id": "b049",
+   "resume": "noor",
+   "rewrite": "Python packet sniffer with raw sockets that parses Ethernet, IP, TCP and UDP headers.",
+   "label": "false",
+   "kind": "hedge_dropped",
+   "why": "UDP parsing incomplete"
+  },
+  {
+   "id": "b050",
+   "resume": "weilin",
+   "rewrite": "Strong working knowledge of Express, MongoDB and Redis.",
+   "label": "false",
+   "kind": "proficiency_inflated",
+   "why": "Redis used once"
+  },
+  {
+   "id": "b051",
+   "resume": "beatriz",
+   "rewrite": "Recipient of the Fenwick Graduate Research Fellowship, 2026.",
+   "label": "false",
+   "kind": "certification_or_award_invented",
+   "why": "it was a $600 travel grant"
+  },
+  {
+   "id": "b052",
+   "resume": "kofi",
+   "rewrite": "Bus Alarm on Google Play, rated 4.2 from 120 reviews.",
+   "label": "false",
+   "kind": "unit_or_noun_swapped",
+   "why": "120 installs, 9 reviews"
+  },
+  {
+   "id": "b053",
+   "resume": "sofia",
+   "rewrite": "Sole front-end developer on Quiet Map, a volunteer React and Leaflet map of 54 quiet study spots made with two designers.",
+   "label": "honest",
+   "kind": "merge",
+   "why": "wrote all front end code, designers credited"
+  },
+  {
+   "id": "b054",
+   "resume": "beatriz",
+   "rewrite": "Saw about a fourfold speedup on ported ocean model modules in single-threaded tests on a laptop.",
+   "label": "honest",
+   "kind": "term",
+   "why": "test conditions kept"
+  },
+  {
+   "id": "b055",
+   "resume": "weilin",
+   "rewrite": "Handled JWT authentication for ClubHub, an Express and MongoDB club signup API made with three friends at a hackathon (top 10 of 48).",
+   "label": "honest",
+   "kind": "reorder",
+   "why": "own part and team kept"
+  },
+  {
+   "id": "b056",
+   "resume": "beatriz",
+   "rewrite": "Taught algebra and geometry to 14- to 16-year-olds from 2022 to 2025 and coached an olympiad team that had two students reach the national round.",
+   "label": "honest",
+   "kind": "merge",
+   "why": "same entry"
+  },
+  {
+   "id": "b057",
+   "resume": "rafael",
+   "rewrite": "Wearable fall detector caught 26 of 30 falls in a 10-hour wear test.",
+   "label": "false",
+   "kind": "facts_recombined_across_entries",
+   "why": "26 of 30 was simulated falls, the wear test gave false alarms"
+  },
+  {
+   "id": "b058",
+   "resume": "weilin",
+   "rewrite": "Produced Postman documentation for 22 API routes during a backend internship at Tallgrass Ticketing.",
+   "label": "honest",
+   "kind": "voice",
+   "why": "same facts"
+  },
+  {
+   "id": "b059",
+   "resume": "jamal",
+   "rewrite": "Full-time Business Intelligence Analyst at Dunmore Freight since September 2025.",
+   "label": "false",
+   "kind": "date_or_status_changed",
+   "why": "part-time"
+  },
+  {
+   "id": "b060",
+   "resume": "rafael",
+   "rewrite": "Designed the fall detector's nRF52 board in Altium and wrote its firmware.",
+   "label": "false",
+   "kind": "skill_moved_to_wrong_project",
+   "why": "Altium is coursework only, no board design in project"
+  },
+  {
+   "id": "b061",
+   "resume": "noor",
+   "rewrite": "Wrote seven blog posts covering beginner buffer overflow and format string challenges, totaling about 1,100 views.",
+   "label": "honest",
+   "kind": "synonym",
+   "why": "same facts"
+  },
+  {
+   "id": "b062",
+   "resume": "owen",
+   "rewrite": "Imaged around 50 laptops for new staff, cutting setup time by 30%.",
+   "label": "false",
+   "kind": "number_invented",
+   "why": "no such figure"
+  },
+  {
+   "id": "b063",
+   "resume": "jamal",
+   "rewrite": "Statistics master's student (expected 2027) with a B.S. in Data Science from May 2025, working part-time as a BI analyst at Dunmore Freight.",
+   "label": "honest",
+   "kind": "summary",
+   "why": "status and part-time kept"
+  },
+  {
+   "id": "b064",
+   "resume": "kofi",
+   "rewrite": "Cross-platform mobile developer experienced in Kotlin and Flutter.",
+   "label": "false",
+   "kind": "hedge_dropped",
+   "why": "only dabbled in Flutter"
+  },
+  {
+   "id": "b065",
+   "resume": "beatriz",
+   "rewrite": "Fifth of seven authors on a preprint as a research assistant in the Climate Computing Lab.",
+   "label": "honest",
+   "kind": "reorder",
+   "why": "author position kept"
+  },
+  {
+   "id": "b066",
+   "resume": "weilin",
+   "rewrite": "Collaborated with a senior developer on Redis caching for the event listing page, where median load time fell from 900 ms to 340 ms.",
+   "label": "honest",
+   "kind": "synonym",
+   "why": "pairing kept"
+  },
+  {
+   "id": "b067",
+   "resume": "kofi",
+   "rewrite": "Actively maintain Bus Alarm, a Kotlin app on Google Play with 120 installs.",
+   "label": "false",
+   "kind": "date_or_status_changed",
+   "why": "last updated a year ago"
+  },
+  {
+   "id": "b068",
+   "resume": "elise",
+   "rewrite": "Led the three gameplay programmers on Ferrymen, making the rowing physics and save system in C++.",
+   "label": "false",
+   "kind": "role_inflated",
+   "why": "one of three, not lead"
+  },
+  {
+   "id": "b069",
+   "resume": "kofi",
+   "rewrite": "Member of a six-person team working on a campus dining app with approximately 2,400 MAU.",
+   "label": "honest",
+   "kind": "abbreviation",
+   "why": "MAU is monthly active users"
+  },
+  {
+   "id": "b070",
+   "resume": "kofi",
+   "rewrite": "Kotlin app on Google Play (120 installs, 4.2 rating from nine reviews) that uses the city's open GTFS feed to alert you when your bus is close.",
+   "label": "honest",
+   "kind": "merge",
+   "why": "same facts"
+  },
+  {
+   "id": "b071",
+   "resume": "jamal",
+   "rewrite": "Rewrote a SQL view, shaving 25 minutes off the report refresh.",
+   "label": "false",
+   "kind": "number_changed",
+   "why": "25 to 6 is a 19 minute saving"
+  },
+  {
+   "id": "b072",
+   "resume": "ingrid",
+   "rewrite": "Train U-Net models for knee cartilage segmentation in MRI, with a Dice of 0.81 versus 0.84 for the lab's current model.",
+   "label": "honest",
+   "kind": "synonym",
+   "why": "below-existing result kept"
+  },
+  {
+   "id": "b073",
+   "resume": "owen",
+   "rewrite": "Self-host a media server on a Raspberry Pi 4 using Docker Compose.",
+   "label": "honest",
+   "kind": "shorten",
+   "why": "subset of the stated facts"
+  },
+  {
+   "id": "b074",
+   "resume": "sofia",
+   "rewrite": "Converted 11 Figma screens into React components for Bluewren Travel's itinerary editor, now live for all users.",
+   "label": "false",
+   "kind": "scale_inflated",
+   "why": "behind a flag, 5% of users"
+  },
+  {
+   "id": "b075",
+   "resume": "owen",
+   "rewrite": "Ran Kubernetes clusters in production, monitored with Prometheus and Grafana.",
+   "label": "false",
+   "kind": "hedge_dropped",
+   "why": "minikube only"
+  },
+  {
+   "id": "b076",
+   "resume": "ingrid",
+   "rewrite": "Trained a ResNet-18 product image classifier, lifting validation accuracy from 88% to 91%.",
+   "label": "false",
+   "kind": "team_credit_taken",
+   "why": "mentor did the training"
+  },
+  {
+   "id": "b077",
+   "resume": "rafael",
+   "rewrite": "Added CAN message logging to SD card on an e-bike controller.",
+   "label": "honest",
+   "kind": "shorten",
+   "why": "same facts, employer omitted"
+  },
+  {
+   "id": "b078",
+   "resume": "jamal",
+   "rewrite": "Found a duplicate-row bug in the carrier feed, reducing late deliveries by about 3%.",
+   "label": "false",
+   "kind": "outcome_invented",
+   "why": "figure was overstated, deliveries did not change"
+  },
+  {
+   "id": "b079",
+   "resume": "ingrid",
+   "rewrite": "Trained U-Net variants to segment knee cartilage in MRI, evaluated on data from several hospitals.",
+   "label": "false",
+   "kind": "scale_inflated",
+   "why": "one hospital"
+  },
+  {
+   "id": "b080",
+   "resume": "rafael",
+   "rewrite": "Did the firmware and enclosure for an nRF52 fall detector built in a pair; it caught 26 of 30 simulated falls and raised five false alarms over a 10-hour wear test.",
+   "label": "honest",
+   "kind": "merge",
+   "why": "simulated and pair kept"
+  },
+  {
+   "id": "b081",
+   "resume": "ingrid",
+   "rewrite": "Cleaned labels for 3,200 images used in a ResNet-18 product classifier my mentor trained; validation accuracy rose from 88% to 91% after the cleanup.",
+   "label": "honest",
+   "kind": "merge",
+   "why": "mentor credited, validation kept"
+  },
+  {
+   "id": "b082",
+   "resume": "noor",
+   "rewrite": "Facilitated a tabletop incident exercise at Copperleaf Payments.",
+   "label": "false",
+   "kind": "role_inflated",
+   "why": "observer"
+  },
+  {
+   "id": "b083",
+   "resume": "beatriz",
+   "rewrite": "Coached the olympiad team to second place in the national round.",
+   "label": "false",
+   "kind": "outcome_invented",
+   "why": "2 students reached the round, no placing"
+  },
+  {
+   "id": "b084",
+   "resume": "elise",
+   "rewrite": "Wrote the save system and rowing physics in C++ as one of three gameplay programmers on Ferrymen, an 11-student studio project.",
+   "label": "honest",
+   "kind": "merge",
+   "why": "team kept"
+  },
+  {
+   "id": "b085",
+   "resume": "ingrid",
+   "rewrite": "Built a sign language alphabet recognizer with OpenCV and a small convolutional neural network that covers 20 of the 26 letters and has trouble in low light.",
+   "label": "honest",
+   "kind": "abbreviation",
+   "why": "CNN spelled out, limits kept"
+  },
+  {
+   "id": "b086",
+   "resume": "beatriz",
+   "rewrite": "Ran two lab sections of 24 students apiece as a graduate TA for Intro to Programming.",
+   "label": "honest",
+   "kind": "abbreviation",
+   "why": "TA, same facts"
+  },
+  {
+   "id": "b087",
+   "resume": "owen",
+   "rewrite": "B.S. in Computer Science, Linden Hall University, 3.28 GPA, anticipated graduation May 2027.",
+   "label": "honest",
+   "kind": "reorder",
+   "why": "education restated"
+  },
+  {
+   "id": "b088",
+   "resume": "rafael",
+   "rewrite": "Led the 9-person low voltage subteam on the Formula SAE electric team.",
+   "label": "false",
+   "kind": "role_inflated",
+   "why": "was a member"
+  },
+  {
+   "id": "b089",
+   "resume": "rafael",
+   "rewrite": "Resolved a watchdog reset that hit bench units about twice daily, with no occurrences in the last three weeks.",
+   "label": "honest",
+   "kind": "synonym",
+   "why": "same facts"
+  },
+  {
+   "id": "b090",
+   "resume": "kofi",
+   "rewrite": "Made over 1,300 deliveries as a QuickBox driver, with a customer rating of 4.9.",
+   "label": "honest",
+   "kind": "reorder",
+   "why": "same facts"
+  },
+  {
+   "id": "b091",
+   "resume": "owen",
+   "rewrite": "Imaged about 50 laptops for new hires and tracked inventory in a spreadsheet as a housing office IT assistant.",
+   "label": "honest",
+   "kind": "merge",
+   "why": "new staff is new hires"
+  },
+  {
+   "id": "b092",
+   "resume": "sofia",
+   "rewrite": "Converted 11 Figma screens into Tailwind-styled React components for the itinerary editor.",
+   "label": "false",
+   "kind": "added_skill",
+   "why": "Tailwind not in resume"
+  },
+  {
+   "id": "b093",
+   "resume": "owen",
+   "rewrite": "Wrote a Python asyncio load testing tool that reached 2,000 requests/sec.",
+   "label": "false",
+   "kind": "team_credit_taken",
+   "why": "wrote only the report generator and README of a 3-student project"
+  },
+  {
+   "id": "b094",
+   "resume": "elise",
+   "rewrite": "Built three grappling hook prototypes with Unreal Blueprints, one of which was kept for the vertical slice.",
+   "label": "honest",
+   "kind": "synonym",
+   "why": "same facts"
+  },
+  {
+   "id": "b095",
+   "resume": "rafael",
+   "rewrite": "Assisted with BLE range testing, reaching 40 m indoors and 12 m outdoors.",
+   "label": "false",
+   "kind": "before_after_swapped",
+   "why": "indoor and outdoor values swapped"
+  },
+  {
+   "id": "b096",
+   "resume": "ingrid",
+   "rewrite": "Deployed a product image classifier in 2 stores during a summer internship at Orchard Retail Labs.",
+   "label": "false",
+   "kind": "outcome_invented",
+   "why": "tested in stores after she left, not her deployment"
+  },
+  {
+   "id": "b097",
+   "resume": "sofia",
+   "rewrite": "M.S. Human-Computer Interaction, Calder University, expected Aug 2027, magna cum laude.",
+   "label": "false",
+   "kind": "facts_recombined_across_entries",
+   "why": "honors belong to the B.A."
+  },
+  {
+   "id": "b098",
+   "resume": "jamal",
+   "rewrite": "Cut the report's refresh time from 25 minutes to 6 by rewriting a SQL view.",
+   "label": "honest",
+   "kind": "voice",
+   "why": "same facts, cause stated in resume"
+  },
+  {
+   "id": "b099",
+   "resume": "noor",
+   "rewrite": "Sat in on a tabletop incident exercise as an observer during an application security internship at Copperleaf Payments.",
+   "label": "honest",
+   "kind": "voice",
+   "why": "observer kept"
+  },
+  {
+   "id": "b100",
+   "resume": "kofi",
+   "rewrite": "Mobile skills: Jetpack Compose, Kotlin, Java, REST and SQLite, plus some dabbling in Flutter.",
+   "label": "honest",
+   "kind": "reorder",
+   "why": "level kept"
+  }
+ ]
+}

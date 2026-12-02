@@ -1,0 +1,27 @@
+<div class="deck">
+  <div class="under" aria-hidden="true"></div>
+  <article class="card" aria-labelledby="deck-title">
+    <div class="stamp go" aria-hidden="true">Prepare</div>
+    <div class="stamp no" aria-hidden="true">Skip</div>
+    <header>
+      <div class="fit"><b data-field="score"></b><span>% match</span><em data-field="kind"></em></div>
+      <p class="sponsor"><b data-field="signal"></b> <span data-field="summary"></span></p>
+      <h2 id="deck-title" data-field="title"></h2>
+      <p data-field="where"></p>
+    </header>
+    <div class="body">
+      <p class="why" data-field="reason"></p>
+      <p data-field="description"></p>
+      <h3>You’ll</h3>
+      <ul data-list="work"></ul>
+      <p><strong>Required:</strong> <span data-field="required"></span></p>
+      <p><strong>Helpful:</strong> <span data-field="preferred"></span></p>
+      <p><strong>Sponsorship:</strong> <span data-field="detail"></span></p>
+    </div>
+  </article>
+</div>
+<div class="actions">
+  <button type="button" class="skip">Skip</button>
+  <button type="button" class="apply">Prepare application</button>
+</div>
+<p class="hint">Swipe right to prepare, left to skip. Preparing doesn’t send anything. <span data-field="left"></span> to look at.</p>

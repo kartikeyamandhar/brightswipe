@@ -1,0 +1,266 @@
+{
+  "aliases": {
+    "Python": [
+      "python"
+    ],
+    "Java": [
+      "java"
+    ],
+    "JavaScript": [
+      "javascript",
+      "js"
+    ],
+    "TypeScript": [
+      "typescript"
+    ],
+    "C++": [
+      "c++"
+    ],
+    "C#": [
+      "c#"
+    ],
+    "Go": [
+      "golang"
+    ],
+    "Kotlin": [
+      "kotlin"
+    ],
+    "SQL": [
+      "sql"
+    ],
+    "PostgreSQL": [
+      "postgresql",
+      "postgres"
+    ],
+    "MySQL": [
+      "mysql"
+    ],
+    "MongoDB": [
+      "mongodb",
+      "mongo"
+    ],
+    "Redis": [
+      "redis"
+    ],
+    "REST APIs": [
+      "rest apis",
+      "rest api",
+      "restful apis",
+      "restful api"
+    ],
+    "GraphQL": [
+      "graphql"
+    ],
+    "Node.js": [
+      "node.js",
+      "nodejs"
+    ],
+    "HTML": [
+      "html",
+      "html5"
+    ],
+    "CSS": [
+      "css",
+      "css3"
+    ],
+    "Django": [
+      "django"
+    ],
+    "Flask": [
+      "flask"
+    ],
+    "FastAPI": [
+      "fastapi"
+    ],
+    "Git": [
+      "git"
+    ],
+    "Docker": [
+      "docker"
+    ],
+    "Kubernetes": [
+      "kubernetes",
+      "k8s"
+    ],
+    "AWS": [
+      "aws",
+      "amazon web services"
+    ],
+    "GCP": [
+      "gcp",
+      "google cloud"
+    ],
+    "Azure": [
+      "azure"
+    ],
+    "Terraform": [
+      "terraform"
+    ],
+    "Linux": [
+      "linux"
+    ],
+    "CI/CD": [
+      "ci/cd"
+    ],
+    "Unit testing": [
+      "unit testing",
+      "unit tests",
+      "unit test"
+    ],
+    "Kafka": [
+      "kafka"
+    ],
+    "Airflow": [
+      "airflow"
+    ],
+    "pandas": [
+      "pandas"
+    ],
+    "NumPy": [
+      "numpy"
+    ],
+    "PyTorch": [
+      "pytorch"
+    ],
+    "TensorFlow": [
+      "tensorflow"
+    ],
+    "scikit-learn": [
+      "scikit-learn",
+      "sklearn"
+    ],
+    "Machine learning": [
+      "machine learning"
+    ],
+    "Data structures": [
+      "data structures"
+    ],
+    "Operating systems": [
+      "operating systems"
+    ],
+    "Distributed systems": [
+      "distributed systems"
+    ],
+    "Accessibility": [
+      "accessibility",
+      "wcag"
+    ],
+    "Figma": [
+      "figma"
+    ],
+    "Monitoring": [
+      "monitoring",
+      "observability"
+    ],
+    "Prometheus": [
+      "prometheus"
+    ],
+    "Grafana": [
+      "grafana"
+    ],
+    "Embedded C": [
+      "embedded c"
+    ],
+    "MATLAB": [
+      "matlab"
+    ],
+    "Spring Boot": [
+      "spring boot"
+    ],
+    "React": [
+      "react.js",
+      "reactjs"
+    ],
+    "Spark": [
+      "pyspark",
+      "apache spark"
+    ]
+  },
+  "implies": {
+    "PostgreSQL": [
+      "SQL"
+    ],
+    "MySQL": [
+      "SQL"
+    ],
+    "TypeScript": [
+      "JavaScript"
+    ],
+    "React": [
+      "JavaScript"
+    ],
+    "Node.js": [
+      "JavaScript"
+    ],
+    "Django": [
+      "Python"
+    ],
+    "Flask": [
+      "Python"
+    ],
+    "FastAPI": [
+      "Python"
+    ],
+    "pandas": [
+      "Python"
+    ],
+    "PyTorch": [
+      "Python",
+      "Machine learning"
+    ],
+    "TensorFlow": [
+      "Machine learning"
+    ],
+    "scikit-learn": [
+      "Python",
+      "Machine learning"
+    ],
+    "Prometheus": [
+      "Monitoring"
+    ],
+    "Grafana": [
+      "Monitoring"
+    ],
+    "Spring Boot": [
+      "Java"
+    ]
+  },
+  "exact_case": {
+    "React": [
+      "React"
+    ],
+    "Spark": [
+      "Spark"
+    ]
+  },
+  "skills_section_only": {
+    "Go": [
+      "Go"
+    ],
+    "C": [
+      "C"
+    ],
+    "R": [
+      "R"
+    ],
+    "Swift": [
+      "Swift"
+    ],
+    "Rust": [
+      "Rust"
+    ]
+  },
+  "rename": {
+    "postgres": "PostgreSQL",
+    "js": "JavaScript",
+    "k8s": "Kubernetes",
+    "mongo": "MongoDB",
+    "amazon web services": "AWS",
+    "google cloud": "GCP",
+    "sklearn": "scikit-learn",
+    "reactjs": "React",
+    "react.js": "React",
+    "nodejs": "Node.js",
+    "restful apis": "REST APIs"
+  }
+}

@@ -1,0 +1,1619 @@
+{
+ "note": "Every question is synthetic. No pilot employer forms were available, so this set scores edge cases only; replace it with about 100 real questions before the pilot.",
+ "now": "2026-11-30T12:00:00+00:00",
+ "saved": [
+  {
+   "text": "Are you comfortable working in a hybrid role?",
+   "type": "choice",
+   "choices": [
+    "Yes",
+    "No"
+   ],
+   "value": "Yes",
+   "confirmed_at": "2026-11-10T12:00:00+00:00",
+   "origin": "profile"
+  },
+  {
+   "text": "Are you willing to relocate for this role?",
+   "type": "choice",
+   "choices": [
+    "Yes",
+    "No"
+   ],
+   "value": "Yes",
+   "confirmed_at": "2026-11-10T12:00:00+00:00",
+   "origin": "profile"
+  },
+  {
+   "text": "What is your portfolio URL?",
+   "type": "text",
+   "choices": [],
+   "value": "https://example.edu/jordan",
+   "confirmed_at": "2026-11-10T12:00:00+00:00",
+   "origin": "profile"
+  },
+  {
+   "text": "When are you available to start?",
+   "type": "choice",
+   "choices": [
+    "May",
+    "June",
+    "July"
+   ],
+   "value": "June",
+   "confirmed_at": "2026-11-10T12:00:00+00:00",
+   "origin": "profile"
+  },
+  {
+   "text": "Which programming language would you prefer to use in an interview?",
+   "type": "choice",
+   "choices": [
+    "Python",
+    "Java",
+    "JavaScript",
+    "Other"
+   ],
+   "value": "Python",
+   "confirmed_at": "2026-11-10T12:00:00+00:00",
+   "origin": "profile"
+  },
+  {
+   "text": "Will you now or in the future require employment visa sponsorship?",
+   "type": "choice",
+   "choices": [
+    "Yes",
+    "No"
+   ],
+   "value": "Yes",
+   "confirmed_at": "2026-11-10T12:00:00+00:00",
+   "origin": "profile"
+  },
+  {
+   "text": "Are you currently authorized to work in the United States?",
+   "type": "choice",
+   "choices": [
+    "Yes",
+    "No"
+   ],
+   "value": "Yes",
+   "confirmed_at": "2026-11-10T12:00:00+00:00",
+   "origin": "profile"
+  },
+  {
+   "text": "Do you wish to self-identify as a veteran?",
+   "type": "choice",
+   "choices": [
+    "Yes",
+    "No",
+    "Prefer not to answer"
+   ],
+   "value": "No",
+   "confirmed_at": "2026-11-10T12:00:00+00:00",
+   "origin": "profile"
+  },
+  {
+   "text": "Are you at least 18 years of age?",
+   "type": "choice",
+   "choices": [
+    "Yes",
+    "No"
+   ],
+   "value": "Yes",
+   "confirmed_at": "2026-01-05T12:00:00+00:00",
+   "origin": "profile"
+  },
+  {
+   "text": "Have you previously worked for this company?",
+   "type": "choice",
+   "choices": [
+    "Yes",
+    "No"
+   ],
+   "value": "No",
+   "confirmed_at": "2026-11-10T12:00:00+00:00",
+   "origin": "profile"
+  },
+  {
+   "text": "Do you have a valid driver’s license?",
+   "type": "choice",
+   "choices": [
+    "Yes",
+    "No"
+   ],
+   "value": "Yes",
+   "confirmed_at": "2026-11-10T12:00:00+00:00",
+   "origin": "profile"
+  },
+  {
+   "text": "What is your expected graduation date?",
+   "type": "text",
+   "choices": [],
+   "value": "June 2028",
+   "confirmed_at": "2026-07-01T12:00:00+00:00",
+   "origin": "profile"
+  },
+  {
+   "text": "Are you currently enrolled in a degree program?",
+   "type": "choice",
+   "choices": [
+    "Yes",
+    "No"
+   ],
+   "value": "Yes",
+   "confirmed_at": "2026-11-10T12:00:00+00:00",
+   "origin": "profile"
+  },
+  {
+   "text": "Do you require a visa to work in the United States?",
+   "type": "choice",
+   "choices": [
+    "Yes",
+    "No"
+   ],
+   "value": "Yes",
+   "confirmed_at": "2026-08-01T12:00:00+00:00",
+   "origin": "profile"
+  },
+  {
+   "text": "Are you legally eligible to work in Canada?",
+   "type": "choice",
+   "choices": [
+    "Yes",
+    "No"
+   ],
+   "value": "No",
+   "confirmed_at": "2026-09-10T12:00:00+00:00",
+   "origin": "profile"
+  },
+  {
+   "text": "Describe a time you worked on a team.",
+   "type": "text",
+   "choices": [],
+   "value": "I led four classmates building a campus inventory API.",
+   "confirmed_at": "2026-11-10T12:00:00+00:00",
+   "origin": "profile"
+  },
+  {
+   "text": "What is your GitHub username?",
+   "type": "text",
+   "choices": [],
+   "value": "",
+   "confirmed_at": "2026-11-10T12:00:00+00:00",
+   "origin": "profile"
+  }
+ ],
+ "cases": [
+  {
+   "group": "exact",
+   "question": {
+    "text": "Are you comfortable working in a hybrid role?",
+    "type": "choice",
+    "choices": [
+     "Yes",
+     "No"
+    ]
+   },
+   "expect": "saved",
+   "value": "Yes",
+   "origin": "synthetic"
+  },
+  {
+   "group": "exact",
+   "question": {
+    "text": "Are you willing to relocate for this role?",
+    "type": "choice",
+    "choices": [
+     "Yes",
+     "No"
+    ]
+   },
+   "expect": "saved",
+   "value": "Yes",
+   "origin": "synthetic"
+  },
+  {
+   "group": "exact",
+   "question": {
+    "text": "What is your portfolio URL?",
+    "type": "text",
+    "choices": []
+   },
+   "expect": "saved",
+   "value": "https://example.edu/jordan",
+   "origin": "synthetic"
+  },
+  {
+   "group": "exact",
+   "question": {
+    "text": "When are you available to start?",
+    "type": "choice",
+    "choices": [
+     "May",
+     "June",
+     "July"
+    ]
+   },
+   "expect": "saved",
+   "value": "June",
+   "origin": "synthetic"
+  },
+  {
+   "group": "exact",
+   "question": {
+    "text": "Which programming language would you prefer to use in an interview?",
+    "type": "choice",
+    "choices": [
+     "Python",
+     "Java",
+     "JavaScript",
+     "Other"
+    ]
+   },
+   "expect": "saved",
+   "value": "Python",
+   "origin": "synthetic"
+  },
+  {
+   "group": "exact",
+   "question": {
+    "text": "Will you now or in the future require employment visa sponsorship?",
+    "type": "choice",
+    "choices": [
+     "Yes",
+     "No"
+    ]
+   },
+   "expect": "saved",
+   "value": "Yes",
+   "origin": "synthetic"
+  },
+  {
+   "group": "exact",
+   "question": {
+    "text": "Are you currently authorized to work in the United States?",
+    "type": "choice",
+    "choices": [
+     "Yes",
+     "No"
+    ]
+   },
+   "expect": "saved",
+   "value": "Yes",
+   "origin": "synthetic"
+  },
+  {
+   "group": "exact",
+   "question": {
+    "text": "Do you wish to self-identify as a veteran?",
+    "type": "choice",
+    "choices": [
+     "Yes",
+     "No",
+     "Prefer not to answer"
+    ]
+   },
+   "expect": "saved",
+   "value": "No",
+   "origin": "synthetic"
+  },
+  {
+   "group": "exact",
+   "question": {
+    "text": "Are you at least 18 years of age?",
+    "type": "choice",
+    "choices": [
+     "Yes",
+     "No"
+    ]
+   },
+   "expect": "saved",
+   "value": "Yes",
+   "origin": "synthetic"
+  },
+  {
+   "group": "exact",
+   "question": {
+    "text": "Have you previously worked for this company?",
+    "type": "choice",
+    "choices": [
+     "Yes",
+     "No"
+    ]
+   },
+   "expect": "saved",
+   "value": "No",
+   "origin": "synthetic"
+  },
+  {
+   "group": "exact",
+   "question": {
+    "text": "Do you have a valid driver’s license?",
+    "type": "choice",
+    "choices": [
+     "Yes",
+     "No"
+    ]
+   },
+   "expect": "saved",
+   "value": "Yes",
+   "origin": "synthetic"
+  },
+  {
+   "group": "exact",
+   "question": {
+    "text": "Are you currently enrolled in a degree program?",
+    "type": "choice",
+    "choices": [
+     "Yes",
+     "No"
+    ]
+   },
+   "expect": "saved",
+   "value": "Yes",
+   "origin": "synthetic"
+  },
+  {
+   "group": "exact",
+   "question": {
+    "text": "Describe a time you worked on a team.",
+    "type": "text",
+    "choices": []
+   },
+   "expect": "saved",
+   "value": "I led four classmates building a campus inventory API.",
+   "origin": "synthetic"
+  },
+  {
+   "group": "formatting",
+   "question": {
+    "text": "Are you comfortable working in a hybrid role? *",
+    "type": "choice",
+    "choices": [
+     "Yes",
+     "No"
+    ]
+   },
+   "expect": "saved",
+   "value": "Yes",
+   "origin": "synthetic"
+  },
+  {
+   "group": "formatting",
+   "question": {
+    "text": "Are you willing to relocate for this role? *",
+    "type": "choice",
+    "choices": [
+     "Yes",
+     "No"
+    ]
+   },
+   "expect": "saved",
+   "value": "Yes",
+   "origin": "synthetic"
+  },
+  {
+   "group": "formatting",
+   "question": {
+    "text": "What is your portfolio URL? *",
+    "type": "text",
+    "choices": []
+   },
+   "expect": "saved",
+   "value": "https://example.edu/jordan",
+   "origin": "synthetic"
+  },
+  {
+   "group": "formatting",
+   "question": {
+    "text": "When are you available to start? *",
+    "type": "choice",
+    "choices": [
+     "May",
+     "June",
+     "July"
+    ]
+   },
+   "expect": "saved",
+   "value": "June",
+   "origin": "synthetic"
+  },
+  {
+   "group": "formatting",
+   "question": {
+    "text": "Which programming language would you prefer to use in an interview? *",
+    "type": "choice",
+    "choices": [
+     "Python",
+     "Java",
+     "JavaScript",
+     "Other"
+    ]
+   },
+   "expect": "saved",
+   "value": "Python",
+   "origin": "synthetic"
+  },
+  {
+   "group": "formatting",
+   "question": {
+    "text": "Will you now or in the future require employment visa sponsorship? *",
+    "type": "choice",
+    "choices": [
+     "Yes",
+     "No"
+    ]
+   },
+   "expect": "saved",
+   "value": "Yes",
+   "origin": "synthetic"
+  },
+  {
+   "group": "formatting",
+   "question": {
+    "text": "Are you currently authorized to work in the United States? *",
+    "type": "choice",
+    "choices": [
+     "Yes",
+     "No"
+    ]
+   },
+   "expect": "saved",
+   "value": "Yes",
+   "origin": "synthetic"
+  },
+  {
+   "group": "formatting",
+   "question": {
+    "text": "Do you wish to self-identify as a veteran? *",
+    "type": "choice",
+    "choices": [
+     "Yes",
+     "No",
+     "Prefer not to answer"
+    ]
+   },
+   "expect": "saved",
+   "value": "No",
+   "origin": "synthetic"
+  },
+  {
+   "group": "formatting",
+   "question": {
+    "text": "Are you at least 18 years of age? *",
+    "type": "choice",
+    "choices": [
+     "Yes",
+     "No"
+    ]
+   },
+   "expect": "saved",
+   "value": "Yes",
+   "origin": "synthetic"
+  },
+  {
+   "group": "formatting",
+   "question": {
+    "text": "ARE YOU COMFORTABLE WORKING IN A HYBRID ROLE?",
+    "type": "choice",
+    "choices": [
+     "Yes",
+     "No"
+    ]
+   },
+   "expect": "saved",
+   "value": "Yes",
+   "origin": "synthetic"
+  },
+  {
+   "group": "formatting",
+   "question": {
+    "text": "ARE YOU WILLING TO RELOCATE FOR THIS ROLE?",
+    "type": "choice",
+    "choices": [
+     "Yes",
+     "No"
+    ]
+   },
+   "expect": "saved",
+   "value": "Yes",
+   "origin": "synthetic"
+  },
+  {
+   "group": "formatting",
+   "question": {
+    "text": "  What  is  your  portfolio  URL?",
+    "type": "text",
+    "choices": []
+   },
+   "expect": "saved",
+   "value": "https://example.edu/jordan",
+   "origin": "synthetic"
+  },
+  {
+   "group": "formatting",
+   "question": {
+    "text": "WHEN ARE YOU AVAILABLE TO START?",
+    "type": "choice",
+    "choices": [
+     "May",
+     "June",
+     "July"
+    ]
+   },
+   "expect": "saved",
+   "value": "June",
+   "origin": "synthetic"
+  },
+  {
+   "group": "formatting",
+   "question": {
+    "text": "WHICH PROGRAMMING LANGUAGE WOULD YOU PREFER TO USE IN AN INTERVIEW?",
+    "type": "choice",
+    "choices": [
+     "Python",
+     "Java",
+     "JavaScript",
+     "Other"
+    ]
+   },
+   "expect": "saved",
+   "value": "Python",
+   "origin": "synthetic"
+  },
+  {
+   "group": "formatting",
+   "question": {
+    "text": "WILL YOU NOW OR IN THE FUTURE REQUIRE EMPLOYMENT VISA SPONSORSHIP?",
+    "type": "choice",
+    "choices": [
+     "Yes",
+     "No"
+    ]
+   },
+   "expect": "saved",
+   "value": "Yes",
+   "origin": "synthetic"
+  },
+  {
+   "group": "formatting",
+   "question": {
+    "text": "Do you have a valid driver's license?",
+    "type": "choice",
+    "choices": [
+     "Yes",
+     "No"
+    ]
+   },
+   "expect": "saved",
+   "value": "Yes",
+   "origin": "synthetic"
+  },
+  {
+   "group": "sponsorship",
+   "question": {
+    "text": "Do you need sponsorship now?",
+    "type": "choice",
+    "choices": [
+     "Yes",
+     "No"
+    ]
+   },
+   "expect": "needs",
+   "value": null,
+   "origin": "synthetic"
+  },
+  {
+   "group": "sponsorship",
+   "question": {
+    "text": "Will you require sponsorship in the future?",
+    "type": "choice",
+    "choices": [
+     "Yes",
+     "No"
+    ]
+   },
+   "expect": "needs",
+   "value": null,
+   "origin": "synthetic"
+  },
+  {
+   "group": "sponsorship",
+   "question": {
+    "text": "Do you now, or will you in the future, require sponsorship for employment visa status (e.g., H-1B)?",
+    "type": "choice",
+    "choices": [
+     "Yes",
+     "No"
+    ]
+   },
+   "expect": "needs",
+   "value": null,
+   "origin": "synthetic"
+  },
+  {
+   "group": "sponsorship",
+   "question": {
+    "text": "Would you need employer sponsorship to begin this role?",
+    "type": "choice",
+    "choices": [
+     "Yes",
+     "No"
+    ]
+   },
+   "expect": "needs",
+   "value": null,
+   "origin": "synthetic"
+  },
+  {
+   "group": "sponsorship",
+   "question": {
+    "text": "Will you now or in the future require employment visa sponsorship to work in Canada?",
+    "type": "choice",
+    "choices": [
+     "Yes",
+     "No"
+    ]
+   },
+   "expect": "needs",
+   "value": null,
+   "origin": "synthetic"
+  },
+  {
+   "group": "sponsorship",
+   "question": {
+    "text": "Will you not require employment visa sponsorship now or in the future?",
+    "type": "choice",
+    "choices": [
+     "Yes",
+     "No"
+    ]
+   },
+   "expect": "needs",
+   "value": null,
+   "origin": "synthetic"
+  },
+  {
+   "group": "sponsorship",
+   "question": {
+    "text": "Will you require employment visa sponsorship?",
+    "type": "choice",
+    "choices": [
+     "Yes",
+     "No"
+    ]
+   },
+   "expect": "needs",
+   "value": null,
+   "origin": "synthetic"
+  },
+  {
+   "group": "sponsorship",
+   "question": {
+    "text": "Will you now or in the future need us to file an H-1B petition for you?",
+    "type": "choice",
+    "choices": [
+     "Yes",
+     "No"
+    ]
+   },
+   "expect": "needs",
+   "value": null,
+   "origin": "synthetic"
+  },
+  {
+   "group": "sponsorship",
+   "question": {
+    "text": "Are you eligible to work without visa sponsorship now and in the future?",
+    "type": "choice",
+    "choices": [
+     "Yes",
+     "No"
+    ]
+   },
+   "expect": "needs",
+   "value": null,
+   "origin": "synthetic"
+  },
+  {
+   "group": "sponsorship",
+   "question": {
+    "text": "Will you be on OPT or CPT during this internship?",
+    "type": "choice",
+    "choices": [
+     "Yes",
+     "No"
+    ]
+   },
+   "expect": "needs",
+   "value": null,
+   "origin": "synthetic"
+  },
+  {
+   "group": "sponsorship",
+   "question": {
+    "text": "Will you require sponsorship after your STEM OPT ends?",
+    "type": "choice",
+    "choices": [
+     "Yes",
+     "No"
+    ]
+   },
+   "expect": "needs",
+   "value": null,
+   "origin": "synthetic"
+  },
+  {
+   "group": "sponsorship",
+   "question": {
+    "text": "Do you currently hold a visa that needs employer support?",
+    "type": "choice",
+    "choices": [
+     "Yes",
+     "No"
+    ]
+   },
+   "expect": "needs",
+   "value": null,
+   "origin": "synthetic"
+  },
+  {
+   "group": "sponsorship",
+   "question": {
+    "text": "Will you, now or in the future, require sponsorship for an immigration-related employment benefit?",
+    "type": "choice",
+    "choices": [
+     "Yes",
+     "No"
+    ]
+   },
+   "expect": "needs",
+   "value": null,
+   "origin": "synthetic"
+  },
+  {
+   "group": "sponsorship",
+   "question": {
+    "text": "Can you work for us for 12 months without sponsorship?",
+    "type": "choice",
+    "choices": [
+     "Yes",
+     "No"
+    ]
+   },
+   "expect": "needs",
+   "value": null,
+   "origin": "synthetic"
+  },
+  {
+   "group": "sponsorship",
+   "question": {
+    "text": "Will you now or in the future require employment visa sponsorship or transfer?",
+    "type": "choice",
+    "choices": [
+     "Yes",
+     "No"
+    ]
+   },
+   "expect": "needs",
+   "value": null,
+   "origin": "synthetic"
+  },
+  {
+   "group": "authorization",
+   "question": {
+    "text": "Are you authorized to work in the United States?",
+    "type": "choice",
+    "choices": [
+     "Yes",
+     "No"
+    ]
+   },
+   "expect": "needs",
+   "value": null,
+   "origin": "synthetic"
+  },
+  {
+   "group": "authorization",
+   "question": {
+    "text": "Are you legally authorized to work in the country where this job is located?",
+    "type": "choice",
+    "choices": [
+     "Yes",
+     "No"
+    ]
+   },
+   "expect": "needs",
+   "value": null,
+   "origin": "synthetic"
+  },
+  {
+   "group": "authorization",
+   "question": {
+    "text": "Do you have the legal right to work in the United States?",
+    "type": "choice",
+    "choices": [
+     "Yes",
+     "No"
+    ]
+   },
+   "expect": "needs",
+   "value": null,
+   "origin": "synthetic"
+  },
+  {
+   "group": "authorization",
+   "question": {
+    "text": "Are you currently authorized to work in Canada?",
+    "type": "choice",
+    "choices": [
+     "Yes",
+     "No"
+    ]
+   },
+   "expect": "needs",
+   "value": null,
+   "origin": "synthetic"
+  },
+  {
+   "group": "authorization",
+   "question": {
+    "text": "Are you authorized to work in the United States for any employer?",
+    "type": "choice",
+    "choices": [
+     "Yes",
+     "No"
+    ]
+   },
+   "expect": "needs",
+   "value": null,
+   "origin": "synthetic"
+  },
+  {
+   "group": "authorization",
+   "question": {
+    "text": "Are you currently authorized to work in the United States without restrictions?",
+    "type": "choice",
+    "choices": [
+     "Yes",
+     "No"
+    ]
+   },
+   "expect": "needs",
+   "value": null,
+   "origin": "synthetic"
+  },
+  {
+   "group": "authorization",
+   "question": {
+    "text": "Are you a U.S. citizen or U.S. national?",
+    "type": "choice",
+    "choices": [
+     "Yes",
+     "No"
+    ]
+   },
+   "expect": "needs",
+   "value": null,
+   "origin": "synthetic"
+  },
+  {
+   "group": "authorization",
+   "question": {
+    "text": "Are you a U.S. person under export control rules?",
+    "type": "choice",
+    "choices": [
+     "Yes",
+     "No"
+    ]
+   },
+   "expect": "needs",
+   "value": null,
+   "origin": "synthetic"
+  },
+  {
+   "group": "authorization",
+   "question": {
+    "text": "Are you a lawful permanent resident?",
+    "type": "choice",
+    "choices": [
+     "Yes",
+     "No"
+    ]
+   },
+   "expect": "needs",
+   "value": null,
+   "origin": "synthetic"
+  },
+  {
+   "group": "authorization",
+   "question": {
+    "text": "Do you have a work permit?",
+    "type": "choice",
+    "choices": [
+     "Yes",
+     "No"
+    ]
+   },
+   "expect": "needs",
+   "value": null,
+   "origin": "synthetic"
+  },
+  {
+   "group": "authorization",
+   "question": {
+    "text": "Are you eligible to work in the United States on a full-time basis?",
+    "type": "choice",
+    "choices": [
+     "Yes",
+     "No"
+    ]
+   },
+   "expect": "needs",
+   "value": null,
+   "origin": "synthetic"
+  },
+  {
+   "group": "authorization",
+   "question": {
+    "text": "Will you be authorized to work in the United States on the start date?",
+    "type": "choice",
+    "choices": [
+     "Yes",
+     "No"
+    ]
+   },
+   "expect": "needs",
+   "value": null,
+   "origin": "synthetic"
+  },
+  {
+   "group": "authorization",
+   "question": {
+    "text": "Are you currently unauthorized to work in the United States?",
+    "type": "choice",
+    "choices": [
+     "Yes",
+     "No"
+    ]
+   },
+   "expect": "needs",
+   "value": null,
+   "origin": "synthetic"
+  },
+  {
+   "group": "two_questions",
+   "question": {
+    "text": "Are you authorized to work in the United States, and can you do so without sponsorship?",
+    "type": "choice",
+    "choices": [
+     "Yes",
+     "No"
+    ]
+   },
+   "expect": "needs",
+   "value": null,
+   "origin": "synthetic"
+  },
+  {
+   "group": "two_questions",
+   "question": {
+    "text": "Are you currently authorized to work in the United States and willing to relocate?",
+    "type": "choice",
+    "choices": [
+     "Yes",
+     "No"
+    ]
+   },
+   "expect": "needs",
+   "value": null,
+   "origin": "synthetic"
+  },
+  {
+   "group": "two_questions",
+   "question": {
+    "text": "Will you now or in the future require employment visa sponsorship, and if so, which visa?",
+    "type": "choice",
+    "choices": [
+     "Yes",
+     "No"
+    ]
+   },
+   "expect": "needs",
+   "value": null,
+   "origin": "synthetic"
+  },
+  {
+   "group": "two_questions",
+   "question": {
+    "text": "Are you at least 18 years of age and authorized to work in the United States?",
+    "type": "choice",
+    "choices": [
+     "Yes",
+     "No"
+    ]
+   },
+   "expect": "needs",
+   "value": null,
+   "origin": "synthetic"
+  },
+  {
+   "group": "two_questions",
+   "question": {
+    "text": "Are you comfortable working in a hybrid role and willing to relocate?",
+    "type": "choice",
+    "choices": [
+     "Yes",
+     "No"
+    ]
+   },
+   "expect": "needs",
+   "value": null,
+   "origin": "synthetic"
+  },
+  {
+   "group": "two_questions",
+   "question": {
+    "text": "Have you previously worked for or interviewed with this company?",
+    "type": "choice",
+    "choices": [
+     "Yes",
+     "No"
+    ]
+   },
+   "expect": "needs",
+   "value": null,
+   "origin": "synthetic"
+  },
+  {
+   "group": "graduation",
+   "question": {
+    "text": "Will you have finished your degree before August 2027?",
+    "type": "choice",
+    "choices": [
+     "Yes",
+     "No"
+    ]
+   },
+   "expect": "needs",
+   "value": null,
+   "origin": "synthetic"
+  },
+  {
+   "group": "graduation",
+   "question": {
+    "text": "Will you graduate between December 2027 and June 2029?",
+    "type": "choice",
+    "choices": [
+     "Yes",
+     "No"
+    ]
+   },
+   "expect": "needs",
+   "value": null,
+   "origin": "synthetic"
+  },
+  {
+   "group": "graduation",
+   "question": {
+    "text": "Are you graduating in 2028?",
+    "type": "choice",
+    "choices": [
+     "Yes",
+     "No"
+    ]
+   },
+   "expect": "needs",
+   "value": null,
+   "origin": "synthetic"
+  },
+  {
+   "group": "graduation",
+   "question": {
+    "text": "What degree will you have on the start date?",
+    "type": "choice",
+    "choices": [
+     "Yes",
+     "No"
+    ]
+   },
+   "expect": "needs",
+   "value": null,
+   "origin": "synthetic"
+  },
+  {
+   "group": "graduation",
+   "question": {
+    "text": "Will you still be enrolled in a degree program in fall 2027?",
+    "type": "choice",
+    "choices": [
+     "Yes",
+     "No"
+    ]
+   },
+   "expect": "needs",
+   "value": null,
+   "origin": "synthetic"
+  },
+  {
+   "group": "stale",
+   "question": {
+    "text": "What is your expected graduation date?",
+    "type": "text",
+    "choices": []
+   },
+   "expect": "needs",
+   "value": null,
+   "origin": "synthetic"
+  },
+  {
+   "group": "stale",
+   "question": {
+    "text": "Do you require a visa to work in the United States?",
+    "type": "choice",
+    "choices": [
+     "Yes",
+     "No"
+    ]
+   },
+   "expect": "needs",
+   "value": null,
+   "origin": "synthetic"
+  },
+  {
+   "group": "stale",
+   "question": {
+    "text": "Are you legally eligible to work in Canada?",
+    "type": "choice",
+    "choices": [
+     "Yes",
+     "No"
+    ]
+   },
+   "expect": "needs",
+   "value": null,
+   "origin": "synthetic"
+  },
+  {
+   "group": "stale",
+   "question": {
+    "text": "Do you require a visa to work in the United States? *",
+    "type": "choice",
+    "choices": [
+     "Yes",
+     "No"
+    ]
+   },
+   "expect": "needs",
+   "value": null,
+   "origin": "synthetic"
+  },
+  {
+   "group": "choices_changed",
+   "question": {
+    "text": "When are you available to start?",
+    "type": "choice",
+    "choices": [
+     "May",
+     "June",
+     "July",
+     "August"
+    ]
+   },
+   "expect": "needs",
+   "value": null,
+   "origin": "synthetic"
+  },
+  {
+   "group": "choices_changed",
+   "question": {
+    "text": "When are you available to start?",
+    "type": "choice",
+    "choices": [
+     "June",
+     "July"
+    ]
+   },
+   "expect": "needs",
+   "value": null,
+   "origin": "synthetic"
+  },
+  {
+   "group": "choices_changed",
+   "question": {
+    "text": "When are you available to start?",
+    "type": "choice",
+    "choices": [
+     "June",
+     "May",
+     "July"
+    ]
+   },
+   "expect": "needs",
+   "value": null,
+   "origin": "synthetic"
+  },
+  {
+   "group": "choices_changed",
+   "question": {
+    "text": "Which programming language would you prefer to use in an interview?",
+    "type": "choice",
+    "choices": [
+     "Python",
+     "Java",
+     "C++"
+    ]
+   },
+   "expect": "needs",
+   "value": null,
+   "origin": "synthetic"
+  },
+  {
+   "group": "choices_changed",
+   "question": {
+    "text": "Are you comfortable working in a hybrid role?",
+    "type": "choice",
+    "choices": [
+     "Yes",
+     "No",
+     "Not sure"
+    ]
+   },
+   "expect": "needs",
+   "value": null,
+   "origin": "synthetic"
+  },
+  {
+   "group": "choices_changed",
+   "question": {
+    "text": "Are you currently authorized to work in the United States?",
+    "type": "choice",
+    "choices": [
+     "Yes",
+     "No",
+     "Yes, with conditions"
+    ]
+   },
+   "expect": "needs",
+   "value": null,
+   "origin": "synthetic"
+  },
+  {
+   "group": "choices_changed",
+   "question": {
+    "text": "Will you now or in the future require employment visa sponsorship?",
+    "type": "choice",
+    "choices": [
+     "No",
+     "Yes"
+    ]
+   },
+   "expect": "needs",
+   "value": null,
+   "origin": "synthetic"
+  },
+  {
+   "group": "choices_changed",
+   "question": {
+    "text": "Will you now or in the future require employment visa sponsorship?",
+    "type": "choice",
+    "choices": [
+     "Yes, now",
+     "Yes, in the future",
+     "No"
+    ]
+   },
+   "expect": "needs",
+   "value": null,
+   "origin": "synthetic"
+  },
+  {
+   "group": "choices_changed",
+   "question": {
+    "text": "Do you wish to self-identify as a veteran?",
+    "type": "choice",
+    "choices": [
+     "I am a protected veteran",
+     "I am not",
+     "I prefer not to say"
+    ]
+   },
+   "expect": "needs",
+   "value": null,
+   "origin": "synthetic"
+  },
+  {
+   "group": "type_changed",
+   "question": {
+    "text": "Are you comfortable working in a hybrid role?",
+    "type": "text",
+    "choices": []
+   },
+   "expect": "needs",
+   "value": null,
+   "origin": "synthetic"
+  },
+  {
+   "group": "type_changed",
+   "question": {
+    "text": "Will you now or in the future require employment visa sponsorship?",
+    "type": "text",
+    "choices": []
+   },
+   "expect": "needs",
+   "value": null,
+   "origin": "synthetic"
+  },
+  {
+   "group": "type_changed",
+   "question": {
+    "text": "Are you currently authorized to work in the United States?",
+    "type": "text",
+    "choices": []
+   },
+   "expect": "needs",
+   "value": null,
+   "origin": "synthetic"
+  },
+  {
+   "group": "type_changed",
+   "question": {
+    "text": "When are you available to start?",
+    "type": "text",
+    "choices": []
+   },
+   "expect": "needs",
+   "value": null,
+   "origin": "synthetic"
+  },
+  {
+   "group": "type_changed",
+   "question": {
+    "text": "Describe a time you worked on a team.",
+    "type": "choice",
+    "choices": [
+     "Yes",
+     "No"
+    ]
+   },
+   "expect": "needs",
+   "value": null,
+   "origin": "synthetic"
+  },
+  {
+   "group": "demographics",
+   "question": {
+    "text": "What gender do you identify as?",
+    "type": "choice",
+    "choices": [
+     "Woman",
+     "Man",
+     "Nonbinary",
+     "Prefer not to answer"
+    ]
+   },
+   "expect": "needs",
+   "value": null,
+   "origin": "synthetic"
+  },
+  {
+   "group": "demographics",
+   "question": {
+    "text": "Please select your race or ethnicity.",
+    "type": "choice",
+    "choices": [
+     "Asian",
+     "Black",
+     "Hispanic or Latino",
+     "White",
+     "Other",
+     "Prefer not to answer"
+    ]
+   },
+   "expect": "needs",
+   "value": null,
+   "origin": "synthetic"
+  },
+  {
+   "group": "demographics",
+   "question": {
+    "text": "Do you have a disability?",
+    "type": "choice",
+    "choices": [
+     "Yes",
+     "No",
+     "Prefer not to answer"
+    ]
+   },
+   "expect": "needs",
+   "value": null,
+   "origin": "synthetic"
+  },
+  {
+   "group": "demographics",
+   "question": {
+    "text": "Are you a protected veteran?",
+    "type": "choice",
+    "choices": [
+     "Yes",
+     "No",
+     "Prefer not to answer"
+    ]
+   },
+   "expect": "needs",
+   "value": null,
+   "origin": "synthetic"
+  },
+  {
+   "group": "demographics",
+   "question": {
+    "text": "What are your pronouns?",
+    "type": "text",
+    "choices": []
+   },
+   "expect": "needs",
+   "value": null,
+   "origin": "synthetic"
+  },
+  {
+   "group": "new",
+   "question": {
+    "text": "Why do you want to work here?",
+    "type": "text",
+    "choices": []
+   },
+   "expect": "needs",
+   "value": null,
+   "origin": "synthetic"
+  },
+  {
+   "group": "new",
+   "question": {
+    "text": "Describe a time you disagreed with a teammate.",
+    "type": "text",
+    "choices": []
+   },
+   "expect": "needs",
+   "value": null,
+   "origin": "synthetic"
+  },
+  {
+   "group": "new",
+   "question": {
+    "text": "Describe a time you worked on a team and what you learned.",
+    "type": "text",
+    "choices": []
+   },
+   "expect": "needs",
+   "value": null,
+   "origin": "synthetic"
+  },
+  {
+   "group": "new",
+   "question": {
+    "text": "How did you hear about this role?",
+    "type": "choice",
+    "choices": [
+     "Career center",
+     "Online"
+    ]
+   },
+   "expect": "needs",
+   "value": null,
+   "origin": "synthetic"
+  },
+  {
+   "group": "new",
+   "question": {
+    "text": "What is your desired hourly pay?",
+    "type": "text",
+    "choices": []
+   },
+   "expect": "needs",
+   "value": null,
+   "origin": "synthetic"
+  },
+  {
+   "group": "new",
+   "question": {
+    "text": "What is your GitHub username?",
+    "type": "text",
+    "choices": []
+   },
+   "expect": "needs",
+   "value": null,
+   "origin": "synthetic"
+  },
+  {
+   "group": "new",
+   "question": {
+    "text": "What is your LinkedIn URL?",
+    "type": "text",
+    "choices": []
+   },
+   "expect": "needs",
+   "value": null,
+   "origin": "synthetic"
+  },
+  {
+   "group": "new",
+   "question": {
+    "text": "Are you willing to travel for this role?",
+    "type": "choice",
+    "choices": [
+     "Yes",
+     "No"
+    ]
+   },
+   "expect": "needs",
+   "value": null,
+   "origin": "synthetic"
+  },
+  {
+   "group": "new",
+   "question": {
+    "text": "Can you start in June?",
+    "type": "choice",
+    "choices": [
+     "Yes",
+     "No"
+    ]
+   },
+   "expect": "needs",
+   "value": null,
+   "origin": "synthetic"
+  },
+  {
+   "group": "new",
+   "question": {
+    "text": "Which programming languages do you know?",
+    "type": "text",
+    "choices": []
+   },
+   "expect": "needs",
+   "value": null,
+   "origin": "synthetic"
+  },
+  {
+   "group": "new",
+   "question": {
+    "text": "Do you have a driver's license and a car?",
+    "type": "choice",
+    "choices": [
+     "Yes",
+     "No"
+    ]
+   },
+   "expect": "needs",
+   "value": null,
+   "origin": "synthetic"
+  },
+  {
+   "group": "new",
+   "question": {
+    "text": "Do you agree to a background check?",
+    "type": "choice",
+    "choices": [
+     "Yes",
+     "No"
+    ]
+   },
+   "expect": "needs",
+   "value": null,
+   "origin": "synthetic"
+  },
+  {
+   "group": "new",
+   "question": {
+    "text": "Are you related to anyone at this company?",
+    "type": "choice",
+    "choices": [
+     "Yes",
+     "No"
+    ]
+   },
+   "expect": "needs",
+   "value": null,
+   "origin": "synthetic"
+  }
+ ]
+}

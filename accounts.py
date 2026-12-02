@@ -1,6 +1,9 @@
-"""Verified accounts, application history, and transactional email."""
+"""Email sign-in and the Supabase HTTP client."""
 
+from base64 import urlsafe_b64decode
+from json import loads
 from os import environ
+from re import fullmatch
 from time import time
 from urllib.parse import urlsplit
 from uuid import UUID
@@ -9,7 +12,6 @@ import requests
 
 
 STATUSES = ("Applied", "In review", "Interviewing", "Offer", "Rejected", "Withdrawn")
-SUMMARY = "id,job_id,employer_name,job_title,created_at,tracking_status"
 
 
 class AccountError(RuntimeError):
@@ -71,79 +73,68 @@ def verify_code(email, code):
     return verified_session(supabase("POST", "/auth/v1/verify", json={"email": email, "token": code, "type": "email"}))
 
 
+def token_expiry(access_token):
+    """When a token Supabase just accepted expires. Falls back to a short life."""
+    try:
+        payload = access_token.split(".")[1]
+        return float(loads(urlsafe_b64decode(payload + "=" * (-len(payload) % 4)))["exp"])
+    except (IndexError, KeyError, TypeError, ValueError):
+        return time() + 300
+
+
 def verify_link(access_token, refresh_token):
     if not isinstance(access_token, str) or not isinstance(refresh_token, str):
         raise AccountError(401)
     user = supabase("GET", "/auth/v1/user", account={"access_token": access_token})
     return verified_session({
         "user": user, "access_token": access_token, "refresh_token": refresh_token,
-        "expires_at": time() + 300,
+        "expires_at": token_expiry(access_token),
     })
+
+
+def renew(refresh_token):
+    return verified_session(supabase(
+        "POST", "/auth/v1/token", params={"grant_type": "refresh_token"},
+        json={"refresh_token": refresh_token},
+    ))
 
 
 def refresh_session(account):
     if time() + 45 < account["expires_at"]:
         return account
-    data = supabase(
-        "POST", "/auth/v1/token", params={"grant_type": "refresh_token"},
-        json={"refresh_token": account["refresh_token"]},
-    )
-    return verified_session(data)
+    return renew(account["refresh_token"])
+
+
+def restore_session(access_token, refresh_token):
+    """Resume a session kept in this browser, renewing it if the access token has expired."""
+    if access_token:
+        try:
+            return verify_link(access_token, refresh_token)
+        except AccountError as error:
+            if error.status not in {401, 403}:
+                raise
+    return renew(refresh_token)
+
+
+def allowed_email(email):
+    """Check the address, and the pilot's university domains when they are configured."""
+    if len(email) > 254 or not fullmatch(r"[^\s@]+@[^\s@]+\.[^\s@]+", email):
+        return False, "Enter a valid email address."
+    domains = [item.strip().casefold() for item in environ.get("BRIGHTSWIPE_EMAIL_DOMAINS", "").split(",") if item.strip()]
+    host = email.rsplit("@", 1)[1].casefold()
+    if domains and not any(host == domain.lstrip(".@") or host.endswith("." + domain.lstrip(".@")) for domain in domains):
+        return False, "Use your university email address. The pilot is open to students at participating schools."
+    return True, ""
+
+
+def delete_user(account):
+    """Remove the sign-in and, by cascade, every row that belongs to it."""
+    supabase("DELETE", f"/auth/v1/admin/users/{account['id']}", server=True)
 
 
 def sign_out(account):
     supabase("POST", "/auth/v1/logout", account=account, params={"scope": "local"})
 
 
-def list_applications(account):
-    return supabase(
-        "GET", "/rest/v1/brightswipe_applications", account=account,
-        params={"select": SUMMARY, "order": "created_at.desc", "user_id": f"eq.{account['id']}"},
-    )
-
-
 def receipt_number(row):
     return f"BS-{UUID(row['id']).hex[:8].upper()}"
-
-
-def save_application(account, draft, employer_name):
-    if draft["email"].casefold() != account["email"].casefold():
-        raise AccountError(403)
-    rows = supabase(
-        "POST", "/rest/v1/brightswipe_applications", server=True,
-        params={"on_conflict": "user_id,job_id"},
-        headers={"Prefer": "resolution=ignore-duplicates,return=representation"},
-        json={
-            "user_id": account["id"], "job_id": draft["job_id"],
-            "employer_name": employer_name, "job_title": draft["job_title"],
-        },
-    )
-    if rows:
-        return rows[0], True
-    rows = find_application(account, job_id=draft["job_id"])
-    if not rows:
-        raise AccountError()
-    return rows[0], False
-
-
-def find_application(account, *, application_id=None, job_id=None):
-    params = {"user_id": f"eq.{account['id']}", "limit": "1"}
-    if application_id is not None:
-        params["id"] = f"eq.{application_id}"
-    if job_id is not None:
-        params["job_id"] = f"eq.{job_id}"
-    return supabase("GET", "/rest/v1/brightswipe_applications", server=True, params=params)
-
-
-def update_status(account, application_id, status):
-    if status is not None and status not in STATUSES:
-        raise ValueError("Unknown tracking status.")
-    rows = supabase(
-        "PATCH", "/rest/v1/brightswipe_applications", server=True,
-        params={"id": f"eq.{application_id}", "user_id": f"eq.{account['id']}"},
-        headers={"Prefer": "return=representation"}, json={"tracking_status": status},
-    )
-    if not rows:
-        raise AccountError(404)
-
-

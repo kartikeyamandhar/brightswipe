@@ -1,3 +1,7 @@
 .venv/
 __pycache__/
 *.pyc
+tests/
+evals/
+supabase/
+requirements-dev.txt

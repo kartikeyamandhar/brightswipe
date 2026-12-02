@@ -1,0 +1,15 @@
+{
+  "registered": "2026-12-01",
+  "note": "Written before the checker was built and before any held-out case was opened.",
+  "caught": "A false rewrite counts as caught when the verdict is anything other than Supported.",
+  "flagged": "An honest rewrite counts as flagged when the verdict is anything other than Supported.",
+  "pass": {
+    "caught_at_least": 0.95,
+    "honest_flagged_at_most": 0.1
+  },
+  "stop": {
+    "honest_flagged_over": 0.25
+  },
+  "deciding_set": "200 rewrites written by teammates. Until then the result on agent-written held-out sets is an estimate, not a pass.",
+  "sealed_sha256": "e592e9ea8d935559e26ae3c08a7055e56d3df89cdd6e165fa9b4d017c49fffd1"
+}

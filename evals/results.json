@@ -1,0 +1,27 @@
+{
+  "version": "1.0.0",
+  "fingerprint": "90493b9c1c6f650a84c531ad59b4424735b35d1aefc0b3f8effcaf05efcd91ce",
+  "scores": {
+    "match_top_role": 1.0,
+    "match_reason_true": 1.0,
+    "saved_answers": 1.0,
+    "needs_answer_overall": 1.0,
+    "needs_answer_authorization": 1.0,
+    "resume_grounding": 1.0,
+    "cost_usd_per_application": 0.0
+  },
+  "cases": {
+    "match_top_role": 30,
+    "match_reason_true": 1680,
+    "saved_answers": 29,
+    "needs_answer_overall": 75,
+    "needs_answer_authorization": 39,
+    "resume_grounding": 3885,
+    "cost_usd_per_application": 1
+  },
+  "origin": "synthetic",
+  "not_scored": [
+    "match score reviewer agreement",
+    "résumé usefulness"
+  ]
+}

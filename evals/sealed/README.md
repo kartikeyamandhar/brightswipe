@@ -1,0 +1,1 @@
+`rewrites_blind_b.json` has not been opened or scored. Open it only after a new checker is frozen, score it once, and record the result in `check_results.json` whatever it is. After that it is spent, like `rewrites_blind_a.json`.

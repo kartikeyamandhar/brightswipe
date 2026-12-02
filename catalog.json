@@ -1,40 +1,713 @@
 {
   "questions": {
-    "remote": {"text": "Are you comfortable working in a hybrid role?", "type": "choice", "choices": ["Yes", "No"]},
-    "portfolio": {"text": "What is your portfolio URL?", "type": "text", "required": false},
-    "availability": {"text": "When are you available to start?", "type": "choice", "choices": ["May", "June", "July"]},
-    "availability_extended": {"text": "When are you available to start?", "type": "choice", "choices": ["May", "June", "July", "August"]},
-    "sponsorship": {"text": "Will you now or in the future require employment visa sponsorship?", "type": "choice", "choices": ["Yes", "No"], "sensitive": "Sponsorship"},
-    "sponsorship_at_start": {"text": "Would you need employer sponsorship to begin this role?", "type": "choice", "choices": ["Yes", "No"], "sensitive": "Sponsorship"},
-    "authorization": {"text": "Are you currently authorized to work in the United States?", "type": "choice", "choices": ["Yes", "No"], "sensitive": "Work authorization"},
-    "demographics": {"text": "Do you wish to self-identify as a veteran?", "type": "choice", "choices": ["Yes", "No", "Prefer not to answer"], "sensitive": "Demographics", "required": false},
-    "project": {"text": "In one or two sentences, describe a software project you are proud of.", "type": "text"},
-    "language": {"text": "Which programming language would you prefer to use in an interview?", "type": "choice", "choices": ["Python", "Java", "JavaScript", "Other"]}
+    "remote": {
+      "text": "Are you comfortable working in a hybrid role?",
+      "type": "choice",
+      "choices": [
+        "Yes",
+        "No"
+      ]
+    },
+    "relocate": {
+      "text": "Are you willing to relocate for this role?",
+      "type": "choice",
+      "choices": [
+        "Yes",
+        "No"
+      ]
+    },
+    "portfolio": {
+      "text": "What is your portfolio URL?",
+      "type": "text",
+      "required": false
+    },
+    "availability": {
+      "text": "When are you available to start?",
+      "type": "choice",
+      "choices": [
+        "May",
+        "June",
+        "July"
+      ]
+    },
+    "availability_extended": {
+      "text": "When are you available to start?",
+      "type": "choice",
+      "choices": [
+        "May",
+        "June",
+        "July",
+        "August"
+      ]
+    },
+    "sponsorship": {
+      "text": "Will you now or in the future require employment visa sponsorship?",
+      "type": "choice",
+      "choices": [
+        "Yes",
+        "No"
+      ],
+      "sensitive": "Sponsorship"
+    },
+    "sponsorship_at_start": {
+      "text": "Would you need employer sponsorship to begin this role?",
+      "type": "choice",
+      "choices": [
+        "Yes",
+        "No"
+      ],
+      "sensitive": "Sponsorship"
+    },
+    "authorization": {
+      "text": "Are you currently authorized to work in the United States?",
+      "type": "choice",
+      "choices": [
+        "Yes",
+        "No"
+      ],
+      "sensitive": "Work authorization"
+    },
+    "authorization_both": {
+      "text": "Are you authorized to work in the United States, and can you do so without sponsorship?",
+      "type": "choice",
+      "choices": [
+        "Yes",
+        "No"
+      ],
+      "sensitive": "Work authorization"
+    },
+    "citizenship": {
+      "text": "Are you a U.S. citizen or U.S. national?",
+      "type": "choice",
+      "choices": [
+        "Yes",
+        "No"
+      ],
+      "sensitive": "Work authorization"
+    },
+    "graduated_by": {
+      "text": "Will you have finished your degree before August 2027?",
+      "type": "choice",
+      "choices": [
+        "Yes",
+        "No"
+      ],
+      "fresh": true
+    },
+    "demographics": {
+      "text": "Do you wish to self-identify as a veteran?",
+      "type": "choice",
+      "choices": [
+        "Yes",
+        "No",
+        "Prefer not to answer"
+      ],
+      "sensitive": "Demographics",
+      "required": false
+    },
+    "disability": {
+      "text": "Do you wish to self-identify as having a disability?",
+      "type": "choice",
+      "choices": [
+        "Yes",
+        "No",
+        "Prefer not to answer"
+      ],
+      "sensitive": "Demographics",
+      "required": false
+    },
+    "project": {
+      "text": "In one or two sentences, describe a software project you are proud of.",
+      "type": "text",
+      "long": true
+    },
+    "why": {
+      "text": "Why do you want to work on this team?",
+      "type": "text",
+      "long": true
+    },
+    "language": {
+      "text": "Which programming language would you prefer to use in an interview?",
+      "type": "choice",
+      "choices": [
+        "Python",
+        "Java",
+        "JavaScript",
+        "Other"
+      ]
+    }
   },
-  "common_questions": ["remote", "portfolio", "availability", "sponsorship", "authorization", "demographics"],
+  "common_questions": [
+    "remote",
+    "relocate",
+    "portfolio",
+    "availability",
+    "language",
+    "authorization",
+    "sponsorship",
+    "demographics",
+    "disability"
+  ],
   "profile_fields": {
     "email": "Application email",
     "name": "Full name",
     "phone": "Phone number",
     "school": "College or university",
-    "graduation": "Expected or actual graduation"
+    "graduation": "Expected or actual graduation",
+    "location": "Current city and state"
   },
   "employers": [
     {
-      "id": "northstar", "name": "Northstar Systems", "active": true, "monogram": "N", "color": "green",
+      "id": "northstar",
+      "name": "Northstar Systems",
+      "active": true,
+      "monogram": "N",
       "description": "Software for complex logistics and operations.",
+      "confirmation_seconds": 12,
+      "stages": [
+        {
+          "after_hours": 0,
+          "stage": "Application received"
+        },
+        {
+          "after_hours": 20,
+          "stage": "In review"
+        }
+      ],
+      "apply_url": "https://careers.example.com/northstar",
       "jobs": [
-        {"id": "northstar-platform", "title": "Platform Engineering Intern", "location": "Seattle, WA · Hybrid", "kind": "Internship", "open": true, "sponsorship": {"label": "Unknown", "detail": "The sample posting does not specify sponsorship."}, "description": "Help improve the internal platform behind shipment tracking. You’ll build a small service, add observability, and pair with an engineer to ship a reliability improvement. Familiarity with Python, APIs, and version control is helpful.", "form": ["remote", "portfolio", "availability", "authorization", "sponsorship"]},
-        {"id": "northstar-backend", "title": "Backend Software Engineering Intern", "location": "Seattle, WA · Hybrid", "kind": "Internship", "open": true, "sponsorship": {"label": "Stated", "detail": "The sample posting states that sponsorship may be considered for this role."}, "description": "Build APIs that help logistics teams track shipments and resolve delays. You’ll work with a mentor to design a change, write tests, and ship it to a staging environment. Coursework or project experience with a backend language and databases is helpful.", "form": ["remote", "portfolio", "availability_extended", "project", "sponsorship", "authorization", "demographics"]},
-        {"id": "northstar-product", "title": "Associate Software Engineer", "location": "Denver, CO · Hybrid", "kind": "Entry level", "open": true, "sponsorship": {"label": "Unknown", "detail": "The sample posting does not specify sponsorship."}, "description": "Join a small product team building features for logistics coordinators. You’ll pair on code reviews, learn the deployment process, and improve a customer workflow across the frontend and backend.", "form": ["remote", "portfolio", "language", "sponsorship"]}
+        {
+          "id": "northstar-backend",
+          "title": "Backend Software Engineering Intern",
+          "location": "Seattle, WA (hybrid)",
+          "kind": "Internship",
+          "open": true,
+          "closes": null,
+          "sponsorship": {
+            "label": "Stated",
+            "summary": "May sponsor",
+            "detail": "The posting says sponsorship may be considered for this role."
+          },
+          "description": "Build APIs that help logistics teams track shipments and resolve delays. You’ll work with a mentor to design a change, write tests, and ship it to staging.",
+          "work": [
+            "Design and build REST APIs with a mentor",
+            "Write SQL queries and Python services",
+            "Add unit testing around your change"
+          ],
+          "required": [
+            "Python",
+            "SQL",
+            "REST APIs"
+          ],
+          "preferred": [
+            "Docker",
+            "Unit testing"
+          ],
+          "grad_window": [
+            "2027-12",
+            "2029-06"
+          ],
+          "form": [
+            "remote",
+            "portfolio",
+            "availability_extended",
+            "project",
+            "sponsorship",
+            "authorization",
+            "demographics"
+          ]
+        },
+        {
+          "id": "northstar-platform",
+          "title": "Platform Engineering Intern",
+          "location": "Seattle, WA (hybrid)",
+          "kind": "Internship",
+          "open": true,
+          "closes": null,
+          "sponsorship": {
+            "label": "Unknown",
+            "summary": "Posting doesn’t say",
+            "detail": "This posting doesn’t mention sponsorship, and the simulated public records have no history."
+          },
+          "description": "Help improve the internal platform behind shipment tracking. You’ll build a small service, add monitoring, and pair with an engineer on a reliability improvement.",
+          "work": [
+            "Build a small Python service in Docker",
+            "Add monitoring with Prometheus",
+            "Work in Linux and Git every day"
+          ],
+          "required": [
+            "Python",
+            "Docker",
+            "Linux"
+          ],
+          "preferred": [
+            "Monitoring",
+            "Prometheus",
+            "Git"
+          ],
+          "grad_window": [
+            "2027-12",
+            "2029-06"
+          ],
+          "form": [
+            "remote",
+            "portfolio",
+            "availability",
+            "authorization",
+            "sponsorship"
+          ]
+        },
+        {
+          "id": "northstar-product",
+          "title": "Associate Software Engineer",
+          "location": "Denver, CO (hybrid)",
+          "kind": "Entry level",
+          "open": true,
+          "closes": null,
+          "sponsorship": {
+            "label": "Unknown",
+            "summary": "Posting doesn’t say",
+            "detail": "This posting doesn’t mention sponsorship, and the simulated public records have no history."
+          },
+          "description": "Join a small product team building features for logistics coordinators. You’ll pair on code reviews, learn the deployment process, and improve a customer workflow across the frontend and backend.",
+          "work": [
+            "Build features in JavaScript and Python",
+            "Review code with the team in Git",
+            "Improve CI/CD for your service"
+          ],
+          "required": [
+            "JavaScript",
+            "Python",
+            "Git"
+          ],
+          "preferred": [
+            "React",
+            "CI/CD"
+          ],
+          "grad_window": [
+            "2026-12",
+            "2027-08"
+          ],
+          "form": [
+            "remote",
+            "portfolio",
+            "language",
+            "graduated_by",
+            "sponsorship"
+          ]
+        }
       ]
     },
     {
-      "id": "harborline", "name": "Harborline Labs", "active": true, "monogram": "H", "color": "blue",
+      "id": "harborline",
+      "name": "Harborline Labs",
+      "active": true,
+      "monogram": "H",
       "description": "Developer tools for teams that build with data.",
+      "confirmation_seconds": 20,
+      "stages": [
+        {
+          "after_hours": 0,
+          "stage": "Application received"
+        },
+        {
+          "after_hours": 20,
+          "stage": "In review"
+        }
+      ],
+      "apply_url": "https://careers.example.com/harborline",
       "jobs": [
-        {"id": "harborline-fullstack", "title": "Full Stack Engineering Intern", "location": "Austin, TX · Hybrid", "kind": "Internship", "open": true, "sponsorship": {"label": "Unknown", "detail": "The sample posting does not specify sponsorship."}, "description": "Work with a product engineer to build a new workflow in a developer dashboard. You’ll build and test a UI, connect it to an API, and share a short demo at the end of the internship.", "form": ["remote", "portfolio", "availability_extended", "project", "sponsorship_at_start", "authorization"]},
-        {"id": "harborline-software", "title": "Software Engineer, Early Career", "location": "Austin, TX · Hybrid", "kind": "Entry level", "open": true, "sponsorship": {"label": "Known history", "detail": "Simulated employer records indicate past sponsorship. The sample posting does not specify sponsorship for this role."}, "description": "Improve data ingestion workflows in a collaborative engineering team. You’ll work on small backend changes, write tests, and investigate reliability reports as you learn the system.", "form": ["remote", "portfolio", "availability", "language", "sponsorship", "demographics"]}
+        {
+          "id": "harborline-fullstack",
+          "title": "Full Stack Engineering Intern",
+          "location": "Austin, TX (hybrid)",
+          "kind": "Internship",
+          "open": true,
+          "closes": null,
+          "sponsorship": {
+            "label": "Unknown",
+            "summary": "Posting doesn’t say",
+            "detail": "This posting doesn’t mention sponsorship, and the simulated public records have no history."
+          },
+          "description": "Work with a product engineer to build a new workflow in a developer dashboard. You’ll build and test a UI, connect it to an API, and share a short demo at the end.",
+          "work": [
+            "Build a UI in React and TypeScript",
+            "Connect it to REST APIs",
+            "Test it with the team"
+          ],
+          "required": [
+            "JavaScript",
+            "React",
+            "REST APIs"
+          ],
+          "preferred": [
+            "TypeScript",
+            "CSS"
+          ],
+          "grad_window": [
+            "2027-12",
+            "2029-06"
+          ],
+          "form": [
+            "remote",
+            "portfolio",
+            "availability_extended",
+            "project",
+            "sponsorship_at_start",
+            "authorization"
+          ]
+        },
+        {
+          "id": "harborline-data",
+          "title": "Data Platform Intern",
+          "location": "Austin, TX (hybrid)",
+          "kind": "Internship",
+          "open": true,
+          "closes": null,
+          "sponsorship": {
+            "label": "Known",
+            "summary": "Has sponsored before",
+            "detail": "Simulated public records show this employer has sponsored before. This posting doesn’t say."
+          },
+          "description": "Help customers load data reliably. You’ll write pipelines, measure them, and fix the slow ones.",
+          "work": [
+            "Write data pipelines in Python and SQL",
+            "Schedule jobs with Airflow",
+            "Tune queries in PostgreSQL"
+          ],
+          "required": [
+            "Python",
+            "SQL",
+            "PostgreSQL"
+          ],
+          "preferred": [
+            "Airflow",
+            "pandas"
+          ],
+          "grad_window": [
+            "2027-12",
+            "2029-06"
+          ],
+          "form": [
+            "remote",
+            "availability",
+            "language",
+            "sponsorship",
+            "authorization",
+            "demographics"
+          ]
+        },
+        {
+          "id": "harborline-software",
+          "title": "Software Engineer, Early Career",
+          "location": "Austin, TX (hybrid)",
+          "kind": "Entry level",
+          "open": true,
+          "closes": null,
+          "sponsorship": {
+            "label": "Known",
+            "summary": "Has sponsored before",
+            "detail": "Simulated public records show this employer has sponsored before. This posting doesn’t say."
+          },
+          "description": "Improve data ingestion in a collaborative engineering team. You’ll make small backend changes, write tests, and investigate reliability reports as you learn the system.",
+          "work": [
+            "Write Java and Python services",
+            "Work with Kafka",
+            "Add unit testing and monitoring"
+          ],
+          "required": [
+            "Java",
+            "Python",
+            "SQL"
+          ],
+          "preferred": [
+            "Kafka",
+            "Unit testing"
+          ],
+          "grad_window": [
+            "2026-12",
+            "2027-08"
+          ],
+          "form": [
+            "remote",
+            "portfolio",
+            "availability",
+            "language",
+            "graduated_by",
+            "sponsorship",
+            "demographics"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lanternway",
+      "name": "Lanternway Health",
+      "active": true,
+      "monogram": "L",
+      "description": "Scheduling and records for community clinics.",
+      "confirmation_seconds": null,
+      "stages": [
+        {
+          "after_hours": 0,
+          "stage": "Application received"
+        },
+        {
+          "after_hours": 20,
+          "stage": "In review"
+        }
+      ],
+      "apply_url": "https://careers.example.com/lanternway",
+      "jobs": [
+        {
+          "id": "lanternway-frontend",
+          "title": "Frontend Engineering Intern",
+          "location": "Los Angeles, CA (hybrid)",
+          "kind": "Internship",
+          "open": true,
+          "closes": null,
+          "sponsorship": {
+            "label": "Known",
+            "summary": "Has sponsored before",
+            "detail": "Simulated public records show this employer has sponsored before. This posting doesn’t say."
+          },
+          "description": "Make appointment booking easier for patients. You’ll build accessible screens with a designer and test them with clinic staff.",
+          "work": [
+            "Build screens in JavaScript, HTML, and CSS",
+            "Check accessibility on every page",
+            "Prototype with a designer in Figma"
+          ],
+          "required": [
+            "JavaScript",
+            "HTML",
+            "CSS"
+          ],
+          "preferred": [
+            "React",
+            "Accessibility",
+            "Figma"
+          ],
+          "grad_window": [
+            "2027-12",
+            "2029-06"
+          ],
+          "form": [
+            "remote",
+            "portfolio",
+            "availability",
+            "why",
+            "sponsorship",
+            "authorization",
+            "disability"
+          ]
+        },
+        {
+          "id": "lanternway-claims",
+          "title": "Software Engineer I, Claims",
+          "location": "Los Angeles, CA (hybrid)",
+          "kind": "Entry level",
+          "open": true,
+          "closes": null,
+          "sponsorship": {
+            "label": "Unknown",
+            "summary": "Posting doesn’t say",
+            "detail": "This posting doesn’t mention sponsorship, and the simulated public records have no history."
+          },
+          "description": "Build the service that checks insurance claims. You’ll own a small part of it, with a senior engineer reviewing your designs.",
+          "work": [
+            "Write Java services with Spring Boot",
+            "Model claims data in SQL",
+            "Deploy with Docker and AWS"
+          ],
+          "required": [
+            "Java",
+            "SQL",
+            "Spring Boot"
+          ],
+          "preferred": [
+            "Docker",
+            "AWS"
+          ],
+          "grad_window": [
+            "2026-12",
+            "2027-08"
+          ],
+          "form": [
+            "relocate",
+            "language",
+            "graduated_by",
+            "sponsorship",
+            "authorization",
+            "demographics"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "quillfield",
+      "name": "Quillfield Energy",
+      "active": true,
+      "monogram": "Q",
+      "description": "Forecasting and control software for power grids.",
+      "confirmation_seconds": 45,
+      "stages": [
+        {
+          "after_hours": 0,
+          "stage": "Application received"
+        },
+        {
+          "after_hours": 20,
+          "stage": "In review"
+        }
+      ],
+      "apply_url": "https://careers.example.com/quillfield",
+      "jobs": [
+        {
+          "id": "quillfield-ml",
+          "title": "Machine Learning Engineering Intern",
+          "location": "Chicago, IL (on site)",
+          "kind": "Internship",
+          "open": true,
+          "closes": null,
+          "sponsorship": {
+            "label": "Unknown",
+            "summary": "Posting doesn’t say",
+            "detail": "This posting doesn’t mention sponsorship, and the simulated public records have no history."
+          },
+          "description": "Help forecast electricity demand. You’ll clean data, train a model, and compare it against the one we run today.",
+          "work": [
+            "Train models in Python with scikit-learn",
+            "Prepare data with pandas and SQL",
+            "Report results each week"
+          ],
+          "required": [
+            "Python",
+            "Machine learning",
+            "pandas"
+          ],
+          "preferred": [
+            "scikit-learn",
+            "SQL"
+          ],
+          "grad_window": [
+            "2027-12",
+            "2029-06"
+          ],
+          "form": [
+            "relocate",
+            "availability_extended",
+            "project",
+            "sponsorship",
+            "authorization"
+          ]
+        },
+        {
+          "id": "quillfield-backend",
+          "title": "Backend Engineer, New Grad",
+          "location": "Chicago, IL (on site)",
+          "kind": "Entry level",
+          "open": true,
+          "closes": null,
+          "sponsorship": {
+            "label": "Stated",
+            "summary": "Won’t sponsor",
+            "detail": "The posting says this role is not eligible for visa sponsorship now or later.",
+            "excludes": true
+          },
+          "description": "Build the services that collect meter readings from thousands of sites.",
+          "work": [
+            "Write Python services and REST APIs",
+            "Store readings in PostgreSQL",
+            "Run services in Docker"
+          ],
+          "required": [
+            "Python",
+            "SQL",
+            "REST APIs"
+          ],
+          "preferred": [
+            "PostgreSQL",
+            "Docker"
+          ],
+          "grad_window": [
+            "2026-12",
+            "2027-08"
+          ],
+          "form": [
+            "relocate",
+            "language",
+            "authorization_both",
+            "graduated_by"
+          ]
+        },
+        {
+          "id": "quillfield-controls",
+          "title": "Grid Controls Software Intern",
+          "location": "Chicago, IL (on site)",
+          "kind": "Internship",
+          "open": true,
+          "closes": null,
+          "sponsorship": {
+            "label": "Stated",
+            "summary": "Citizens only",
+            "detail": "The posting says U.S. citizenship is required for this role.",
+            "excludes": true
+          },
+          "description": "Work on software that monitors substation equipment.",
+          "work": [
+            "Write Python tools for test equipment",
+            "Work in Linux and Git",
+            "Document your changes"
+          ],
+          "required": [
+            "Python",
+            "Linux",
+            "Git"
+          ],
+          "preferred": [
+            "C++"
+          ],
+          "grad_window": [
+            "2027-12",
+            "2029-06"
+          ],
+          "form": [
+            "relocate",
+            "citizenship",
+            "availability"
+          ]
+        },
+        {
+          "id": "quillfield-mobile",
+          "title": "Mobile Engineering Intern",
+          "location": "Chicago, IL (on site)",
+          "kind": "Internship",
+          "open": false,
+          "closes": null,
+          "sponsorship": {
+            "label": "Unknown",
+            "summary": "Posting doesn’t say",
+            "detail": "This posting doesn’t mention sponsorship, and the simulated public records have no history."
+          },
+          "description": "Build the field technician app.",
+          "work": [
+            "Build screens in Kotlin"
+          ],
+          "required": [
+            "Kotlin"
+          ],
+          "preferred": [
+            "Git"
+          ],
+          "grad_window": [
+            "2027-12",
+            "2029-06"
+          ],
+          "form": [
+            "relocate",
+            "sponsorship"
+          ]
+        }
       ]
     }
   ]

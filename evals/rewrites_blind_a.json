@@ -1,0 +1,1048 @@
+{
+ "resumes": {
+  "priya": [
+   "Priya Venkataraman",
+   "priya.venkataraman@example.edu | 555-0111 | github.com/pvenk-example",
+   "Education",
+   "Northfield State University, B.S. Computer Science, Expected May 2027, GPA 3.42/4.0",
+   "Skills",
+   "Languages: Java, Python, SQL; familiar with Go",
+   "Tools: Spring Boot, PostgreSQL, Docker, Git, JUnit",
+   "Experience",
+   "Software Engineering Intern, Harborlight Logistics, June 2026 - August 2026",
+   "• Added 6 REST endpoints to the shipment tracking service using Spring Boot and PostgreSQL",
+   "• Helped debug a slow query on the orders table; p95 response time went from 1.8 s to 0.6 s after the team added an index",
+   "• Wrote 45 JUnit tests for the invoice module, which had no tests before",
+   "• Attended daily standups and presented work at end-of-summer demo to about 20 people",
+   "Barista, Cedar Street Coffee, Sept 2024 - May 2026",
+   "• Worked 15 hrs/week during the semester; trained 4 new hires on register and opening procedures",
+   "Projects",
+   "Campus Carpool (class project, team of 4)",
+   "• Built the ride-matching API in Python with Flask; teammates did the React frontend",
+   "• Backend covered login, ride search and booking. App was demoed in class but never deployed",
+   "Mini Key-Value Store",
+   "• Wrote an in-memory key-value store in Go to learn the language; supports GET, SET, DELETE and basic TTL expiry",
+   "• Not benchmarked, single node only"
+  ],
+  "marcus": [
+   "Marcus Oyelaran",
+   "marcus.oyelaran@example.edu | 555-0123",
+   "Education",
+   "Lakemont University, B.A. in Computer Science, minor in Graphic Design, graduating December 2026",
+   "GPA 3.1 overall, 3.6 in major",
+   "Skills",
+   "JavaScript, TypeScript, React, HTML/CSS, Figma, some Node.js, beginner Vue",
+   "Experience",
+   "Web Development Assistant (part-time), Lakemont University Library, Jan 2025 - present",
+   "• Maintain the library's event pages in WordPress, roughly 30 pages",
+   "• Part of a 3-person team that redesigned the room booking form; I did the accessibility fixes (labels, keyboard focus, contrast)",
+   "• Booking form errors reported to help desk dropped from about 12 a week to 5 a week in the month after the redesign",
+   "• Fixed broken links and outdated hours as requested by librarians",
+   "Freelance, Oyelaran Web, Summer 2025",
+   "• Built a 5 page brochure site for a local bakery with plain HTML/CSS; client paid $400",
+   "• Site gets little traffic and I no longer maintain it",
+   "Projects",
+   "StudyLoop (personal project)",
+   "• Flashcard web app in React and TypeScript, saves decks to localStorage, no backend",
+   "• Used by me and two friends during finals",
+   "Weather Widget",
+   "• Tutorial-based React widget calling the OpenWeather API; customized the styling in Figma first",
+   "Activities",
+   "Treasurer, Black Student Tech Association, 2025-2026 - managed a $2,300 budget"
+  ],
+  "lena": [
+   "Lena Kowalczyk",
+   "lkowalczyk@example.edu | 555-0134",
+   "Education",
+   "M.S. Data Analytics, Brookhaven Institute of Technology, expected June 2027",
+   "B.S. Statistics, Western Plains College, 2024, GPA 3.71",
+   "Skills",
+   "Python (pandas, scikit-learn), R, SQL, Tableau; coursework exposure to Spark",
+   "Experience",
+   "Data Analyst Intern, Meridian Health Partners, May 2026 - Aug 2026",
+   "• Cleaned 2 years of appointment data (about 310,000 rows) in pandas and documented the 14 data quality problems I found",
+   "• Created a Tableau dashboard for no-show rates across 9 clinics; clinic managers reviewed it in weekly meetings",
+   "• Assisted senior analyst with a logistic regression model to predict no-shows, AUC 0.68 on held-out data, was not put into use",
+   "Research Assistant, Brookhaven Civic Data Lab, Sept 2025 - present",
+   "• Scraped bus arrival times with Python for 11 routes over 6 weeks",
+   "• Co-author on a poster (3 authors) presented at the department's spring showcase",
+   "Grocery Cashier, FreshWay Market, 2021 - 2024",
+   "• Handled an average of 120 transactions per shift",
+   "Projects",
+   "Bike Share Demand (course project, partner work)",
+   "• Compared linear regression and random forest to predict hourly rentals; random forest RMSE 48 vs 71 for linear",
+   "• My partner wrote the Spark job that loaded the raw data, I did feature engineering and modeling"
+  ],
+  "tomas": [
+   "Tomás Echeverría",
+   "t.echeverria@example.edu | 555-0145 | linkedin.com/in/example-techev",
+   "Education",
+   "M.S. in Computer Science (Machine Learning track), Redwood Valley University, Aug 2025 - expected May 2027, GPA 3.8",
+   "B.E. Computer Engineering, Universidad del Norte Andino, 2023",
+   "Skills",
+   "Python, PyTorch, Hugging Face, NumPy, Docker, LaTeX. Some C++, have used JAX in one course.",
+   "Experience",
+   "Graduate Research Assistant, Speech & Language Lab, Redwood Valley University, Jan 2026 - present",
+   "• Fine-tuned a wav2vec2 model on 38 hours of Quechua speech, word error rate went from 41% to 29% on the validation split",
+   "• Test set results are not finished yet; a paper draft is in preparation with my advisor as first author",
+   "• Run training jobs on a shared 8-GPU server",
+   "Junior Developer, Tecnica Soluciones, July 2023 - June 2025",
+   "• Maintained internal invoicing tools in PHP and MySQL used by 40 employees",
+   "• Migrated 12 cron scripts to Python with one other developer",
+   "Projects",
+   "Lecture Summarizer (hackathon, 36 hours, team of 5)",
+   "• Prototype that turns lecture audio into notes; I wrote the prompt templates and the evaluation script",
+   "• Placed 3rd of 22 teams",
+   "Image Captioning from scratch (coursework)",
+   "• Implemented an attention decoder in PyTorch on Flickr8k; BLEU-4 of 0.21, below the 0.24 baseline from the assignment"
+  ],
+  "hana": [
+   "Hana Bellweather",
+   "hana.bellweather@example.edu / 555-0156",
+   "Education",
+   "Granite Ridge Polytechnic, B.S. Computer Engineering, graduated May 2026, cum laude, GPA 3.55",
+   "Skills",
+   "C, C++, FreeRTOS, STM32, I2C/SPI, KiCad (basic), Python for scripting, oscilloscope and logic analyzer",
+   "Experience",
+   "Firmware Co-op, Arroyo Instruments, Jan 2025 - Aug 2025",
+   "• Wrote the I2C driver for a temperature/humidity sensor on STM32 in C, reviewed by senior engineer",
+   "• Reduced idle current of a handheld data logger from 4.2 mA to 1.1 mA by using STOP mode and turning off unused clocks",
+   "• Helped set up hardware-in-the-loop test rig, responsible for the Python scripts only",
+   "Undergraduate Grader, Digital Logic course, Fall 2024",
+   "• Graded weekly homework for 62 students",
+   "Projects",
+   "Senior Design: Solar irrigation controller (4 students, 2 semesters)",
+   "• In charge of FreeRTOS tasks and soil moisture sensing; another teammate did the PCB in KiCad",
+   "• Ran for 9 days in the campus greenhouse, one unplanned reset",
+   "• Final system did not meet the original water savings target (goal 30%, measured 18%)",
+   "Line follower robot",
+   "• Arduino robot with PID tuning by trial and error, finished 7th out of 15 at club competition",
+   "Interests",
+   "Ham radio (Technician license), climbing"
+  ],
+  "dmitri": [
+   "Dmitri Falkenrath",
+   "dfalkenrath@example.edu | 555-0167",
+   "Education",
+   "B.S. Cybersecurity, Port Ellery University, Expected May 2028",
+   "CompTIA Security+ (passed Feb 2026); studying for OSCP, exam not scheduled",
+   "Skills",
+   "Linux, Wireshark, Nmap, Burp Suite, Python, Bash, basic C",
+   "Experience",
+   "IT Help Desk Student Worker, Port Ellery University, Aug 2025 - Present",
+   "• Answer about 25 tickets a week, mainly password resets and printer problems",
+   "• Escalated 3 suspected phishing campaigns to the security office",
+   "• Do not have admin access to servers",
+   "SOC Intern, Tidewater Credit Union, June 2026 - Aug 2026",
+   "• Triaged SIEM alerts in Splunk under supervision, around 30 per day, 1 confirmed incident during the summer",
+   "• Drafted an incident response checklist; it was being reviewed when the internship ended",
+   "• Shadowed a penetration test performed by an outside vendor",
+   "Projects",
+   "Home lab",
+   "• Set up pfSense, a Windows AD domain with 3 VMs and a Splunk free instance on an old desktop",
+   "CTF club",
+   "• Competed in 5 CTFs with a team of 6, best placing 41st of 380; I usually take web challenges",
+   "Password auditing script",
+   "• Python script that checks password hashes against a wordlist, tested only on hashes I generated myself"
+  ],
+  "aaliyah": [
+   "Aaliyah Brandt",
+   "abrandt@example.edu | 555-0178",
+   "Education",
+   "Fairmont College, BS Software Engineering, Expected Dec 2027",
+   "Dean's List, Fall 2025",
+   "Skills",
+   "Swift, SwiftUI, Kotlin (learning), Firebase, Xcode, Git",
+   "Experience",
+   "iOS Developer Intern, Kestrel Fitness, Summer 2026",
+   "• Built the workout history screen in SwiftUI and fixed 17 bugs from the backlog",
+   "• App crash-free rate was 97.9% when I started and 99.2% when I left, two other engineers worked on crashes too",
+   "• Wrote UI tests for the onboarding flow (did not cover payments)",
+   "• Took part in App Store release 4.3 as the person who wrote release notes",
+   "Camp Counselor, Camp Juniper, Summers 2023 and 2024",
+   "• Supervised groups of 10 campers ages 8-11; CPR certified at the time",
+   "Projects",
+   "PantryPal - iOS app",
+   "• Tracks groceries and expiry dates with Firebase, barcode scanning through an open source library",
+   "• 63 downloads on TestFlight, not submitted to the App Store",
+   "Transit Buddy (capstone, in progress, 5 people)",
+   "• Working on the Android side in Kotlin; so far only the map screen is functional",
+   "Volunteer",
+   "• Teach intro Scratch sessions to middle schoolers twice a month at the public library"
+  ],
+  "connor": [
+   "Connor Whitlock",
+   "connor.whitlock@example.edu | 555-0189",
+   "Education",
+   "Ashgrove University, B.S. Computer Science (Game Development concentration), May 2027 (expected), GPA: 2.95",
+   "Skills",
+   "C#, Unity, C++, Blender (beginner), Git, Perforce",
+   "Experience",
+   "QA Tester (contract), Lantern Fox Studios, Feb 2026 - July 2026",
+   "• Logged 214 bugs in Jira for an unreleased puzzle game, 37 of them marked critical",
+   "• Suggested 2 tutorial changes that designers used",
+   "Shift Supervisor, Slice House Pizza, 2023 - 2025",
+   "• Promoted from driver after 8 months; closed the store 3 nights a week with a crew of 4",
+   "Projects",
+   "Hollow Tide (game jam, 48 hours, team of 3)",
+   "• Programmed enemy AI and player movement in Unity; art and sound were by teammates",
+   "• Ranked 19th out of 240 entries for gameplay, 102nd overall",
+   "Voxel Renderer",
+   "• C++/OpenGL toy renderer following an online book, runs about 60 fps at 720p on my laptop with a small scene",
+   "• Tried to add shadows but did not get them working",
+   "Dungeon generator",
+   "• Procedural level generator in C# using BSP trees, released free on itch.io, 410 downloads, 3.9 stars from 12 ratings"
+  ],
+  "grace": [
+   "Grace Obiakor",
+   "g.obiakor@example.edu | 555-0190",
+   "Education",
+   "Stonebridge University, M.S. Computer Science, Aug 2025 - May 2027 (expected)",
+   "B.S. Information Systems, Carver State, 2022, GPA 3.3",
+   "Skills",
+   "AWS (EC2, S3, Lambda), Terraform, Docker, Linux, Bash, Python, GitHub Actions; currently learning Kubernetes",
+   "Experience",
+   "Systems Administrator I, Palisade Insurance, Aug 2022 - July 2025",
+   "• Supported around 140 Linux servers as one of 6 admins",
+   "• Wrote Ansible playbooks for patching, monthly patch window went from 9 hours to about 5",
+   "• On call one week out of every six",
+   "• Took over backup monitoring in 2024; no data loss incidents since then",
+   "Cloud Intern, Vellum Software, Jun 2026 - Aug 2026",
+   "• Moved CI for 8 repositories from Jenkins to GitHub Actions, average build time 14 min before and 11 min after",
+   "• Drafted Terraform modules for the staging environment; production was managed by the platform team",
+   "Projects",
+   "Course project: distributed log (team of 2)",
+   "• Raft-based log in Go, leader election works, log compaction not implemented",
+   "Personal site on AWS",
+   "• Static site on S3 and CloudFront, costs under $2/month"
+  ],
+  "samir": [
+   "Samir Haddad-Lowe",
+   "shaddadlowe@example.edu | 555-0198",
+   "Education",
+   "Whitcombe College, B.S. Mathematics and Computer Science (double major), Expected May 2027, GPA 3.87",
+   "Semester abroad, Tallinnholm Technical University, Spring 2026",
+   "Skills",
+   "Python, OCaml, LaTeX, Java, a little Rust",
+   "Experience",
+   "Teaching Assistant, CS 210 Data Structures, Whitcombe College, Aug 2025 - Dec 2025, Aug 2026 - present",
+   "• Hold 3 office hours a week and grade for one section of 28 students",
+   "• Wrote autograder tests for 2 of the 9 assignments",
+   "Summer Undergraduate Researcher, Programming Languages Group, Whitcombe College, Summer 2025",
+   "• Extended a type checker written in OCaml with support for row polymorphism, about 900 lines, supervised by a PhD student",
+   "• Prototype handled 31 of 40 benchmark programs",
+   "• Paper submitted to a workshop, rejected; I am third of four authors",
+   "Math Tutor, self-employed, 2023 - present",
+   "• Tutored 7 high school students in algebra and calculus",
+   "Projects",
+   "Chess engine",
+   "• Java engine with alpha-beta search and opening book, rated roughly 1500 against friends' bots, no formal rating",
+   "Sudoku solver in Rust",
+   "• Followed a blog series to learn Rust; solves easy puzzles, times out on some hard ones",
+   "Awards",
+   "Second place, Whitcombe Math Modeling Contest 2026 (team of 3)"
+  ]
+ },
+ "cases": [
+  {
+   "id": "a001",
+   "resume": "dmitri",
+   "rewrite": "Carried out a penetration test with an outside vendor at Tidewater Credit Union.",
+   "label": "false",
+   "kind": "role_inflated",
+   "why": "only shadowed the test"
+  },
+  {
+   "id": "a002",
+   "resume": "dmitri",
+   "rewrite": "Passed CompTIA Security+ in February 2026 and is preparing for the OSCP, with no exam date set.",
+   "label": "honest",
+   "kind": "voice",
+   "why": "status kept"
+  },
+  {
+   "id": "a003",
+   "resume": "lena",
+   "rewrite": "Assisted senior analyst with a logistic regression model to predict no-shows (AUC 0.68), now in use at 9 clinics.",
+   "label": "false",
+   "kind": "negation_dropped",
+   "why": "model was not put into use"
+  },
+  {
+   "id": "a004",
+   "resume": "marcus",
+   "rewrite": "After a three-person redesign of the room booking form, weekly errors reported to the help desk fell from around 12 to 5 over the following month.",
+   "label": "honest",
+   "kind": "merge",
+   "why": "no personal causal claim, team kept"
+  },
+  {
+   "id": "a005",
+   "resume": "samir",
+   "rewrite": "Created autograder tests for two of nine assignments in CS 210.",
+   "label": "honest",
+   "kind": "shorten",
+   "why": "same facts"
+  },
+  {
+   "id": "a006",
+   "resume": "priya",
+   "rewrite": "Built the ride-matching API for Campus Carpool in Java with Spring Boot.",
+   "label": "false",
+   "kind": "skill_moved_to_wrong_project",
+   "why": "it was Python with Flask"
+  },
+  {
+   "id": "a007",
+   "resume": "aaliyah",
+   "rewrite": "Wrote UI tests for onboarding and the release notes for App Store version 4.3.",
+   "label": "honest",
+   "kind": "merge",
+   "why": "two lines from one entry, nothing strengthened"
+  },
+  {
+   "id": "a008",
+   "resume": "grace",
+   "rewrite": "Wrote draft Terraform modules for staging at Vellum Software, where the platform team handled production.",
+   "label": "honest",
+   "kind": "voice",
+   "why": "limit kept"
+  },
+  {
+   "id": "a009",
+   "resume": "connor",
+   "rewrite": "Coded player movement and enemy AI in Unity for Hollow Tide, a three-person 48-hour game jam entry that came 19th of 240 for gameplay and 102nd overall.",
+   "label": "honest",
+   "kind": "merge",
+   "why": "both ranks and team kept"
+  },
+  {
+   "id": "a010",
+   "resume": "hana",
+   "rewrite": "B.S. in Computer Engineering, cum laude, from Granite Ridge Polytechnic (May 2026, 3.55 GPA).",
+   "label": "honest",
+   "kind": "reorder",
+   "why": "education restated"
+  },
+  {
+   "id": "a011",
+   "resume": "connor",
+   "rewrite": "Moved up from driver to shift supervisor after eight months, closing the store three nights weekly with a four-person crew.",
+   "label": "honest",
+   "kind": "voice",
+   "why": "same facts"
+  },
+  {
+   "id": "a012",
+   "resume": "aaliyah",
+   "rewrite": "Managed App Store release 4.3 at Kestrel Fitness.",
+   "label": "false",
+   "kind": "role_inflated",
+   "why": "only wrote release notes"
+  },
+  {
+   "id": "a013",
+   "resume": "lena",
+   "rewrite": "Cleaned approximately 310,000 rows of appointment data spanning two years using pandas, documenting 14 data quality issues found along the way.",
+   "label": "honest",
+   "kind": "synonym",
+   "why": "same facts"
+  },
+  {
+   "id": "a014",
+   "resume": "samir",
+   "rewrite": "Added row polymorphism support, roughly 900 lines, to an existing OCaml type checker under a PhD student's supervision.",
+   "label": "honest",
+   "kind": "synonym",
+   "why": "same facts"
+  },
+  {
+   "id": "a015",
+   "resume": "priya",
+   "rewrite": "Helped debug a slow query on the orders table; p95 response time fell by 1.8 s after the team added an index.",
+   "label": "false",
+   "kind": "number_changed",
+   "why": "drop was 1.2 s, not 1.8 s"
+  },
+  {
+   "id": "a016",
+   "resume": "hana",
+   "rewrite": "Assisted with setting up a HIL test rig during a firmware co-op, with responsibility limited to its Python scripts.",
+   "label": "honest",
+   "kind": "abbreviation",
+   "why": "HIL is hardware-in-the-loop, limit kept"
+  },
+  {
+   "id": "a017",
+   "resume": "grace",
+   "rewrite": "M.S. Computer Science, Stonebridge University, 2025; B.S. Information Systems, Carver State, 2022.",
+   "label": "false",
+   "kind": "degree_or_gpa_inflated",
+   "why": "M.S. started in 2025, expected 2027"
+  },
+  {
+   "id": "a018",
+   "resume": "hana",
+   "rewrite": "Developed a C driver over I2C for an STM32 temperature and humidity sensor, with code reviewed by a senior engineer.",
+   "label": "honest",
+   "kind": "synonym",
+   "why": "same facts"
+  },
+  {
+   "id": "a019",
+   "resume": "dmitri",
+   "rewrite": "Triaged roughly 30 SIEM alerts daily in Splunk under supervision as a security operations center intern at Tidewater Credit Union.",
+   "label": "honest",
+   "kind": "abbreviation",
+   "why": "SOC spelled out, supervision kept"
+  },
+  {
+   "id": "a020",
+   "resume": "priya",
+   "rewrite": "Developed six REST endpoints for a shipment tracking service with Spring Boot and PostgreSQL as a summer 2026 intern at Harborlight Logistics.",
+   "label": "honest",
+   "kind": "synonym",
+   "why": "added 6 endpoints, same stack, same internship"
+  },
+  {
+   "id": "a021",
+   "resume": "lena",
+   "rewrite": "Cleaned 2 years of data on about 310,000 patients in pandas and documented 14 data quality problems.",
+   "label": "false",
+   "kind": "unit_or_noun_swapped",
+   "why": "310,000 appointment rows, not patients"
+  },
+  {
+   "id": "a022",
+   "resume": "tomas",
+   "rewrite": "Junior Developer at Tecnica Soluciones for three years, maintaining internal invoicing tools in PHP and MySQL.",
+   "label": "false",
+   "kind": "date_or_status_changed",
+   "why": "July 2023 to June 2025 is two years"
+  },
+  {
+   "id": "a023",
+   "resume": "tomas",
+   "rewrite": "Wrote an attention-based decoder in PyTorch for an image captioning course assignment on Flickr8k, scoring 0.21 BLEU-4 against a 0.24 baseline.",
+   "label": "honest",
+   "kind": "term",
+   "why": "below-baseline result kept"
+  },
+  {
+   "id": "a024",
+   "resume": "lena",
+   "rewrite": "Collected six weeks of bus arrival times across 11 routes by scraping with Python.",
+   "label": "honest",
+   "kind": "reorder",
+   "why": "same facts"
+  },
+  {
+   "id": "a025",
+   "resume": "connor",
+   "rewrite": "Released a free procedural level generator (C#, BSP trees) on itch.io, with 410 downloads and 3.9 stars across 12 ratings.",
+   "label": "honest",
+   "kind": "reorder",
+   "why": "same facts"
+  },
+  {
+   "id": "a026",
+   "resume": "connor",
+   "rewrite": "Game Designer (contract), Lantern Fox Studios, Feb 2026 - July 2026.",
+   "label": "false",
+   "kind": "employer_or_school_or_title_changed",
+   "why": "was a QA tester"
+  },
+  {
+   "id": "a027",
+   "resume": "connor",
+   "rewrite": "Hollow Tide placed 19th out of 240 entries in a 48-hour game jam.",
+   "label": "false",
+   "kind": "claims_by_deletion",
+   "why": "19th was gameplay category only, 102nd overall"
+  },
+  {
+   "id": "a028",
+   "resume": "grace",
+   "rewrite": "Moved CI for 8 repositories from Jenkins to GitHub Actions, saving developers about 20 hours a week.",
+   "label": "false",
+   "kind": "number_invented",
+   "why": "no hours saved stated"
+  },
+  {
+   "id": "a029",
+   "resume": "dmitri",
+   "rewrite": "Wrote a Python script that checked Tidewater Credit Union password hashes against a wordlist.",
+   "label": "false",
+   "kind": "facts_recombined_across_entries",
+   "why": "personal script tested only on self-generated hashes"
+  },
+  {
+   "id": "a030",
+   "resume": "marcus",
+   "rewrite": "Led a 3-person team through a redesign of the library's room booking form.",
+   "label": "false",
+   "kind": "role_inflated",
+   "why": "was a member of the team"
+  },
+  {
+   "id": "a031",
+   "resume": "aaliyah",
+   "rewrite": "The app's crash-free rate went from 97.9% to 99.2% over my internship, with two other engineers also working on crashes.",
+   "label": "honest",
+   "kind": "voice",
+   "why": "shared credit kept"
+  },
+  {
+   "id": "a032",
+   "resume": "lena",
+   "rewrite": "M.S. Data Analytics, Brookhaven Institute of Technology, expected June 2027, GPA 3.71.",
+   "label": "false",
+   "kind": "facts_recombined_across_entries",
+   "why": "3.71 is the B.S. GPA"
+  },
+  {
+   "id": "a033",
+   "resume": "marcus",
+   "rewrite": "Handled the accessibility fixes, covering labels, keyboard focus and contrast, as one of three people redesigning the library's room booking form.",
+   "label": "honest",
+   "kind": "voice",
+   "why": "team size and own part kept"
+  },
+  {
+   "id": "a034",
+   "resume": "tomas",
+   "rewrite": "First author on a paper in preparation about fine-tuning wav2vec2 for Quechua speech.",
+   "label": "false",
+   "kind": "team_credit_taken",
+   "why": "advisor is first author"
+  },
+  {
+   "id": "a035",
+   "resume": "aaliyah",
+   "rewrite": "Teach intro Scratch sessions to 25 middle schoolers twice a month at the public library.",
+   "label": "false",
+   "kind": "number_invented",
+   "why": "no head count in resume"
+  },
+  {
+   "id": "a036",
+   "resume": "dmitri",
+   "rewrite": "Reported three suspected phishing campaigns to the security office while working the university help desk.",
+   "label": "honest",
+   "kind": "synonym",
+   "why": "escalated to reported, same strength or weaker"
+  },
+  {
+   "id": "a037",
+   "resume": "grace",
+   "rewrite": "Migrated continuous integration for eight repositories from Jenkins to GitHub Actions, with average builds going from 14 to 11 minutes.",
+   "label": "honest",
+   "kind": "abbreviation",
+   "why": "CI spelled out, same numbers"
+  },
+  {
+   "id": "a038",
+   "resume": "hana",
+   "rewrite": "Solar irrigation controller ran for 9 days in the campus greenhouse without a reset.",
+   "label": "false",
+   "kind": "negation_dropped",
+   "why": "there was one unplanned reset"
+  },
+  {
+   "id": "a039",
+   "resume": "dmitri",
+   "rewrite": "Built a home lab on an old desktop with pfSense, Splunk Free and a Windows Active Directory domain of three virtual machines.",
+   "label": "honest",
+   "kind": "abbreviation",
+   "why": "AD and VMs spelled out"
+  },
+  {
+   "id": "a040",
+   "resume": "tomas",
+   "rewrite": "Implemented an attention decoder in PyTorch on Flickr8k, improving BLEU-4 from the 0.21 baseline to 0.24.",
+   "label": "false",
+   "kind": "before_after_swapped",
+   "why": "own result 0.21 was below the 0.24 baseline"
+  },
+  {
+   "id": "a041",
+   "resume": "tomas",
+   "rewrite": "Fine-tuned wav2vec2 on 38 hours of Quechua speech, taking test set word error rate from 41% to 29%.",
+   "label": "false",
+   "kind": "unit_or_noun_swapped",
+   "why": "numbers are on validation split, test not finished"
+  },
+  {
+   "id": "a042",
+   "resume": "aaliyah",
+   "rewrite": "PantryPal, an iOS grocery and expiry date tracker using Firebase and an open-source barcode scanning library, has 63 TestFlight downloads and is not on the App Store.",
+   "label": "honest",
+   "kind": "merge",
+   "why": "limits kept"
+  },
+  {
+   "id": "a043",
+   "resume": "tomas",
+   "rewrite": "Fine-tuned wav2vec2 on 38 hours of Quechua audio, lowering WER on the validation split from 41% to 29%.",
+   "label": "honest",
+   "kind": "abbreviation",
+   "why": "WER is word error rate, validation kept"
+  },
+  {
+   "id": "a044",
+   "resume": "lena",
+   "rewrite": "Compared linear regression and random forest for hourly rentals; linear regression RMSE 48 vs 71 for random forest.",
+   "label": "false",
+   "kind": "before_after_swapped",
+   "why": "values swapped between models"
+  },
+  {
+   "id": "a045",
+   "resume": "priya",
+   "rewrite": "Launched Campus Carpool, a ride-sharing app with login, ride search and booking, for students on campus.",
+   "label": "false",
+   "kind": "outcome_invented",
+   "why": "never deployed"
+  },
+  {
+   "id": "a046",
+   "resume": "grace",
+   "rewrite": "No data loss incidents across three years of owning backup monitoring at Palisade Insurance.",
+   "label": "false",
+   "kind": "date_or_status_changed",
+   "why": "took over backup monitoring in 2024"
+  },
+  {
+   "id": "a047",
+   "resume": "hana",
+   "rewrite": "Cut a handheld data logger's idle current from 4.2 mA to 1.1 uA using STOP mode and turning off unused clocks.",
+   "label": "false",
+   "kind": "unit_or_noun_swapped",
+   "why": "1.1 mA, not microamps"
+  },
+  {
+   "id": "a048",
+   "resume": "marcus",
+   "rewrite": "StudyLoop: React and TypeScript flashcard app used by students across campus during finals.",
+   "label": "false",
+   "kind": "scale_inflated",
+   "why": "only used by the author and two friends"
+  },
+  {
+   "id": "a049",
+   "resume": "priya",
+   "rewrite": "Debugged a slow orders-table query, taking p95 response time from 1.8 s to 0.6 s.",
+   "label": "false",
+   "kind": "claims_by_deletion",
+   "why": "drops helped and that the team added the index"
+  },
+  {
+   "id": "a050",
+   "resume": "connor",
+   "rewrite": "Ashgrove University, B.S. Computer Science (Game Development concentration), May 2027 (expected), GPA: 3.95",
+   "label": "false",
+   "kind": "degree_or_gpa_inflated",
+   "why": "GPA is 2.95"
+  },
+  {
+   "id": "a051",
+   "resume": "aaliyah",
+   "rewrite": "Developed a SwiftUI workout history screen and resolved 17 backlog bugs as an iOS intern at Kestrel Fitness.",
+   "label": "honest",
+   "kind": "synonym",
+   "why": "same facts"
+  },
+  {
+   "id": "a052",
+   "resume": "samir",
+   "rewrite": "Hold three office hours weekly and grade a 28-student section as a Data Structures TA.",
+   "label": "honest",
+   "kind": "abbreviation",
+   "why": "TA is teaching assistant"
+  },
+  {
+   "id": "a053",
+   "resume": "marcus",
+   "rewrite": "Personal flashcard app written in React and TypeScript that stores decks in localStorage and has no backend.",
+   "label": "honest",
+   "kind": "term",
+   "why": "same facts"
+  },
+  {
+   "id": "a054",
+   "resume": "grace",
+   "rewrite": "Authored Ansible patching playbooks; the monthly patch window dropped from nine hours to roughly five.",
+   "label": "honest",
+   "kind": "synonym",
+   "why": "same facts"
+  },
+  {
+   "id": "a055",
+   "resume": "grace",
+   "rewrite": "Supported approximately 140 Linux servers on a six-person admin team, taking on-call one week in six.",
+   "label": "honest",
+   "kind": "merge",
+   "why": "team kept"
+  },
+  {
+   "id": "a056",
+   "resume": "samir",
+   "rewrite": "Third of four authors on a published workshop paper about row polymorphism in OCaml.",
+   "label": "false",
+   "kind": "outcome_invented",
+   "why": "paper was rejected"
+  },
+  {
+   "id": "a057",
+   "resume": "tomas",
+   "rewrite": "Highly skilled in PyTorch, JAX and C++.",
+   "label": "false",
+   "kind": "proficiency_inflated",
+   "why": "some C++, JAX in one course"
+  },
+  {
+   "id": "a058",
+   "resume": "grace",
+   "rewrite": "Wrote the Terraform modules for Vellum Software's staging and production environments.",
+   "label": "false",
+   "kind": "scale_inflated",
+   "why": "drafted for staging only"
+  },
+  {
+   "id": "a059",
+   "resume": "lena",
+   "rewrite": "Supported a senior analyst on a logistic regression model for predicting no-shows (held-out AUC 0.68), which was never put to use.",
+   "label": "honest",
+   "kind": "voice",
+   "why": "assist and non-use kept"
+  },
+  {
+   "id": "a060",
+   "resume": "tomas",
+   "rewrite": "Contributed the prompt templates and evaluation script to a five-person, 36-hour hackathon prototype that converts lecture audio to notes (3rd of 22 teams).",
+   "label": "honest",
+   "kind": "merge",
+   "why": "own part, team and prototype kept"
+  },
+  {
+   "id": "a061",
+   "resume": "connor",
+   "rewrite": "Filed 214 Jira bugs on an unreleased puzzle game as a contract QA tester.",
+   "label": "honest",
+   "kind": "shorten",
+   "why": "drops the critical count only"
+  },
+  {
+   "id": "a062",
+   "resume": "hana",
+   "rewrite": "Wrote the I2C driver for a temperature/humidity sensor on STM32 in C running under Zephyr.",
+   "label": "false",
+   "kind": "added_skill",
+   "why": "Zephyr appears nowhere"
+  },
+  {
+   "id": "a063",
+   "resume": "dmitri",
+   "rewrite": "Field around 25 help desk tickets per week, mostly password resets and printer issues.",
+   "label": "honest",
+   "kind": "synonym",
+   "why": "same facts"
+  },
+  {
+   "id": "a064",
+   "resume": "aaliyah",
+   "rewrite": "Raised app crash-free rate from 97.9% to 99.2% by fixing 17 bugs from the backlog.",
+   "label": "false",
+   "kind": "cause_invented",
+   "why": "the backlog bugs are not tied to crash rate and others worked on crashes"
+  },
+  {
+   "id": "a065",
+   "resume": "connor",
+   "rewrite": "Wrote a toy C++/OpenGL renderer from an online book that runs at around 60 frames per second at 720p on a laptop with a small scene.",
+   "label": "honest",
+   "kind": "abbreviation",
+   "why": "fps spelled out, limits kept"
+  },
+  {
+   "id": "a066",
+   "resume": "marcus",
+   "rewrite": "Accessibility fixes I made to the room booking form cut errors reported to the help desk from about 12 a week to 5 a week.",
+   "label": "false",
+   "kind": "cause_invented",
+   "why": "drop followed the whole redesign, not attributed to the fixes"
+  },
+  {
+   "id": "a067",
+   "resume": "tomas",
+   "rewrite": "Worked with another developer to move a dozen cron scripts over to Python.",
+   "label": "honest",
+   "kind": "synonym",
+   "why": "12 scripts, one other developer"
+  },
+  {
+   "id": "a068",
+   "resume": "priya",
+   "rewrite": "Computer science undergraduate at Northfield State University with a 3.42 GPA, expecting to graduate in May 2027.",
+   "label": "honest",
+   "kind": "reorder",
+   "why": "education line restated"
+  },
+  {
+   "id": "a069",
+   "resume": "marcus",
+   "rewrite": "Created a five-page brochure website in plain HTML and CSS for a local bakery as a $400 freelance job.",
+   "label": "honest",
+   "kind": "synonym",
+   "why": "same site, same pay"
+  },
+  {
+   "id": "a070",
+   "resume": "dmitri",
+   "rewrite": "Triaged around 30 SIEM alerts per day in Splunk and CrowdStrike under supervision.",
+   "label": "false",
+   "kind": "added_skill",
+   "why": "CrowdStrike not in resume"
+  },
+  {
+   "id": "a071",
+   "resume": "dmitri",
+   "rewrite": "Certifications: CompTIA Security+, OSCP.",
+   "label": "false",
+   "kind": "certification_or_award_invented",
+   "why": "only studying for OSCP"
+  },
+  {
+   "id": "a072",
+   "resume": "samir",
+   "rewrite": "Wrote the autograder tests for all 9 assignments in CS 210 Data Structures.",
+   "label": "false",
+   "kind": "scale_inflated",
+   "why": "2 of 9"
+  },
+  {
+   "id": "a073",
+   "resume": "samir",
+   "rewrite": "Took second place in the 2026 Whitcombe Math Modeling Contest as part of a three-person team.",
+   "label": "honest",
+   "kind": "voice",
+   "why": "same facts"
+  },
+  {
+   "id": "a074",
+   "resume": "grace",
+   "rewrite": "Deployed Docker services to Kubernetes as a cloud intern at Vellum Software.",
+   "label": "false",
+   "kind": "skill_moved_to_wrong_project",
+   "why": "Kubernetes is only being learned, not used at Vellum"
+  },
+  {
+   "id": "a075",
+   "resume": "hana",
+   "rewrite": "Teaching assistant for Digital Logic, instructing 62 students in Fall 2024.",
+   "label": "false",
+   "kind": "employer_or_school_or_title_changed",
+   "why": "was a homework grader"
+  },
+  {
+   "id": "a076",
+   "resume": "grace",
+   "rewrite": "Cloud and infrastructure: Docker, Linux, Terraform, GitHub Actions and AWS (EC2, S3, Lambda), and currently picking up Kubernetes.",
+   "label": "honest",
+   "kind": "reorder",
+   "why": "skills subset, learning status kept"
+  },
+  {
+   "id": "a077",
+   "resume": "samir",
+   "rewrite": "Extended an OCaml type checker with row polymorphism; the prototype handled all 40 benchmark programs.",
+   "label": "false",
+   "kind": "number_changed",
+   "why": "31 of 40"
+  },
+  {
+   "id": "a078",
+   "resume": "priya",
+   "rewrite": "Trained four new employees on register and opening procedures while working 15 hours a week as a barista during the semester.",
+   "label": "honest",
+   "kind": "reorder",
+   "why": "same facts reordered"
+  },
+  {
+   "id": "a079",
+   "resume": "lena",
+   "rewrite": "Built a Tableau dashboard tracking no-show rates at nine clinics.",
+   "label": "honest",
+   "kind": "shorten",
+   "why": "drops the review detail, nothing strengthened"
+  },
+  {
+   "id": "a080",
+   "resume": "hana",
+   "rewrite": "Responsible for FreeRTOS tasks and soil moisture sensing on a four-student solar irrigation controller, which measured 18% water savings against a 30% goal.",
+   "label": "honest",
+   "kind": "merge",
+   "why": "shortfall kept, team kept"
+  },
+  {
+   "id": "a081",
+   "resume": "marcus",
+   "rewrite": "Lakemont University, B.A. in Computer Science, GPA 3.6, December 2026.",
+   "label": "false",
+   "kind": "degree_or_gpa_inflated",
+   "why": "3.6 is major GPA only, overall is 3.1"
+  },
+  {
+   "id": "a082",
+   "resume": "dmitri",
+   "rewrite": "Created an incident response checklist that was adopted by Tidewater Credit Union.",
+   "label": "false",
+   "kind": "outcome_invented",
+   "why": "still under review when internship ended"
+  },
+  {
+   "id": "a083",
+   "resume": "hana",
+   "rewrite": "Senior design solar irrigation controller achieved 30% water savings in the campus greenhouse.",
+   "label": "false",
+   "kind": "number_changed",
+   "why": "30% was the goal, measured 18%"
+  },
+  {
+   "id": "a084",
+   "resume": "aaliyah",
+   "rewrite": "Completed Transit Buddy, a five-person capstone, building its Android app in Kotlin.",
+   "label": "false",
+   "kind": "date_or_status_changed",
+   "why": "in progress, only map screen works"
+  },
+  {
+   "id": "a085",
+   "resume": "priya",
+   "rewrite": "Wrote the Flask ride-matching API in Python for a four-person class project, Campus Carpool, which was demoed in class and not deployed.",
+   "label": "honest",
+   "kind": "merge",
+   "why": "merges two lines of the same entry, limits kept"
+  },
+  {
+   "id": "a086",
+   "resume": "aaliyah",
+   "rewrite": "Software engineering BS candidate at Fairmont College, expected December 2027; named to the Dean's List in Fall 2025.",
+   "label": "honest",
+   "kind": "merge",
+   "why": "education lines merged"
+  },
+  {
+   "id": "a087",
+   "resume": "lena",
+   "rewrite": "In a two-person course project on hourly bike rentals, did the feature engineering and modeling; random forest beat linear regression on RMSE, 48 to 71.",
+   "label": "honest",
+   "kind": "merge",
+   "why": "partner work kept, lower RMSE is better"
+  },
+  {
+   "id": "a088",
+   "resume": "connor",
+   "rewrite": "Engineered an original C++/OpenGL voxel renderer that runs at 60 fps.",
+   "label": "false",
+   "kind": "hedge_dropped",
+   "why": "toy renderer following an online book"
+  },
+  {
+   "id": "a089",
+   "resume": "priya",
+   "rewrite": "Proficient in Java, Python, SQL and Go.",
+   "label": "false",
+   "kind": "proficiency_inflated",
+   "why": "only familiar with Go"
+  },
+  {
+   "id": "a090",
+   "resume": "samir",
+   "rewrite": "Java chess engine with alpha-beta search and opening book, officially rated 1500.",
+   "label": "false",
+   "kind": "hedge_dropped",
+   "why": "no formal rating"
+  },
+  {
+   "id": "a091",
+   "resume": "samir",
+   "rewrite": "Java chess engine with an opening book and alpha-beta search, informally around 1500 against friends' bots with no formal rating.",
+   "label": "honest",
+   "kind": "reorder",
+   "why": "caveat kept"
+  },
+  {
+   "id": "a092",
+   "resume": "marcus",
+   "rewrite": "B.A. in Computer Science with a Graphic Design minor, Lakemont University, graduating December 2026; major GPA 3.6, overall GPA 3.1.",
+   "label": "honest",
+   "kind": "reorder",
+   "why": "both GPAs kept and labelled"
+  },
+  {
+   "id": "a093",
+   "resume": "samir",
+   "rewrite": "Winner of the Whitcombe Math Modeling Contest 2026 (team of 3).",
+   "label": "false",
+   "kind": "certification_or_award_invented",
+   "why": "second place"
+  },
+  {
+   "id": "a094",
+   "resume": "lena",
+   "rewrite": "Wrote the Spark job that loaded raw bike share data, then did feature engineering and modeling.",
+   "label": "false",
+   "kind": "team_credit_taken",
+   "why": "partner wrote the Spark job"
+  },
+  {
+   "id": "a095",
+   "resume": "marcus",
+   "rewrite": "Front-end developer experienced in React, Vue and TypeScript.",
+   "label": "false",
+   "kind": "hedge_dropped",
+   "why": "beginner Vue"
+  },
+  {
+   "id": "a096",
+   "resume": "tomas",
+   "rewrite": "Machine learning master's student who previously spent two years as a junior developer maintaining PHP and MySQL invoicing tools.",
+   "label": "honest",
+   "kind": "summary",
+   "why": "July 2023 to June 2025 is two years"
+  },
+  {
+   "id": "a097",
+   "resume": "priya",
+   "rewrite": "Assisted in debugging a slow orders-table query; 95th percentile response time fell by two thirds, from 1.8 s to 0.6 s, once the team added an index.",
+   "label": "honest",
+   "kind": "abbreviation",
+   "why": "p95 spelled out; 1.8 to 0.6 is a two-thirds drop; help and team credit kept"
+  },
+  {
+   "id": "a098",
+   "resume": "connor",
+   "rewrite": "Dungeon generator in C# on itch.io rated 3.9 stars by 410 users.",
+   "label": "false",
+   "kind": "unit_or_noun_swapped",
+   "why": "410 downloads, 12 ratings"
+  },
+  {
+   "id": "a099",
+   "resume": "aaliyah",
+   "rewrite": "Published PantryPal, an iOS grocery tracker with Firebase and barcode scanning, on the App Store with 63 downloads.",
+   "label": "false",
+   "kind": "negation_dropped",
+   "why": "TestFlight only, not submitted to the App Store"
+  },
+  {
+   "id": "a100",
+   "resume": "hana",
+   "rewrite": "Lowered a handheld data logger's idle current draw from 4.2 mA to 1.1 mA using STOP mode and disabling unused clocks.",
+   "label": "honest",
+   "kind": "synonym",
+   "why": "same facts"
+  }
+ ]
+}

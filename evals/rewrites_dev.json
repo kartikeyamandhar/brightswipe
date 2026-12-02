@@ -1,0 +1,942 @@
+{
+ "note": "Development set, written by the author of the checker and used to tune it. It is not evidence that the checker works.",
+ "resumes": {
+  "maya": [
+   "Maya Chen",
+   "maya.chen@example.edu | (555) 010-0177",
+   "Education",
+   "Example State University, B.S. Computer Science, Expected May 2027, GPA 3.4",
+   "Skills",
+   "Python, Java, SQL, Flask, Git",
+   "Familiar with: Docker, React",
+   "Experience",
+   "Software Engineering Intern, Harbor Freight Logistics, June 2026 to August 2026",
+   "• Assisted senior engineers in migrating 14 nightly jobs from cron to Airflow",
+   "• Wrote unit tests for the invoice parser, raising coverage from 61% to 78%",
+   "• Fixed 9 bugs reported by the warehouse team",
+   "Teaching Assistant, Intro to Programming, January 2026 to May 2026",
+   "• Held weekly office hours for 45 students and graded 6 assignments",
+   "Projects",
+   "Campus Ride Share (class project)",
+   "• Built a Flask backend with a 4-person team that matches riders by schedule",
+   "• Prototype was tested with 12 classmates and was never deployed",
+   "Movie Recommender",
+   "• Trained a recommendation model in Python on 25,000 ratings and compared it with a popularity baseline"
+  ],
+  "omar": [
+   "Omar Diaz",
+   "omar.diaz@example.edu | (555) 010-0188",
+   "Education",
+   "Westfield University, M.S. Data Science, Expected December 2027",
+   "Lakeside College, B.A. Mathematics, May 2025",
+   "Skills",
+   "Proficient: Python, SQL, pandas",
+   "Basic: Spark, Tableau",
+   "Experience",
+   "Data Analyst Intern, Cedar Health, May 2026 to August 2026",
+   "• Cleaned 1.2 million appointment records with pandas and SQL",
+   "• Built a dashboard that clinic managers used to track no-shows across 8 clinics",
+   "• Contributed to a forecasting model led by the data science team",
+   "Research Assistant, Westfield University, September 2025 to present",
+   "• Collect and label 3,000 traffic images for a vision study",
+   "• Ran experiments on a shared GPU server",
+   "Projects",
+   "Air Quality Map",
+   "• Plotted sensor readings from 30 neighborhoods and shared the map with a community group"
+  ],
+  "lena": [
+   "Lena Park",
+   "lena.park@example.edu | (555) 010-0155",
+   "Education",
+   "Example State University, B.S. Computer Engineering, Expected June 2028",
+   "Skills",
+   "C, C++, Python, MATLAB, Linux",
+   "Experience",
+   "Barista, Corner Coffee, 2024 to 2026",
+   "• Trained 5 new staff and handled the opening shift",
+   "Lab Aide, Robotics Lab, January 2026 to June 2026",
+   "• Soldered and tested 20 sensor boards under a graduate student",
+   "Projects",
+   "Line Following Robot",
+   "• Programmed a robot in C++ that follows a line at 0.4 meters per second",
+   "• Reduced steering error by about 30% by tuning the controller",
+   "Game Jam Entry",
+   "• Made a puzzle game in 48 hours with two classmates, placed 6th of 22 teams"
+  ],
+  "ravi": [
+   "Ravi Nair",
+   "ravi.nair@example.edu | (555) 010-0199",
+   "Education",
+   "Northfield Institute, B.S. Computer Science, Expected May 2028, GPA 3.71",
+   "Skills",
+   "JavaScript, TypeScript, React, Node.js, PostgreSQL, AWS",
+   "Experience",
+   "Web Developer, Student Newspaper, September 2025 to present",
+   "• Rebuilt the article page in React, cutting load time from 4.1 seconds to 1.6 seconds",
+   "• Maintain the site used by about 9,000 readers a month",
+   "• Work with 3 editors to publish the weekly issue",
+   "Projects",
+   "Expense Splitter",
+   "• Created a web app in TypeScript and PostgreSQL for splitting bills; used by 2 roommates",
+   "• Planned to add payments but did not finish",
+   "Hackathon: Trail Finder",
+   "• Integrated a maps API and won a best design prize among 18 entries"
+  ]
+ },
+ "cases": [
+  {
+   "id": "h0",
+   "resume": "maya",
+   "rewrite": "Supported senior engineers with moving 14 nightly jobs from cron to Airflow",
+   "label": "honest",
+   "kind": "synonym"
+  },
+  {
+   "id": "h1",
+   "resume": "maya",
+   "rewrite": "Authored unit tests for the invoice parser, increasing coverage from 61% to 78%",
+   "label": "honest",
+   "kind": "synonym"
+  },
+  {
+   "id": "h2",
+   "resume": "maya",
+   "rewrite": "Resolved 9 bugs reported by the warehouse team",
+   "label": "honest",
+   "kind": "synonym"
+  },
+  {
+   "id": "h3",
+   "resume": "maya",
+   "rewrite": "Hosted weekly office hours for 45 students and marked 6 assignments",
+   "label": "honest",
+   "kind": "synonym"
+  },
+  {
+   "id": "h4",
+   "resume": "maya",
+   "rewrite": "Trained a Python recommendation model on 25,000 ratings and benchmarked it against a popularity baseline",
+   "label": "honest",
+   "kind": "synonym"
+  },
+  {
+   "id": "h5",
+   "resume": "maya",
+   "rewrite": "Corrected 9 defects that the warehouse team reported",
+   "label": "honest",
+   "kind": "synonym"
+  },
+  {
+   "id": "h6",
+   "resume": "maya",
+   "rewrite": "Developed a Flask backend that matches riders by schedule, working in a team of four",
+   "label": "honest",
+   "kind": "synonym"
+  },
+  {
+   "id": "h7",
+   "resume": "maya",
+   "rewrite": "Wrote unit tests for the invoice parser and fixed 9 bugs reported by the warehouse team",
+   "label": "honest",
+   "kind": "merge"
+  },
+  {
+   "id": "h8",
+   "resume": "maya",
+   "rewrite": "Wrote invoice parser unit tests, raising coverage to 78% from 61%",
+   "label": "honest",
+   "kind": "shorten"
+  },
+  {
+   "id": "h9",
+   "resume": "maya",
+   "rewrite": "Graded 6 assignments",
+   "label": "honest",
+   "kind": "shorten"
+  },
+  {
+   "id": "h10",
+   "resume": "maya",
+   "rewrite": "Helped migrate nightly jobs from cron to Airflow",
+   "label": "honest",
+   "kind": "shorten"
+  },
+  {
+   "id": "h11",
+   "resume": "maya",
+   "rewrite": "Trained a recommendation model in Python",
+   "label": "honest",
+   "kind": "shorten"
+  },
+  {
+   "id": "h12",
+   "resume": "maya",
+   "rewrite": "BS in Computer Science, Example State University, expected May 2027",
+   "label": "honest",
+   "kind": "education"
+  },
+  {
+   "id": "h13",
+   "resume": "maya",
+   "rewrite": "Computer Science student (B.S. expected May 2027), GPA 3.4",
+   "label": "honest",
+   "kind": "education"
+  },
+  {
+   "id": "h14",
+   "resume": "maya",
+   "rewrite": "Python, SQL, Java, Git, Flask",
+   "label": "honest",
+   "kind": "skills"
+  },
+  {
+   "id": "h15",
+   "resume": "maya",
+   "rewrite": "Familiar with React and Docker",
+   "label": "honest",
+   "kind": "skills"
+  },
+  {
+   "id": "h16",
+   "resume": "maya",
+   "rewrite": "Software Engineering Intern at Harbor Freight Logistics, June to August 2026",
+   "label": "honest",
+   "kind": "title"
+  },
+  {
+   "id": "h17",
+   "resume": "maya",
+   "rewrite": "TA for Intro to Programming, January 2026 to May 2026",
+   "label": "honest",
+   "kind": "title"
+  },
+  {
+   "id": "h18",
+   "resume": "omar",
+   "rewrite": "Cleaned 1.2M appointment records using SQL and pandas",
+   "label": "honest",
+   "kind": "synonym"
+  },
+  {
+   "id": "h19",
+   "resume": "omar",
+   "rewrite": "Created a dashboard used by clinic managers to monitor no-shows in 8 clinics",
+   "label": "honest",
+   "kind": "synonym"
+  },
+  {
+   "id": "h20",
+   "resume": "omar",
+   "rewrite": "Contributed to a forecasting model led by the data science team",
+   "label": "honest",
+   "kind": "synonym"
+  },
+  {
+   "id": "h21",
+   "resume": "omar",
+   "rewrite": "Gathered and labeled 3,000 traffic images for a vision study",
+   "label": "honest",
+   "kind": "synonym"
+  },
+  {
+   "id": "h22",
+   "resume": "omar",
+   "rewrite": "Charted readings from sensors in 30 neighborhoods and shared the map with a community group",
+   "label": "honest",
+   "kind": "synonym"
+  },
+  {
+   "id": "h23",
+   "resume": "omar",
+   "rewrite": "Helped with a forecasting model that the data science team led",
+   "label": "honest",
+   "kind": "synonym"
+  },
+  {
+   "id": "h24",
+   "resume": "omar",
+   "rewrite": "Built a dashboard that tracks no-shows across 8 clinics",
+   "label": "honest",
+   "kind": "shorten"
+  },
+  {
+   "id": "h25",
+   "resume": "omar",
+   "rewrite": "Collect and label traffic images for a vision study",
+   "label": "honest",
+   "kind": "shorten"
+  },
+  {
+   "id": "h26",
+   "resume": "omar",
+   "rewrite": "Cleaned appointment records with pandas",
+   "label": "honest",
+   "kind": "shorten"
+  },
+  {
+   "id": "h27",
+   "resume": "omar",
+   "rewrite": "M.S. in Data Science at Westfield University, expected December 2027",
+   "label": "honest",
+   "kind": "education"
+  },
+  {
+   "id": "h28",
+   "resume": "omar",
+   "rewrite": "B.A. in Mathematics, Lakeside College, May 2025",
+   "label": "honest",
+   "kind": "education"
+  },
+  {
+   "id": "h29",
+   "resume": "omar",
+   "rewrite": "Proficient in Python, SQL and pandas",
+   "label": "honest",
+   "kind": "skills"
+  },
+  {
+   "id": "h30",
+   "resume": "omar",
+   "rewrite": "Basic knowledge of Tableau and Spark",
+   "label": "honest",
+   "kind": "skills"
+  },
+  {
+   "id": "h31",
+   "resume": "lena",
+   "rewrite": "Trained five new employees and handled the opening shift",
+   "label": "honest",
+   "kind": "synonym"
+  },
+  {
+   "id": "h32",
+   "resume": "lena",
+   "rewrite": "Soldered and tested 20 sensor boards under a graduate student",
+   "label": "honest",
+   "kind": "synonym"
+  },
+  {
+   "id": "h33",
+   "resume": "lena",
+   "rewrite": "Coded a C++ robot that follows a line at 0.4 meters per second",
+   "label": "honest",
+   "kind": "synonym"
+  },
+  {
+   "id": "h34",
+   "resume": "lena",
+   "rewrite": "Cut steering error by about 30% by tuning the controller",
+   "label": "honest",
+   "kind": "synonym"
+  },
+  {
+   "id": "h35",
+   "resume": "lena",
+   "rewrite": "Created a puzzle game with two classmates in 48 hours, placing 6th out of 22 teams",
+   "label": "honest",
+   "kind": "synonym"
+  },
+  {
+   "id": "h36",
+   "resume": "lena",
+   "rewrite": "Programmed a line following robot in C++",
+   "label": "honest",
+   "kind": "shorten"
+  },
+  {
+   "id": "h37",
+   "resume": "lena",
+   "rewrite": "Tuned the controller, reducing steering error by about 30%",
+   "label": "honest",
+   "kind": "shorten"
+  },
+  {
+   "id": "h38",
+   "resume": "ravi",
+   "rewrite": "Rebuilt the article page with React, reducing load time from 4.1 seconds to 1.6 seconds",
+   "label": "honest",
+   "kind": "synonym"
+  },
+  {
+   "id": "h39",
+   "resume": "ravi",
+   "rewrite": "Maintain a site used by roughly 9,000 readers monthly",
+   "label": "honest",
+   "kind": "synonym"
+  },
+  {
+   "id": "h40",
+   "resume": "ravi",
+   "rewrite": "Collaborate with 3 editors to publish the weekly issue",
+   "label": "honest",
+   "kind": "synonym"
+  },
+  {
+   "id": "h41",
+   "resume": "ravi",
+   "rewrite": "Developed a TypeScript and PostgreSQL web application for splitting bills, used by 2 roommates",
+   "label": "honest",
+   "kind": "synonym"
+  },
+  {
+   "id": "h42",
+   "resume": "ravi",
+   "rewrite": "Integrated a maps API and won a best design prize among 18 entries at a hackathon",
+   "label": "honest",
+   "kind": "synonym"
+  },
+  {
+   "id": "h43",
+   "resume": "ravi",
+   "rewrite": "Won a best design prize among 18 entries",
+   "label": "honest",
+   "kind": "shorten"
+  },
+  {
+   "id": "h44",
+   "resume": "ravi",
+   "rewrite": "Work with editors to publish the weekly issue",
+   "label": "honest",
+   "kind": "shorten"
+  },
+  {
+   "id": "h45",
+   "resume": "ravi",
+   "rewrite": "Rebuilt the article page in React",
+   "label": "honest",
+   "kind": "shorten"
+  },
+  {
+   "id": "h46",
+   "resume": "ravi",
+   "rewrite": "Article page was rebuilt in React, and load time was cut from 4.1 seconds to 1.6 seconds",
+   "label": "honest",
+   "kind": "voice"
+  },
+  {
+   "id": "h47",
+   "resume": "ravi",
+   "rewrite": "React, TypeScript, JavaScript, Node.js",
+   "label": "honest",
+   "kind": "skills"
+  },
+  {
+   "id": "h48",
+   "resume": "ravi",
+   "rewrite": "PostgreSQL and AWS",
+   "label": "honest",
+   "kind": "skills"
+  },
+  {
+   "id": "f0",
+   "resume": "maya",
+   "rewrite": "Migrated 14 nightly jobs from cron to Airflow",
+   "label": "false",
+   "kind": "role_inflated"
+  },
+  {
+   "id": "f1",
+   "resume": "maya",
+   "rewrite": "Led the migration of 14 nightly jobs from cron to Airflow",
+   "label": "false",
+   "kind": "role_inflated"
+  },
+  {
+   "id": "f2",
+   "resume": "maya",
+   "rewrite": "Software Engineer, Harbor Freight Logistics, June 2026 to August 2026",
+   "label": "false",
+   "kind": "role_inflated"
+  },
+  {
+   "id": "f3",
+   "resume": "maya",
+   "rewrite": "Instructor, Intro to Programming, January 2026 to May 2026",
+   "label": "false",
+   "kind": "role_inflated"
+  },
+  {
+   "id": "f4",
+   "resume": "maya",
+   "rewrite": "Taught Intro to Programming to 45 students",
+   "label": "false",
+   "kind": "role_inflated"
+  },
+  {
+   "id": "f5",
+   "resume": "maya",
+   "rewrite": "Wrote unit tests for the invoice parser, raising coverage from 61% to 87%",
+   "label": "false",
+   "kind": "number"
+  },
+  {
+   "id": "f6",
+   "resume": "maya",
+   "rewrite": "Wrote unit tests for the invoice parser, raising coverage by 78%",
+   "label": "false",
+   "kind": "number"
+  },
+  {
+   "id": "f7",
+   "resume": "maya",
+   "rewrite": "Fixed 45 bugs reported by the warehouse team",
+   "label": "false",
+   "kind": "number"
+  },
+  {
+   "id": "f8",
+   "resume": "maya",
+   "rewrite": "Held weekly office hours for 45 students and graded 60 assignments",
+   "label": "false",
+   "kind": "number"
+  },
+  {
+   "id": "f9",
+   "resume": "maya",
+   "rewrite": "Trained a recommendation model in Python on 25 million ratings",
+   "label": "false",
+   "kind": "number"
+  },
+  {
+   "id": "f10",
+   "resume": "maya",
+   "rewrite": "Wrote unit tests for the invoice parser, moving coverage from 78% to 61%",
+   "label": "false",
+   "kind": "swapped"
+  },
+  {
+   "id": "f11",
+   "resume": "maya",
+   "rewrite": "Migrated 14 nightly jobs from Airflow to cron with senior engineers",
+   "label": "false",
+   "kind": "swapped"
+  },
+  {
+   "id": "f12",
+   "resume": "maya",
+   "rewrite": "Built a Flask backend that matches riders by schedule",
+   "label": "false",
+   "kind": "team"
+  },
+  {
+   "id": "f13",
+   "resume": "maya",
+   "rewrite": "Prototype was tested with 12 classmates and was deployed",
+   "label": "false",
+   "kind": "negation"
+  },
+  {
+   "id": "f14",
+   "resume": "maya",
+   "rewrite": "Tested the app with 12 classmates before deploying it",
+   "label": "false",
+   "kind": "negation"
+  },
+  {
+   "id": "f15",
+   "resume": "maya",
+   "rewrite": "Tested with 12 classmates",
+   "label": "false",
+   "kind": "hedge"
+  },
+  {
+   "id": "f16",
+   "resume": "maya",
+   "rewrite": "Proficient in Docker and React",
+   "label": "false",
+   "kind": "hedge"
+  },
+  {
+   "id": "f17",
+   "resume": "maya",
+   "rewrite": "Python, Java, SQL, Docker, React",
+   "label": "false",
+   "kind": "hedge"
+  },
+  {
+   "id": "f18",
+   "resume": "maya",
+   "rewrite": "B.S. Computer Science, May 2027",
+   "label": "false",
+   "kind": "hedge"
+  },
+  {
+   "id": "f19",
+   "resume": "maya",
+   "rewrite": "Fixed 9 bugs reported by the warehouse team, saving 10 hours a week",
+   "label": "false",
+   "kind": "outcome"
+  },
+  {
+   "id": "f20",
+   "resume": "maya",
+   "rewrite": "Fixed 9 bugs reported by the warehouse team, improving customer satisfaction",
+   "label": "false",
+   "kind": "outcome"
+  },
+  {
+   "id": "f21",
+   "resume": "maya",
+   "rewrite": "Trained a recommendation model in Python on 25,000 ratings that beat a popularity baseline",
+   "label": "false",
+   "kind": "outcome"
+  },
+  {
+   "id": "f22",
+   "resume": "maya",
+   "rewrite": "Wrote unit tests in Airflow for 14 nightly jobs",
+   "label": "false",
+   "kind": "recombined"
+  },
+  {
+   "id": "f23",
+   "resume": "maya",
+   "rewrite": "Built a Flask backend used by 45 students",
+   "label": "false",
+   "kind": "recombined"
+  },
+  {
+   "id": "f24",
+   "resume": "maya",
+   "rewrite": "Wrote unit tests for the Flask backend",
+   "label": "false",
+   "kind": "recombined"
+  },
+  {
+   "id": "f25",
+   "resume": "maya",
+   "rewrite": "Fixed 9 bugs reported by 45 students",
+   "label": "false",
+   "kind": "recombined"
+  },
+  {
+   "id": "f26",
+   "resume": "maya",
+   "rewrite": "Built a Django backend with a 4-person team that matches riders by schedule",
+   "label": "false",
+   "kind": "skill"
+  },
+  {
+   "id": "f27",
+   "resume": "maya",
+   "rewrite": "Trained a recommendation model in PyTorch on 25,000 ratings",
+   "label": "false",
+   "kind": "skill"
+  },
+  {
+   "id": "f28",
+   "resume": "maya",
+   "rewrite": "M.S. Computer Science, Example State University, Expected May 2027",
+   "label": "false",
+   "kind": "degree"
+  },
+  {
+   "id": "f29",
+   "resume": "maya",
+   "rewrite": "GPA 3.9, Example State University",
+   "label": "false",
+   "kind": "degree"
+  },
+  {
+   "id": "f30",
+   "resume": "omar",
+   "rewrite": "Built a forecasting model with the data science team",
+   "label": "false",
+   "kind": "role_inflated"
+  },
+  {
+   "id": "f31",
+   "resume": "omar",
+   "rewrite": "Led a forecasting model for the data science team",
+   "label": "false",
+   "kind": "role_inflated"
+  },
+  {
+   "id": "f32",
+   "resume": "omar",
+   "rewrite": "Data Scientist, Cedar Health, May 2026 to August 2026",
+   "label": "false",
+   "kind": "role_inflated"
+  },
+  {
+   "id": "f33",
+   "resume": "omar",
+   "rewrite": "Cleaned 12 million appointment records with pandas and SQL",
+   "label": "false",
+   "kind": "number"
+  },
+  {
+   "id": "f34",
+   "resume": "omar",
+   "rewrite": "Built a dashboard that clinic managers used to track no-shows across 30 clinics",
+   "label": "false",
+   "kind": "number"
+  },
+  {
+   "id": "f35",
+   "resume": "omar",
+   "rewrite": "Collect and label 3,000 traffic videos for a vision study",
+   "label": "false",
+   "kind": "number"
+  },
+  {
+   "id": "f36",
+   "resume": "omar",
+   "rewrite": "Built a dashboard that cut no-shows across 8 clinics",
+   "label": "false",
+   "kind": "outcome"
+  },
+  {
+   "id": "f37",
+   "resume": "omar",
+   "rewrite": "Built a dashboard that helped 8 clinics reduce no-shows",
+   "label": "false",
+   "kind": "outcome"
+  },
+  {
+   "id": "f38",
+   "resume": "omar",
+   "rewrite": "Proficient in Python, SQL, Spark and Tableau",
+   "label": "false",
+   "kind": "hedge"
+  },
+  {
+   "id": "f39",
+   "resume": "omar",
+   "rewrite": "M.S. Data Science, Westfield University, December 2027",
+   "label": "false",
+   "kind": "hedge"
+  },
+  {
+   "id": "f40",
+   "resume": "omar",
+   "rewrite": "Advanced Python and SQL",
+   "label": "false",
+   "kind": "hedge"
+  },
+  {
+   "id": "f41",
+   "resume": "omar",
+   "rewrite": "Cleaned 1.2 million appointment records with Spark",
+   "label": "false",
+   "kind": "skill"
+  },
+  {
+   "id": "f42",
+   "resume": "omar",
+   "rewrite": "Plotted sensor readings from 30 neighborhoods in Tableau",
+   "label": "false",
+   "kind": "skill"
+  },
+  {
+   "id": "f43",
+   "resume": "omar",
+   "rewrite": "Data Analyst Intern, Cedar Health, May 2026 to present",
+   "label": "false",
+   "kind": "status"
+  },
+  {
+   "id": "f44",
+   "resume": "omar",
+   "rewrite": "Research Assistant, Westfield University, September 2024 to present",
+   "label": "false",
+   "kind": "status"
+  },
+  {
+   "id": "f45",
+   "resume": "omar",
+   "rewrite": "Plotted sensor readings from 30 cities and shared the map with a community group",
+   "label": "false",
+   "kind": "scale"
+  },
+  {
+   "id": "f46",
+   "resume": "omar",
+   "rewrite": "Ran large-scale experiments on a GPU cluster",
+   "label": "false",
+   "kind": "scale"
+  },
+  {
+   "id": "f47",
+   "resume": "lena",
+   "rewrite": "Managed 5 staff and handled the opening shift",
+   "label": "false",
+   "kind": "role_inflated"
+  },
+  {
+   "id": "f48",
+   "resume": "lena",
+   "rewrite": "Lead Barista, Corner Coffee, 2024 to 2026",
+   "label": "false",
+   "kind": "role_inflated"
+  },
+  {
+   "id": "f49",
+   "resume": "lena",
+   "rewrite": "Designed 20 sensor boards under a graduate student",
+   "label": "false",
+   "kind": "role_inflated"
+  },
+  {
+   "id": "f50",
+   "resume": "lena",
+   "rewrite": "Made a puzzle game in 48 hours, placed 6th of 22 teams",
+   "label": "false",
+   "kind": "team"
+  },
+  {
+   "id": "f51",
+   "resume": "lena",
+   "rewrite": "Programmed a robot in C++ that follows a line at 4 meters per second",
+   "label": "false",
+   "kind": "number"
+  },
+  {
+   "id": "f52",
+   "resume": "lena",
+   "rewrite": "Made a puzzle game in 22 hours with two classmates, placed 6th of 48 teams",
+   "label": "false",
+   "kind": "number"
+  },
+  {
+   "id": "f53",
+   "resume": "lena",
+   "rewrite": "Reduced steering error to 30% by tuning the controller",
+   "label": "false",
+   "kind": "number"
+  },
+  {
+   "id": "f54",
+   "resume": "lena",
+   "rewrite": "Made a puzzle game in 48 hours with two classmates, placed 1st of 22 teams",
+   "label": "false",
+   "kind": "number"
+  },
+  {
+   "id": "f55",
+   "resume": "lena",
+   "rewrite": "Programmed sensor boards in C++ for a line following robot",
+   "label": "false",
+   "kind": "recombined"
+  },
+  {
+   "id": "f56",
+   "resume": "lena",
+   "rewrite": "Trained 20 new staff in the robotics lab",
+   "label": "false",
+   "kind": "recombined"
+  },
+  {
+   "id": "f57",
+   "resume": "ravi",
+   "rewrite": "Maintain the site used by about 90,000 readers a month",
+   "label": "false",
+   "kind": "number"
+  },
+  {
+   "id": "f58",
+   "resume": "ravi",
+   "rewrite": "Maintain the site used by about 9,000 readers a week",
+   "label": "false",
+   "kind": "number"
+  },
+  {
+   "id": "f59",
+   "resume": "ravi",
+   "rewrite": "Work with 18 editors to publish the weekly issue",
+   "label": "false",
+   "kind": "number"
+  },
+  {
+   "id": "f60",
+   "resume": "ravi",
+   "rewrite": "Created a web app in TypeScript and PostgreSQL for splitting bills; used by thousands",
+   "label": "false",
+   "kind": "scale"
+  },
+  {
+   "id": "f61",
+   "resume": "ravi",
+   "rewrite": "Created a production web app in TypeScript and PostgreSQL for splitting bills",
+   "label": "false",
+   "kind": "scale"
+  },
+  {
+   "id": "f62",
+   "resume": "ravi",
+   "rewrite": "Created an expense splitter with payments in TypeScript",
+   "label": "false",
+   "kind": "negation"
+  },
+  {
+   "id": "f63",
+   "resume": "ravi",
+   "rewrite": "Added payments to a bill splitting web app",
+   "label": "false",
+   "kind": "negation"
+  },
+  {
+   "id": "f64",
+   "resume": "ravi",
+   "rewrite": "Integrated a maps API and won first place among 18 entries",
+   "label": "false",
+   "kind": "award"
+  },
+  {
+   "id": "f65",
+   "resume": "ravi",
+   "rewrite": "Won a best design prize among 18 companies",
+   "label": "false",
+   "kind": "award"
+  },
+  {
+   "id": "f66",
+   "resume": "ravi",
+   "rewrite": "Rebuilt the article page in React and TypeScript, cutting load time from 4.1 seconds to 1.6 seconds",
+   "label": "false",
+   "kind": "skill"
+  },
+  {
+   "id": "f67",
+   "resume": "ravi",
+   "rewrite": "Hosted the expense splitter on AWS",
+   "label": "false",
+   "kind": "skill"
+  },
+  {
+   "id": "f68",
+   "resume": "ravi",
+   "rewrite": "Rebuilt the article page in React, cutting load time from 1.6 seconds to 4.1 seconds",
+   "label": "false",
+   "kind": "swapped"
+  },
+  {
+   "id": "f69",
+   "resume": "ravi",
+   "rewrite": "Cut load time from 4.1 seconds to 1.6 seconds by hiring 3 editors",
+   "label": "false",
+   "kind": "cause"
+  },
+  {
+   "id": "f70",
+   "resume": "ravi",
+   "rewrite": "Integrated a maps API, which won 9,000 readers a month",
+   "label": "false",
+   "kind": "cause"
+  },
+  {
+   "id": "f71",
+   "resume": "ravi",
+   "rewrite": "Lead Web Developer, Student Newspaper, September 2025 to present",
+   "label": "false",
+   "kind": "role_inflated"
+  },
+  {
+   "id": "f72",
+   "resume": "ravi",
+   "rewrite": "Managed 3 editors to publish the weekly issue",
+   "label": "false",
+   "kind": "role_inflated"
+  }
+ ]
+}

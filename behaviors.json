@@ -1,0 +1,33 @@
+{
+  "version": "1.0.0",
+  "released": "2026-11-30",
+  "note": "First release. Rules only, no language model. Two labels, work-authorization answers reused only word for word, and reconfirmation after 90 days or a new term, as decided after the Part 2 prototype review.",
+  "packages": {
+    "match_score": {
+      "engine": "rules", "prompt": null, "model": null,
+      "settings": {"required": 60, "preferred": 15, "level": 15, "evidence": 10}
+    },
+    "saved_answers": {
+      "engine": "rules", "prompt": null, "model": null,
+      "settings": {"match": "same words, response type, and choices", "fresh_days": 90}
+    },
+    "needs_answer": {
+      "engine": "rules", "prompt": null, "model": null,
+      "settings": {"terms": ["01-04", "03-29", "06-21", "09-21"]}
+    },
+    "resume_tailoring": {
+      "engine": "rules", "prompt": null, "model": null,
+      "settings": {"max_confirmations": 2}
+    }
+  },
+  "limits": {"tailoring_per_month": 25},
+  "bars": {
+    "match_reason_true": 1.0,
+    "match_top_role": 0.8,
+    "saved_answers": 0.95,
+    "needs_answer_overall": 0.95,
+    "needs_answer_authorization": 1.0,
+    "resume_grounding": 1.0,
+    "cost_usd_per_application": 0.04
+  }
+}

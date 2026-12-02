@@ -1,0 +1,675 @@
+{
+ "note": "Thirty synthetic résumés. The acceptable roles were labeled by the authors, not by independent reviewers, so this is a check on the rules and not the reviewer agreement the PRD asks for.",
+ "resumes": [
+  {
+   "id": "r01",
+   "family": "backend",
+   "graduation": "June 2028",
+   "acceptable": [
+    "northstar-backend"
+   ],
+   "lines": [
+    "Sample Student 1",
+    "student1@example.edu | (555) 010-0100 | Los Angeles, CA",
+    "Education",
+    "Example State University, B.S. Computer Science, Expected June 2028",
+    "Skills",
+    "Python, SQL, REST APIs, Git",
+    "Experience",
+    "Intern, City Library",
+    "• Wrote a Python job that cleans 40,000 loan records",
+    "Projects",
+    "Parking API",
+    "• Built REST APIs for a parking finder",
+    "Notes app",
+    "• Made a note taking tool for a class"
+   ]
+  },
+  {
+   "id": "r02",
+   "family": "backend",
+   "graduation": "June 2028",
+   "acceptable": [
+    "northstar-backend"
+   ],
+   "lines": [
+    "Sample Student 2",
+    "student2@example.edu | (555) 010-0101 | Los Angeles, CA",
+    "Education",
+    "Example State University, B.S. Computer Science, Expected June 2028",
+    "Skills",
+    "Java, Python, SQL, Docker, RESTful APIs",
+    "Experience",
+    "Developer, Campus Dining",
+    "• Built a menu service with RESTful APIs and SQL",
+    "Projects",
+    "Recipe finder",
+    "• Stored 900 recipes and searched them quickly"
+   ]
+  },
+  {
+   "id": "r03",
+   "family": "backend",
+   "graduation": "June 2028",
+   "acceptable": [
+    "northstar-backend",
+    "harborline-data"
+   ],
+   "lines": [
+    "Sample Student 3",
+    "student3@example.edu | (555) 010-0102 | Los Angeles, CA",
+    "Education",
+    "Example State University, B.S. Computer Science, Expected June 2028",
+    "Skills",
+    "Python, Postgres, Flask, Docker",
+    "Experience",
+    "Research aide",
+    "• Moved survey answers into Postgres",
+    "Projects",
+    "Clinic queue",
+    "• Built REST APIs in Flask for a waiting list"
+   ]
+  },
+  {
+   "id": "r04",
+   "family": "backend",
+   "graduation": "June 2028",
+   "acceptable": [
+    "northstar-backend"
+   ],
+   "lines": [
+    "Sample Student 4",
+    "student4@example.edu | (555) 010-0103 | Los Angeles, CA",
+    "Education",
+    "Example State University, B.S. Computer Science, Expected June 2028",
+    "Skills",
+    "Python, MySQL, REST APIs, unit testing",
+    "Experience",
+    "Tutor",
+    "• Helped 30 students debug Python homework",
+    "Projects",
+    "Bus tracker",
+    "• Added unit tests to REST APIs for bus times"
+   ]
+  },
+  {
+   "id": "r05",
+   "family": "backend",
+   "graduation": "June 2028",
+   "acceptable": [
+    "northstar-backend"
+   ],
+   "lines": [
+    "Sample Student 5",
+    "student5@example.edu | (555) 010-0104 | Los Angeles, CA",
+    "Education",
+    "Example State University, B.S. Computer Science, Expected June 2028",
+    "Skills",
+    "Python, SQL, REST API, Docker, Git",
+    "Experience",
+    "Student worker, Registrar",
+    "• Wrote SQL reports used by 6 advisors",
+    "Projects",
+    "Inventory API",
+    "• Built a REST API and shipped it with Docker"
+   ]
+  },
+  {
+   "id": "r06",
+   "family": "frontend",
+   "graduation": "June 2028",
+   "acceptable": [
+    "lanternway-frontend"
+   ],
+   "lines": [
+    "Sample Student 6",
+    "student6@example.edu | (555) 010-0105 | Los Angeles, CA",
+    "Education",
+    "Example State University, B.S. Computer Science, Expected June 2028",
+    "Skills",
+    "JavaScript, HTML, CSS, Figma",
+    "Experience",
+    "Web assistant",
+    "• Rebuilt 12 pages in HTML and CSS",
+    "Projects",
+    "Club site",
+    "• Wrote JavaScript for a sign-up form"
+   ]
+  },
+  {
+   "id": "r07",
+   "family": "frontend",
+   "graduation": "June 2028",
+   "acceptable": [
+    "lanternway-frontend"
+   ],
+   "lines": [
+    "Sample Student 7",
+    "student7@example.edu | (555) 010-0106 | Los Angeles, CA",
+    "Education",
+    "Example State University, B.S. Computer Science, Expected June 2028",
+    "Skills",
+    "HTML, CSS, JavaScript, accessibility",
+    "Experience",
+    "Designer, Student Union",
+    "• Fixed accessibility issues on 20 pages",
+    "Projects",
+    "Poster maker",
+    "• Drew posters in the browser with JavaScript"
+   ]
+  },
+  {
+   "id": "r08",
+   "family": "frontend",
+   "graduation": "June 2028",
+   "acceptable": [
+    "lanternway-frontend"
+   ],
+   "lines": [
+    "Sample Student 8",
+    "student8@example.edu | (555) 010-0107 | Los Angeles, CA",
+    "Education",
+    "Example State University, B.S. Computer Science, Expected June 2028",
+    "Skills",
+    "JavaScript, React, HTML, CSS, Figma",
+    "Experience",
+    "Intern, Local News",
+    "• Built article pages in React",
+    "Projects",
+    "Flash cards",
+    "• Designed screens in Figma and built them"
+   ]
+  },
+  {
+   "id": "r09",
+   "family": "frontend",
+   "graduation": "June 2028",
+   "acceptable": [
+    "lanternway-frontend",
+    "harborline-fullstack"
+   ],
+   "lines": [
+    "Sample Student 9",
+    "student9@example.edu | (555) 010-0108 | Los Angeles, CA",
+    "Education",
+    "Example State University, B.S. Computer Science, Expected June 2028",
+    "Skills",
+    "TypeScript, React, CSS, HTML",
+    "Experience",
+    "Teaching assistant",
+    "• Graded web projects for 45 students",
+    "Projects",
+    "Habit tracker",
+    "• Built a React app with TypeScript"
+   ]
+  },
+  {
+   "id": "r10",
+   "family": "frontend",
+   "graduation": "June 2028",
+   "acceptable": [
+    "lanternway-frontend"
+   ],
+   "lines": [
+    "Sample Student 10",
+    "student10@example.edu | (555) 010-0109 | Los Angeles, CA",
+    "Education",
+    "Example State University, B.S. Computer Science, Expected June 2028",
+    "Skills",
+    "JS, HTML5, CSS3, Figma",
+    "Experience",
+    "Volunteer, Food Bank",
+    "• Made a volunteer schedule page",
+    "Projects",
+    "Photo wall",
+    "• Arranged 300 photos with JS and CSS"
+   ]
+  },
+  {
+   "id": "r11",
+   "family": "fullstack",
+   "graduation": "June 2028",
+   "acceptable": [
+    "harborline-fullstack"
+   ],
+   "lines": [
+    "Sample Student 11",
+    "student11@example.edu | (555) 010-0110 | Los Angeles, CA",
+    "Education",
+    "Example State University, B.S. Computer Science, Expected June 2028",
+    "Skills",
+    "JavaScript, React, REST APIs, Node.js",
+    "Experience",
+    "Developer, Startup Club",
+    "• Built a React dashboard on REST APIs",
+    "Projects",
+    "Ride share board",
+    "• Posted 80 rides in a term"
+   ]
+  },
+  {
+   "id": "r12",
+   "family": "fullstack",
+   "graduation": "June 2028",
+   "acceptable": [
+    "harborline-fullstack"
+   ],
+   "lines": [
+    "Sample Student 12",
+    "student12@example.edu | (555) 010-0111 | Los Angeles, CA",
+    "Education",
+    "Example State University, B.S. Computer Science, Expected June 2028",
+    "Skills",
+    "TypeScript, React, REST APIs, SQL",
+    "Experience",
+    "Intern, Print Shop",
+    "• Connected a React order form to REST APIs",
+    "Projects",
+    "Budget app",
+    "• Tracked spending for 15 friends"
+   ]
+  },
+  {
+   "id": "r13",
+   "family": "fullstack",
+   "graduation": "June 2028",
+   "acceptable": [
+    "harborline-fullstack"
+   ],
+   "lines": [
+    "Sample Student 13",
+    "student13@example.edu | (555) 010-0112 | Los Angeles, CA",
+    "Education",
+    "Example State University, B.S. Computer Science, Expected June 2028",
+    "Skills",
+    "JavaScript, React, Python, REST APIs, CSS",
+    "Experience",
+    "Web developer, Athletics",
+    "• Built a stats page in React",
+    "Projects",
+    "Meal planner",
+    "• Wrote REST APIs in Python"
+   ]
+  },
+  {
+   "id": "r14",
+   "family": "fullstack",
+   "graduation": "June 2028",
+   "acceptable": [
+    "harborline-fullstack"
+   ],
+   "lines": [
+    "Sample Student 14",
+    "student14@example.edu | (555) 010-0113 | Los Angeles, CA",
+    "Education",
+    "Example State University, B.S. Computer Science, Expected June 2028",
+    "Skills",
+    "React, JavaScript, RESTful APIs, TypeScript, CSS",
+    "Experience",
+    "Freelance",
+    "• Built 3 small business sites in React",
+    "Projects",
+    "Chat app",
+    "• Used RESTful APIs to load messages"
+   ]
+  },
+  {
+   "id": "r15",
+   "family": "fullstack",
+   "graduation": "June 2028",
+   "acceptable": [
+    "harborline-fullstack"
+   ],
+   "lines": [
+    "Sample Student 15",
+    "student15@example.edu | (555) 010-0114 | Los Angeles, CA",
+    "Education",
+    "Example State University, B.S. Computer Science, Expected June 2028",
+    "Skills",
+    "ReactJS, JS, REST APIs, GraphQL",
+    "Experience",
+    "Lab assistant",
+    "• Made a ReactJS page for lab bookings",
+    "Projects",
+    "Plant log",
+    "• Stored plant photos through REST APIs"
+   ]
+  },
+  {
+   "id": "r16",
+   "family": "data",
+   "graduation": "June 2028",
+   "acceptable": [
+    "harborline-data"
+   ],
+   "lines": [
+    "Sample Student 16",
+    "student16@example.edu | (555) 010-0115 | Los Angeles, CA",
+    "Education",
+    "Example State University, B.S. Computer Science, Expected June 2028",
+    "Skills",
+    "Python, SQL, PostgreSQL, Airflow",
+    "Experience",
+    "Data intern, Transit Agency",
+    "• Scheduled Airflow jobs that load PostgreSQL",
+    "Projects",
+    "Weather store",
+    "• Cleaned ten years of weather data in Python"
+   ]
+  },
+  {
+   "id": "r17",
+   "family": "data",
+   "graduation": "June 2028",
+   "acceptable": [
+    "harborline-data"
+   ],
+   "lines": [
+    "Sample Student 17",
+    "student17@example.edu | (555) 010-0116 | Los Angeles, CA",
+    "Education",
+    "Example State University, B.S. Computer Science, Expected June 2028",
+    "Skills",
+    "Python, Postgres, pandas, SQL",
+    "Experience",
+    "Research aide",
+    "• Cleaned survey data with pandas",
+    "Projects",
+    "Sports tables",
+    "• Loaded game logs into Postgres"
+   ]
+  },
+  {
+   "id": "r18",
+   "family": "data",
+   "graduation": "June 2028",
+   "acceptable": [
+    "harborline-data"
+   ],
+   "lines": [
+    "Sample Student 18",
+    "student18@example.edu | (555) 010-0117 | Los Angeles, CA",
+    "Education",
+    "Example State University, B.S. Computer Science, Expected June 2028",
+    "Skills",
+    "SQL, Python, PostgreSQL, Spark",
+    "Experience",
+    "Analyst, Student Government",
+    "• Wrote SQL for a budget report",
+    "Projects",
+    "Log reader",
+    "• Counted 2 million log lines with Spark"
+   ]
+  },
+  {
+   "id": "r19",
+   "family": "data",
+   "graduation": "June 2028",
+   "acceptable": [
+    "harborline-data"
+   ],
+   "lines": [
+    "Sample Student 19",
+    "student19@example.edu | (555) 010-0118 | Los Angeles, CA",
+    "Education",
+    "Example State University, B.S. Computer Science, Expected June 2028",
+    "Skills",
+    "Python, PostgreSQL, Kafka, Airflow",
+    "Experience",
+    "Intern, Utility Co-op",
+    "• Built a Python pipeline for meter data",
+    "Projects",
+    "Queue demo",
+    "• Streamed events with Kafka"
+   ]
+  },
+  {
+   "id": "r20",
+   "family": "platform",
+   "graduation": "June 2028",
+   "acceptable": [
+    "northstar-platform",
+    "quillfield-controls"
+   ],
+   "lines": [
+    "Sample Student 20",
+    "student20@example.edu | (555) 010-0119 | Los Angeles, CA",
+    "Education",
+    "Example State University, B.S. Computer Science, Expected June 2028",
+    "Skills",
+    "Python, Docker, Linux, Git",
+    "Experience",
+    "System assistant",
+    "• Ran 14 Linux servers for a lab",
+    "Projects",
+    "Deploy tool",
+    "• Packaged a Python service in Docker"
+   ]
+  },
+  {
+   "id": "r21",
+   "family": "platform",
+   "graduation": "June 2028",
+   "acceptable": [
+    "northstar-platform",
+    "quillfield-controls"
+   ],
+   "lines": [
+    "Sample Student 21",
+    "student21@example.edu | (555) 010-0120 | Los Angeles, CA",
+    "Education",
+    "Example State University, B.S. Computer Science, Expected June 2028",
+    "Skills",
+    "Linux, Docker, Python, Prometheus, Grafana",
+    "Experience",
+    "IT assistant",
+    "• Watched lab servers with Prometheus",
+    "Projects",
+    "Home lab",
+    "• Ran services in Docker on Linux"
+   ]
+  },
+  {
+   "id": "r22",
+   "family": "platform",
+   "graduation": "June 2028",
+   "acceptable": [
+    "northstar-platform",
+    "quillfield-controls"
+   ],
+   "lines": [
+    "Sample Student 22",
+    "student22@example.edu | (555) 010-0121 | Los Angeles, CA",
+    "Education",
+    "Example State University, B.S. Computer Science, Expected June 2028",
+    "Skills",
+    "Python, Linux, Docker, k8s, Terraform",
+    "Experience",
+    "Intern, Hosting Club",
+    "• Moved 5 services to Docker",
+    "Projects",
+    "Cluster",
+    "• Built a small k8s cluster on Linux"
+   ]
+  },
+  {
+   "id": "r23",
+   "family": "platform",
+   "graduation": "June 2028",
+   "acceptable": [
+    "northstar-platform",
+    "quillfield-controls"
+   ],
+   "lines": [
+    "Sample Student 23",
+    "student23@example.edu | (555) 010-0122 | Los Angeles, CA",
+    "Education",
+    "Example State University, B.S. Computer Science, Expected June 2028",
+    "Skills",
+    "Docker, Linux, Python, monitoring, Git",
+    "Experience",
+    "Student admin",
+    "• Set up monitoring for 9 machines",
+    "Projects",
+    "Backup job",
+    "• Wrote a Python backup script"
+   ]
+  },
+  {
+   "id": "r24",
+   "family": "ml",
+   "graduation": "June 2028",
+   "acceptable": [
+    "quillfield-ml"
+   ],
+   "lines": [
+    "Sample Student 24",
+    "student24@example.edu | (555) 010-0123 | Los Angeles, CA",
+    "Education",
+    "Example State University, B.S. Computer Science, Expected June 2028",
+    "Skills",
+    "Python, machine learning, pandas, scikit-learn",
+    "Experience",
+    "Research aide, Energy Lab",
+    "• Trained models in scikit-learn",
+    "Projects",
+    "House prices",
+    "• Cleaned data with pandas"
+   ]
+  },
+  {
+   "id": "r25",
+   "family": "ml",
+   "graduation": "June 2028",
+   "acceptable": [
+    "quillfield-ml"
+   ],
+   "lines": [
+    "Sample Student 25",
+    "student25@example.edu | (555) 010-0124 | Los Angeles, CA",
+    "Education",
+    "Example State University, B.S. Computer Science, Expected June 2028",
+    "Skills",
+    "Python, PyTorch, pandas, NumPy",
+    "Experience",
+    "Vision lab",
+    "• Trained a PyTorch classifier on 8,000 photos",
+    "Projects",
+    "Movie picks",
+    "• Ranked films with pandas"
+   ]
+  },
+  {
+   "id": "r26",
+   "family": "ml",
+   "graduation": "June 2028",
+   "acceptable": [
+    "quillfield-ml"
+   ],
+   "lines": [
+    "Sample Student 26",
+    "student26@example.edu | (555) 010-0125 | Los Angeles, CA",
+    "Education",
+    "Example State University, B.S. Computer Science, Expected June 2028",
+    "Skills",
+    "Python, TensorFlow, pandas, SQL",
+    "Experience",
+    "Intern, Clinic",
+    "• Compared two TensorFlow models",
+    "Projects",
+    "Sleep study",
+    "• Joined records in SQL and pandas"
+   ]
+  },
+  {
+   "id": "r27",
+   "family": "ml",
+   "graduation": "June 2028",
+   "acceptable": [
+    "quillfield-ml"
+   ],
+   "lines": [
+    "Sample Student 27",
+    "student27@example.edu | (555) 010-0126 | Los Angeles, CA",
+    "Education",
+    "Example State University, B.S. Computer Science, Expected June 2028",
+    "Skills",
+    "sklearn, Python, pandas, machine learning",
+    "Experience",
+    "Course assistant",
+    "• Ran machine learning labs for 60 students",
+    "Projects",
+    "Spam filter",
+    "• Built a filter with sklearn"
+   ]
+  },
+  {
+   "id": "r28",
+   "family": "newgrad-java",
+   "graduation": "May 2027",
+   "acceptable": [
+    "harborline-software",
+    "lanternway-claims"
+   ],
+   "lines": [
+    "Sample Student 28",
+    "student28@example.edu | (555) 010-0127 | Los Angeles, CA",
+    "Education",
+    "Example State University, B.S. Computer Science, Expected May 2027",
+    "Skills",
+    "Java, SQL, Python, unit testing",
+    "Experience",
+    "Intern, Insurance Office",
+    "• Wrote Java services with unit tests",
+    "Projects",
+    "Ledger",
+    "• Modeled accounts in SQL"
+   ]
+  },
+  {
+   "id": "r29",
+   "family": "newgrad-web",
+   "graduation": "June 2027",
+   "acceptable": [
+    "northstar-product"
+   ],
+   "lines": [
+    "Sample Student 29",
+    "student29@example.edu | (555) 010-0128 | Los Angeles, CA",
+    "Education",
+    "Example State University, B.S. Computer Science, Expected June 2027",
+    "Skills",
+    "JavaScript, Python, Git, React, CI/CD",
+    "Experience",
+    "Intern, Map Company",
+    "• Set up CI/CD for a React app",
+    "Projects",
+    "Trail finder",
+    "• Used Python to load 500 trails"
+   ]
+  },
+  {
+   "id": "r30",
+   "family": "newgrad-backend",
+   "graduation": "December 2026",
+   "acceptable": [
+    "quillfield-backend",
+    "harborline-software"
+   ],
+   "lines": [
+    "Sample Student 30",
+    "student30@example.edu | (555) 010-0129 | Los Angeles, CA",
+    "Education",
+    "Example State University, B.S. Computer Science, Expected December 2026",
+    "Skills",
+    "Python, SQL, REST APIs, PostgreSQL, Docker",
+    "Experience",
+    "Intern, Water District",
+    "- Built REST APIs on PostgreSQL",
+    "Projects",
+    "Sensor hub",
+    "- Ran Python services in Docker"
+   ]
+  }
+ ]
+}
