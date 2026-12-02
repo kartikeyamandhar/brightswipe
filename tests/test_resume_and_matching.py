@@ -159,3 +159,57 @@ def test_moving_a_project_keeps_every_line(backend, jobs):
     assert sorted(item["id"] for item in moved) == [item["id"] for item in parse(backend)]
     texts = [item["text"] for item in moved]
     assert texts.index("Campus Inventory API") < texts.index("Course Planner")
+
+
+def test_a_tailored_docx_keeps_the_students_own_layout():
+    import io
+    import zipfile
+
+    import tailoring
+    from docx_fixture import formatted_resume
+    from resume import digest, read_lines
+
+    content = formatted_resume([
+        ("Avery Chen", "name"), ("Skills", "section"), ("Languages: Java, Git, Docker, postgres, Python", "text"),
+        ("Projects", "section"), ("Course Planner", "heading"), ("Built a schedule builder for |60 classmates", "bullet"),
+        ("Inventory API", "heading"), ("Designed postgres tables for lab equipment", "bullet"),
+    ])
+    lines = read_lines("r.docx", content)
+    resume = {"name": "r.docx", "label": "Backend", "content": content, "lines": lines, "sha256": digest(content)}
+    job = {"id": "j", "title": "Backend Intern", "required": ["Python", "PostgreSQL"], "preferred": ["Docker"]}
+    edits = tailoring.suggest(lines, job)
+    assert {edit["kind"] for edit in edits} == {"move", "skills", "term"}
+    built = tailoring.tailored_file(resume, edits, {}, "Acme", job)
+    assert built["kept_layout"]
+    archive = zipfile.ZipFile(io.BytesIO(built["content"]))
+    xml = archive.read("word/document.xml").decode()
+    assert "Garamond" in xml and 'mc:Ignorable="w14"' in xml and "numId" in xml and "word/styles.xml" in archive.namelist()
+    assert [line.lstrip("• ") for line in read_lines("t.docx", built["content"])] == [item["text"].lstrip("• ") for item in built["lines"]]
+    assert built["sha256"] == tailoring.tailored_file(resume, edits, {}, "Acme", job)["sha256"]
+
+
+def test_unsafe_docx_files_fall_back_to_the_plain_version():
+    from docx_fixture import formatted_resume
+    from resume import edit_docx, parse, read_lines
+
+    content = formatted_resume([
+        ("Avery Chen, State University", "name"), ("Projects", "section"), ("Campus Inventory App", "heading"),
+        ("Built the inventory app for the campus lab", "bullet"),
+    ])
+    before = parse(read_lines("r.docx", content))
+    changed = [{**item, "text": item["text"].replace("Built", "Rebuilt")} for item in before]
+    assert edit_docx(content, before, changed) is not None
+    import io
+    import zipfile
+
+    def with_document(transform):
+        source, output = zipfile.ZipFile(io.BytesIO(content)), io.BytesIO()
+        with zipfile.ZipFile(output, "w") as archive:
+            for name in source.namelist():
+                data = source.read(name)
+                archive.writestr(name, transform(data) if name == "word/document.xml" else data)
+        return output.getvalue()
+
+    assert edit_docx(with_document(lambda xml: xml.replace(b"<w:body>", b"<w:body><w:txbxContent/>")), before, changed) is None
+    assert edit_docx(with_document(lambda xml: xml.replace(b"the campus lab", b"the campus<w:tab/> lab")), before, changed) is None
+    assert edit_docx(b"not a zip", before, changed) is None

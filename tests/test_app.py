@@ -70,12 +70,30 @@ def test_a_draft_from_other_behavior_goes_back_to_review_instead_of_failing(app)
 
 
 def test_the_tailoring_cap_turns_suggestions_off(app, monkeypatch):
-    from views import tailor
+    import plans
 
-    monkeypatch.setattr(tailor, "LIMIT", 0)
+    monkeypatch.setitem(plans.PLANS["pilot"], "tailoring", 0)
     open_first_role(app)
-    assert any("limited to" in item.value for item in app.info)
+    assert any("Résumé tailoring" in item.value for item in app.info)
     assert not any("Suggested edits" in item.value for item in app.subheader)
+
+
+def test_the_free_plan_stops_new_applications_at_its_cap(app, monkeypatch):
+    import plans
+
+    monkeypatch.setenv("BRIGHTSWIPE_BILLING", "on")
+    monkeypatch.setitem(plans.PLANS["free"], "applications", 0)
+    app.session_state["brightswipe"].pop("allowance", None)
+    open_first_role(app)
+    assert any("all 0 applications" in item.value for item in app.warning)
+    assert app.session_state["brightswipe"]["workspace"]["drafts"] == {}
+
+
+def test_account_shows_the_pilot_plan_and_an_invite_link(app):
+    app.button(key="nav:account").click().run()
+    assert not app.exception
+    assert any("free during the pilot" in item.value for item in app.caption)
+    assert any("/?ref=" in item.value for item in app.code)
 
 
 def test_a_failed_load_never_leaves_an_empty_profile_to_save(monkeypatch):

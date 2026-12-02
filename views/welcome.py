@@ -6,7 +6,7 @@ import streamlit as st
 
 import accounts
 import demo
-from session import check_enabled, demo_enabled, go, load_account, reset, state
+from session import check_enabled, demo_enabled, go, load_account, reset, state, store
 from ui import heading
 
 
@@ -64,7 +64,11 @@ def render():
         'Roles that won’t sponsor say so next to the score and rank lower.</p></article>'
         f'<article><h2>{last_title}</h2><p>{last_text}</p></article></section>'
     )
-    st.caption("This is a prototype for user testing. Employers, roles, and confirmations are simulated, and no real application is sent.")
+    st.caption(
+        "This is a prototype for user testing. Signed-in students see real roles from employers’ public Greenhouse and "
+        "Ashby job boards; the sample account uses fictional ones. Sending and employer confirmations are simulated, and "
+        "no real application is sent."
+    )
 
 
 def sign_in():
@@ -120,8 +124,19 @@ def sign_in():
 
 
 def open_account(account):
-    """Start a clean session for this student and load their saved work."""
+    """Start a clean session for this student and load their saved work.
+
+    A new student who arrived through an invite link is credited to the classmate who sent it.
+    """
+    from urllib.parse import unquote
+
+    ref = state().get("ref") or unquote(st.context.cookies.get("bs_ref", ""))
     reset("feed", keep_session=True, restore_tried=True)
     load_account(account)
     if not state()["workspace"]["profile"]:
         state()["page"] = "profile"
+        if ref and not state()["applications"]:
+            try:
+                store().claim_referral(ref)
+            except accounts.AccountError:
+                pass

@@ -5,7 +5,8 @@ from html import escape
 import streamlit as st
 
 import matching
-from session import CATALOG, ROOT, completed_jobs, drafts, go, now, persist, profile, state, workspace
+import workflow
+from session import ROOT, catalog, completed_jobs, drafts, go, now, persist, profile, state, workspace
 from ui import employer_line, heading, lower_first, sponsorship_tag
 
 KINDS = {"All": None, "Internships": "Internship", "Entry level": "Entry level"}
@@ -16,6 +17,15 @@ def render():
     if not profile():
         go("profile")
     heading("Roles for you", "Best match first. Roles that won’t sponsor rank last.")
+    source = catalog()
+    if source.get("fetched_at"):
+        fetched = workflow.parse_time(source["fetched_at"])
+        minutes = max(0, int((now() - fetched).total_seconds() // 60))
+        st.caption(
+            f"Live roles from employers’ Greenhouse and Ashby job boards, updated "
+            f"{'just now' if minutes < 1 else f'{minutes} min ago'}. They refresh every 30 minutes."
+            + (f" Couldn’t reach: {', '.join(source['errors'])}." if source.get("errors") else "")
+        )
     with st.container(key="filters", horizontal=True, vertical_alignment="center"):
         kind = st.segmented_control(
             "Show", list(KINDS), default="All", key="feed:kind", label_visibility="collapsed", required=True
@@ -23,7 +33,7 @@ def render():
         hide = st.toggle("Hide roles that won’t sponsor", key="feed:hide")
 
     hidden = completed_jobs()
-    ranked = matching.rank_feed(CATALOG, profile(), now().date(), hidden)
+    ranked = matching.rank_feed(source, profile(), now().date(), hidden)
     skipped = [role for role in ranked if role["job"]["id"] in workspace()["skipped"]]
     roles = [
         role for role in ranked
@@ -108,6 +118,8 @@ def description(role):
     st.markdown(f"**Sponsorship:** {job['sponsorship']['detail']}")
     if job.get("closes"):
         st.markdown(f"**Closes:** {job['closes']}")
+    if job.get("url"):
+        st.markdown(f"[Read the full posting on {role['employer']['name']}’s job board]({job['url']})")
     parts, most = result["parts"], matching.WEIGHTS
     st.caption(
         f"How the {result['score']}% adds up: required skills {parts['required']} of {most['required']}, "

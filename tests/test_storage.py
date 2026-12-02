@@ -35,9 +35,9 @@ def calls(monkeypatch):
 
 def test_writes_use_the_server_key_and_are_scoped_to_the_student(calls):
     log, answers = calls
-    answers += [(201, None), (201, [{"id": UID}]), (200, [{}]), (201, None), (200, []), (200, None)]
+    answers += [(201, [{"revision": 1}]), (201, [{"id": UID}]), (200, [{}]), (201, None), (200, []), (200, None)]
     store = SupabaseStore(ACCOUNT)
-    store.save_workspace(empty_workspace())
+    store.save_workspace(empty_workspace(), None)
     store.save_application(DRAFT, "E", DETAILS)
     store.update_application("x", feedback="up")
     store.record_usage("resume_tailoring", "1.0.0", "j")
@@ -79,10 +79,40 @@ def test_workspace_round_trip_rebuilds_resume_bytes(calls):
 
 
 def test_stored_profile_never_contains_file_bytes(calls):
-    log, _ = calls
+    log, answers = calls
+    answers += [(201, [{"revision": 1}])]
     space = {**empty_workspace(), "profile": {"fields": {}, "resumes": [{"content": b"x"}]}}
-    SupabaseStore(ACCOUNT).save_workspace(space)
+    SupabaseStore(ACCOUNT).save_workspace(space, None)
     assert "resumes" not in log[0]["json"]["profile"] and "resumes" in space["profile"]
+
+
+def test_saving_over_a_newer_save_from_another_tab_is_refused(calls):
+    log, answers = calls
+    answers += [(200, [])]
+    with pytest.raises(accounts.Conflict):
+        SupabaseStore(ACCOUNT).save_workspace(empty_workspace(), 4)
+    assert log[0]["method"] == "PATCH" and log[0]["params"]["revision"] == "eq.4" and log[0]["json"]["revision"] == 5
+
+
+def test_a_save_that_matches_the_loaded_revision_moves_it_on(calls):
+    _, answers = calls
+    answers += [(200, [{"revision": 5}])]
+    assert SupabaseStore(ACCOUNT).save_workspace(empty_workspace(), 4) == 5
+
+
+def test_a_first_save_loses_to_a_workspace_created_meanwhile(calls):
+    log, answers = calls
+    answers += [(201, [])]
+    with pytest.raises(accounts.Conflict):
+        SupabaseStore(ACCOUNT).save_workspace(empty_workspace(), None)
+    assert "ignore-duplicates" in log[0]["headers"]["Prefer"]
+
+
+def test_loading_remembers_the_revision(calls):
+    _, answers = calls
+    answers += [(200, [{"profile": None, "drafts": {}, "skipped": [], "employer_accounts": {}, "revision": 7}])]
+    store = SupabaseStore(ACCOUNT)
+    assert "revision" not in store.load_workspace() and store.revision == 7
 
 
 @pytest.mark.parametrize("changes", [{}, {"user_id": "x"}, {"feedback": "meh"}, {"tracking_status": "Hired"}])

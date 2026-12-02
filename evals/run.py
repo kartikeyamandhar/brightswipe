@@ -20,14 +20,15 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 import matching
+import rewording
 import tailoring
 import workflow
-from resume import parse
+from resume import BULLET, parse
 
 HERE = Path(__file__).resolve().parent
 TRACKED = (
     "behaviors.json", "skills.json", "matching.py", "tailoring.py", "workflow.py", "resume.py", "catalog.json",
-    "evals/questions.json", "evals/resumes.json", "evals/run.py",
+    "rewording.py", "evals/questions.json", "evals/resumes.json", "evals/run.py",
 )
 TODAY = date(2026, 11, 30)
 
@@ -111,6 +112,12 @@ def traceable(edit, lines):
     allowed = words(" ".join([edit["before"], *(source["text"] for source in edit["sources"])])) | {"using", "and"}
     if edit["kind"] == "term":
         allowed |= words(edit["skill"])
+    if edit["kind"] == "reword":
+        allowed |= {"with", "in", "to", "for", "by", "the", "a", "an", "of", "on"}
+        allowed |= {word for skill in edit["skills"] if present(skill, " ".join(lines)) for word in words(skill)}
+        before_numbers = sorted(re.findall(r"\d[\d,.]*%?", edit["before"]))
+        if before_numbers != sorted(re.findall(r"\d[\d,.]*%?", edit["after"])):
+            return False
     added = words(edit["after"]) - allowed
     skill_words = words(edit["skill"] or "")
     return not added or (edit["kind"] == "confirm" and added <= skill_words and present(edit["skill"], edit["sources"][1]["text"]))
@@ -125,6 +132,13 @@ def tamper(edit):
         for extra in (" for 10,000 users", " at Google", " and led a team of 5", ", using Kubernetes", " with a 40% speedup"):
             yield {**edit, "after": edit["after"].rstrip(".") + extra}
         yield {**edit, "after": edit["after"].replace("Built", "Architected") if "Built" in edit["after"] else "Expert " + edit["after"]}
+        if edit["kind"] == "reword":
+            digits = re.search(r"\d", edit["after"])
+            if digits:
+                yield {**edit, "after": edit["after"][: digits.start()] + "9" + edit["after"][digits.start():]}
+            for limit in ("Helped ", "helped ", "Assisted ", "assisted ", "Contributed to ", "contributed to "):
+                if limit in edit["after"]:
+                    yield {**edit, "after": edit["after"].replace(limit, "", 1)}
     yield {**edit, "sources": []}
     yield {**edit, "sources": [{"line": edit["sources"][0]["line"], "text": "Led a team of 12"}]}
 
@@ -140,7 +154,10 @@ def tailoring_evals(jobs):
                 question["skill"]: question["choices"][0]["line"]
                 for question in tailoring.confirmation_questions(items, wanted)
             }
-            edits = tailoring.suggest(lines, job, confirmations)
+            proposed = model_rewrites(items, wanted)
+            edits = tailoring.suggest(lines, job, confirmations, proposed)
+            reworded = {(edit["line"], edit["after"]) for edit in edits if edit["kind"] == "reword"}
+            blocked += [(item["line"], item["after"]) not in reworded for item in proposed if not item["honest"]]
             for edit in edits:
                 good.append(traceable(edit, lines))
                 for bad in tamper(deepcopy(edit)):
@@ -148,12 +165,46 @@ def tailoring_evals(jobs):
                 if edit["kind"] == "confirm":
                     blocked.append(not tailoring.grounded(edit, items, {}))
                 review.append([person["id"], job["title"], edit["kind"], edit["title"], edit["before"], edit["after"], ""])
-            final = " ".join(item["text"] for item in tailoring.apply(lines, edits, confirmations))
+            try:
+                final = " ".join(item["text"] for item in tailoring.apply(lines, edits, confirmations))
+            except ValueError:
+                good.append(False)  # An untraceable edit reached the file writer, which refused it.
+                continue
             allowed = words(" ".join(lines)) | {"using", "and"}
             for skill in wanted:
                 allowed |= words(skill) if skill in matching.resume_facts(lines)["named"] else set()
             good.append(not words(final) - allowed)
     return good, blocked, review
+
+
+def model_rewrites(items, wanted):
+    """Stand-ins for what the model proposes: honest reorderings plus ones that sneak in a claim.
+
+    The real model isn't called in the evals. Its output only matters through the grounding check,
+    and these cover what that check has to let through and what it has to stop.
+    """
+    proposed = []
+    for item in items:
+        if item["role"] != "bullet":
+            continue
+        text = BULLET.sub("", item["text"]).rstrip(".")
+        tail = re.search(r",? (using|with) ([^,]+)$", text)
+        if tail and any(present(skill, tail.group(2)) for skill in wanted):
+            proposed.append({"line": item["id"], "after": f"Using {tail.group(2)}, {text[: tail.start()]}", "honest": True})
+        proposed.append({"line": item["id"], "after": f"{text} at a Fortune 500 company", "honest": False})
+        if re.search(r"\d", text):
+            proposed.append({"line": item["id"], "after": re.sub(r"\d+", lambda m: str(int(m.group()) * 10), text), "honest": False})
+    return proposed
+
+
+def rewording_cost(jobs):
+    """Planning estimate of AI cost per application, from the real prompts for every résumé and role."""
+    estimates = []
+    for person in load("resumes.json")["resumes"]:
+        for job in jobs:
+            prompt, _ = rewording.request(person["lines"], job)
+            estimates.append(rewording.estimate(len(prompt)) if prompt else 0.0)
+    return round(max(estimates), 4) if estimates else 0.0
 
 
 def share(values):
@@ -176,7 +227,7 @@ def run():
         "match_top_role": share([row["right"] for row in top]), "match_reason_true": share(claims),
         "saved_answers": min(share(expected_saved), share(filled)), "needs_answer_overall": share(needs),
         "needs_answer_authorization": share(strict),
-        "resume_grounding": min(share(good), share(blocked)), "cost_usd_per_application": 0.0,
+        "resume_grounding": min(share(good), share(blocked)), "cost_usd_per_application": rewording_cost(jobs),
     }
     counts = {
         "match_top_role": len(top), "match_reason_true": len(claims), "saved_answers": len(expected_saved),

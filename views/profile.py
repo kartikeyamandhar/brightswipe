@@ -11,7 +11,7 @@ import workflow
 from cloud_upload import hosted_uploads
 from resume import ResumeError, contact, digest, read_lines
 from session import (
-    CATALOG, JOBS, MAX_RESUMES, ON_VERCEL, QUESTIONS, RESUME_LIMIT_MB, drafts, go, now, persist, profile,
+    CATALOG, MAX_RESUMES, catalog, jobs, ON_VERCEL, QUESTIONS, RESUME_LIMIT_MB, drafts, go, now, persist, profile,
     state, workspace,
 )
 from ui import day, heading, question_input
@@ -97,8 +97,11 @@ def update_drafts():
         if draft["base_resume"] not in ids:
             drafts().pop(job_id)
             continue
-        _, job = JOBS[job_id]
-        drafts()[job_id] = workflow.refresh_draft(CATALOG, job, profile(), draft, now())
+        if job_id not in jobs():
+            drafts().pop(job_id)
+            continue
+        _, job = jobs()[job_id]
+        drafts()[job_id] = workflow.refresh_draft(catalog(), job, profile(), draft, now())
         if draft["step"] == "approve":
             drafts()[job_id]["step"] = "answers"
 
@@ -177,7 +180,7 @@ def freshness_check(text, confirmed_at, key):
     """Show when a time-sensitive detail was confirmed and let the student reconfirm it."""
     if not confirmed_at:
         return False
-    reason = workflow.stale_reason(confirmed_at, now())
+    reason = workflow.stale_reason(confirmed_at, now(), ((profile() or {}).get("fields") or {}).get("email"))
     if reason:
         return st.checkbox(f"{text} is still correct. {reason}", key=key)
     st.caption(f"Confirmed {day(workflow.parse_time(confirmed_at))}. BrightSwipe asks again after {workflow.FRESH_DAYS} days or a new term.")

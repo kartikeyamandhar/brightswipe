@@ -170,3 +170,24 @@ def test_every_draft_records_the_behavior_version(catalog, jobs, profile, now):
     import matching
 
     assert draft_for(catalog, jobs, profile, now)["behavior_version"] == matching.BEHAVIORS["version"]
+
+
+def test_a_listed_school_uses_its_own_registrar_calendar():
+    from datetime import datetime, timezone
+
+    spring = datetime(2027, 3, 30, tzinfo=timezone.utc)
+    assert workflow.term_start(spring, "bruin@g.ucla.edu") == datetime(2027, 3, 29, tzinfo=timezone.utc)
+    assert workflow.term_start(spring, "student@other.edu") == datetime(2027, 3, 29, tzinfo=timezone.utc)
+    winter = datetime(2027, 1, 3, tzinfo=timezone.utc)
+    assert workflow.term_start(winter, "bruin@ucla.edu") == datetime(2026, 9, 21, tzinfo=timezone.utc)
+    assert workflow.term_start(datetime(2029, 1, 10, tzinfo=timezone.utc), "bruin@ucla.edu").year == 2029  # Past its list: general dates.
+
+
+def test_a_listed_calendar_decides_freshness(monkeypatch):
+    from datetime import datetime, timezone
+
+    monkeypatch.setitem(workflow.SCHOOL_TERMS, "example.edu", ["2026-11-01"])
+    confirmed = datetime(2026, 10, 25, tzinfo=timezone.utc).isoformat()
+    moment = datetime(2026, 11, 2, tzinfo=timezone.utc)
+    assert "new term" in workflow.stale_reason(confirmed, moment, "s@example.edu")
+    assert workflow.stale_reason(confirmed, moment, "s@other.edu") is None

@@ -298,3 +298,100 @@ def build_docx(items):
             info.create_system = 3
             archive.writestr(info, data.encode("utf-8"))
     return output.getvalue()
+
+
+_PARAGRAPH = re.compile(rb"<w:p[ >].*?</w:p>|<w:p/>", re.S)
+_TEXT_NODE = re.compile(rb"<w:t(?: [^>]*)?>.*?</w:t>|<w:t/>", re.S)
+
+
+def _paragraph_text(xml):
+    """The same text _docx_lines reads from one paragraph, without its bullet."""
+    root = ElementTree.fromstring(
+        b'<w:root xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">' + xml + b"</w:root>"
+    )
+    parts = [node.text or "" for node in root.iter(f"{WORD}t")]
+    return BULLET.sub("", _clean("".join(parts)))
+
+
+def edit_docx(content, before, after):
+    """Apply edited lines and a new order to the student's own DOCX, keeping its layout.
+
+    `before` and `after` are parsed items with the same ids. Returns None when the file can't be
+    edited safely in place (text boxes, tabs or line breaks in an edited line, or a line that
+    doesn't map to exactly one paragraph), so the caller writes the plain version instead.
+    """
+    try:
+        with zipfile.ZipFile(io.BytesIO(content)) as archive:
+            entries = [(info, archive.read(info.filename)) for info in archive.infolist()]
+    except (zipfile.BadZipFile, OSError, RuntimeError):
+        return None
+    xml = dict((info.filename, data) for info, data in entries).get("word/document.xml")
+    if xml is None or b"txbxContent" in xml or b"<!DOCTYPE" in xml:
+        return None
+    namespaces = b" ".join(re.findall(rb'xmlns:\w+="[^"]*"', xml.split(b">", 2)[1] + b">"))
+    spans = list(_PARAGRAPH.finditer(xml))
+    try:
+        texts = [_paragraph_text(match.group().replace(b"<w:p", b"<w:p " + namespaces, 1)) for match in spans]
+    except ElementTree.ParseError:
+        return None
+
+    def paragraph_of(text):
+        found = [index for index, value in enumerate(texts) if value and value == BULLET.sub("", text)]
+        return found[0] if len(found) == 1 else None
+
+    original = {item["id"]: item["text"] for item in before}
+    where = {}
+    for item in after:
+        index = paragraph_of(original[item["id"]])
+        changed = item["text"] != original[item["id"]]
+        if index is None:
+            if changed or [entry["id"] for entry in before] != [entry["id"] for entry in after]:
+                return None
+            continue
+        where[item["id"]] = index
+
+    pieces = [match.group() for match in spans]
+    for item in after:
+        if item["text"] == original[item["id"]]:
+            continue
+        piece = pieces[where[item["id"]]]
+        if b"<w:tab/>" in piece or b"<w:br/>" in piece or b"<w:br " in piece:
+            return None
+        nodes = list(_TEXT_NODE.finditer(piece))
+        if not nodes:
+            return None
+        new = BULLET.sub("", item["text"]).encode("utf-8")
+        new = escape(new.decode("utf-8")).encode("utf-8")
+        rebuilt, last = [], 0
+        for position, node in enumerate(nodes):
+            rebuilt.append(piece[last:node.start()])
+            rebuilt.append(b'<w:t xml:space="preserve">' + new + b"</w:t>" if position == 0 else b"<w:t></w:t>")
+            last = node.end()
+        rebuilt.append(piece[last:])
+        pieces[where[item["id"]]] = b"".join(rebuilt)
+
+    # A move only reorders paragraphs that sit next to each other in the file.
+    order = [where[item["id"]] for item in after if item["id"] in where]
+    slots = sorted(order)
+    if order != slots:
+        moved = [index for index, slot in zip(order, slots) if index != slot]
+        low, high = min(moved), max(moved)
+        for left, right in zip(spans[low:high], spans[low + 1:high + 1]):
+            if xml[left.end():right.start()].strip():
+                return None
+    arranged = {slot: pieces[index] for slot, index in zip(slots, order)}
+    out, last = [], 0
+    for index, match in enumerate(spans):
+        out.append(xml[last:match.start()])
+        out.append(arranged.get(index, pieces[index]))
+        last = match.end()
+    out.append(xml[last:])
+    document = b"".join(out)
+
+    output = io.BytesIO()
+    with zipfile.ZipFile(output, "w", zipfile.ZIP_DEFLATED) as archive:
+        for info, data in entries:
+            copy = zipfile.ZipInfo(info.filename, date_time=(1980, 1, 1, 0, 0, 0))
+            copy.compress_type, copy.create_system = zipfile.ZIP_DEFLATED, 3
+            archive.writestr(copy, document if info.filename == "word/document.xml" else data)
+    return output.getvalue()

@@ -6,7 +6,7 @@ import streamlit as st
 
 import accounts
 import workflow
-from session import confirm_arrivals, employer_of, go, now, state, store
+from session import confirm_arrivals, employer_of, go, jobs, now, state, store
 from ui import answers_list, heading, paper, status_tag, when
 
 
@@ -43,15 +43,18 @@ def status_panel(record):
     employer = employer_of(record["job_id"])
     state_now = workflow.delivery(record, employer, now())
     name = escape(record["employer_name"])
+    system = {"greenhouse": "Greenhouse", "ashby": "Ashby"}.get((employer or {}).get("source"), "Workday")
     if state_now["status"] == "Confirmed":
-        text = f"{name} confirmed through Workday that it arrived on {when(state_now['at'])}."
+        text = f"{name} confirmed through {system} that it arrived on {when(state_now['at'])}."
     elif state_now["status"] == "Pending":
-        text = f"Waiting for {name} to confirm through Workday that it arrived. It doesn’t count as sent until they do."
+        text = f"Waiting for {name} to confirm through {system} that it arrived. It doesn’t count as sent until they do."
     else:
-        link = escape((employer or {}).get("apply_url", ""))
+        posting = jobs().get(record["job_id"], (None, {}))[1].get("url")
+        link = escape(posting or (employer or {}).get("apply_url", ""))
+        sample = "" if (employer or {}).get("source") else " (sample address)"
         text = (
             f"{name} hasn’t confirmed this within 24 hours, so treat it as not received. "
-            f"Apply on their site before the deadline: <b>{link}</b> (sample address)."
+            f"Apply on their site before the deadline: <b>{link}</b>{sample}."
         )
     st.html(
         f'<div class="receipt {state_now["status"].split()[0].lower()}">{status_tag(state_now["status"])}'

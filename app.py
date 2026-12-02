@@ -15,13 +15,25 @@ from views import (
 
 current = state()
 
+# An invite link (?ref=CODE) is remembered in this browser until the student signs up.
+# Returning from Stripe Checkout (?billing=done) refreshes the plan.
+if st.query_params.get("ref"):
+    current["ref"] = st.query_params["ref"][:16]
+    del st.query_params["ref"]
+if st.query_params.get("billing") == "done":
+    del st.query_params["billing"]
+    current.pop("allowance", None)
+    current.pop("checkout", None)
+    current["notice"] = "Thanks. Pro turns on as soon as Stripe confirms the payment, usually within a minute."
+
 
 def keeper_data():
     signed_in = current.get("account")
     view = f"{current['page']}:{current.get('job', '')}"
+    ref = current.get("ref")
     if signed_in and not signed_in.get("demo"):
-        return {"view": view, "op": "keep", "access": signed_in["access_token"], "refresh": signed_in["refresh_token"]}
-    return {"view": view, "op": "clear" if current.get("clear_session") else "none"}
+        return {"view": view, "op": "keep", "access": signed_in["access_token"], "refresh": signed_in["refresh_token"], "ref": ref}
+    return {"view": view, "op": "clear" if current.get("clear_session") else "none", "ref": ref}
 
 
 # The cookies were read when this connection opened, so they are used once per session
@@ -92,6 +104,9 @@ if current.get("account", {}).get("demo"):
     st.html(
         '<p class="demo-bar">Sample account for Jordan Lee, a fictional student. Refreshing this page resets it.</p>'
     )
+
+if current.get("account") and current.get("notice") and current["page"] != "sign-in":
+    st.warning(current.pop("notice"))
 
 PAGES = {
     "welcome": welcome.render, "sign-in": welcome.sign_in, "profile": profile.render, "feed": feed.render,
