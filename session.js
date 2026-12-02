@@ -22,6 +22,9 @@ export default function ({ data, setTriggerValue }) {
     setTriggerValue("session", failed ? { error: failed } : { access_token: access, refresh_token: refresh });
     return;
   }
+  if (data?.ref) {
+    write("bs_ref", encodeURIComponent(data.ref), 60 * 60 * 24 * 30);
+  }
   if (data?.op === "keep") {
     write("bs_access", encodeURIComponent(data.access), 3600);
     write("bs_refresh", encodeURIComponent(data.refresh), 60 * 60 * 24 * 30);

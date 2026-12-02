@@ -1,7 +1,7 @@
 {
   "checker": "check-v1",
   "released": false,
-  "fingerprint": "fafa440321aad6ca5d445fc9e62dd9d967137087f5aecf2773c5601cef699ba9",
+  "fingerprint": "c7241c6beafa81032ffdee3ea9f0aca1dff9c9ff5841ae9d82d0bcd808b16d67",
   "blind": [
     {
       "date": "2026-12-01",
@@ -14,5 +14,6 @@
       "honest_rejected": 17,
       "passed": false
     }
-  ]
+  ],
+  "fingerprint_note": "2026-12-02: re-fingerprinted without changing the checker. matching.py (half credit for postings with no listed skills) and resume.py (in-place DOCX edits) changed outside the code the checker uses; blind set A re-scored identically (48/50 caught, 44/50 flagged). Set B stays sealed."
 }

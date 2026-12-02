@@ -10,20 +10,20 @@ import matching
 import tailoring
 import workflow
 from session import (
-    CATALOG, JOBS, accepted_edits, base_resume, check_enabled, drafts, go, now, persist, profile, resume_bytes,
+    allowance, applications_left,
+    accepted_edits, catalog, open_job, base_resume, check_enabled, drafts, go, now, persist, profile, resume_bytes,
     resume_reference, state, store, suggestions,
 )
 from ui import diff, employer_line, heading, paper, steps
 
-LIMIT = matching.BEHAVIORS["limits"]["tailoring_per_month"]
 
 
 def start_draft(job_id):
     """Prepare the application with the best-fitting résumé. Nothing is sent."""
-    employer, job = JOBS[job_id]
+    employer, job = open_job(job_id)
     index, result = matching.best_resume(profile()["resumes"], profile()["fields"].get("graduation", ""), job)
     resume = profile()["resumes"][index]
-    draft = workflow.prepare_application(CATALOG, employer["id"], job, profile(), resume_reference(resume), now())
+    draft = workflow.prepare_application(catalog(), employer["id"], job, profile(), resume_reference(resume), now())
     draft.update(
         base_resume=resume["id"], recommended=resume["id"], match_score=result["score"], confirmations={},
         decisions={}, step="tailor", account=None,
@@ -38,10 +38,11 @@ def tailoring_allowed(job_id):
     current = state()
     if job_id in current.setdefault("tailored_jobs", set()):
         return True
+    limit = allowance()["tailoring"]
     try:
         used = store().usage_since("resume_tailoring", now() - timedelta(days=30))
         if job_id not in used:
-            if len(used) >= LIMIT:
+            if len(used) >= limit:
                 return False
             store().record_usage("resume_tailoring", workflow.VERSION, job_id)
     except accounts.AccountError:
@@ -53,7 +54,7 @@ def tailoring_allowed(job_id):
 
 def build_resume(draft):
     """Attach the original, or the tailored version made from accepted edits."""
-    employer, job = JOBS[draft["job_id"]]
+    employer, job = open_job(draft["job_id"])
     base, accepted = base_resume(draft), accepted_edits(draft)
     if accepted:
         draft["resume"] = resume_reference(
@@ -65,12 +66,13 @@ def build_resume(draft):
 
 def render():
     job_id = state()["job"]
-    employer, job = JOBS[job_id]
+    employer, job = open_job(job_id)
+    if job_id not in drafts() and applications_left() == 0:
+        at_cap(employer, job)
+        return
     draft = drafts().get(job_id) or start_draft(job_id)
     heading(job["title"], employer_line(employer, job))
     steps(0)
-    if state().get("notice"):
-        st.warning(state().pop("notice"))
 
     st.subheader("Your résumé for this role")
     resumes = profile()["resumes"]
@@ -95,17 +97,27 @@ def render():
         persist()
     allowed = tailoring_allowed(job_id)
     if allowed:
+        reword(draft, job)
         edits(draft, job)
     else:
         draft["decisions"] = {}
-        st.info(f"Résumé tailoring is limited to {LIMIT} roles every 30 days. Your original résumé will be used for this one.")
+        limit = allowance()["tailoring"]
+        st.info(
+            f"Résumé tailoring is limited to {limit} roles every 30 days. Your original résumé will be used for this one."
+            if limit else "Résumé tailoring is part of Pro, or comes with inviting a classmate (see Account). "
+            "Your original résumé will be used for this one."
+        )
 
     build_resume(draft)
     tailored = bool(draft["resume"].get("job_id"))
     with st.expander("See the tailored résumé" if tailored else "See the résumé that will be used"):
         paper(draft["resume"]["lines"])
         if tailored:
-            st.caption("Tailored versions are a plain, single-column document. Your original file doesn’t change, and this version is only for this role.")
+            st.caption(
+                ("This is your own document with the accepted edits, so its layout is kept. " if draft["resume"].get("kept_layout")
+                 else "This version is a plain, single-column document; upload your résumé as a DOCX to keep its layout. ")
+                + "Your original file doesn’t change, and this version is only for this role."
+            )
         st.download_button(
             f"Download {draft['resume']['name']}", resume_bytes(draft), file_name=draft["resume"]["name"],
             key=f"download:{job_id}:{draft['resume']['sha256'][:8]}",
@@ -124,6 +136,41 @@ def render():
             f"{len(pending)} {'suggestion hasn’t' if len(pending) == 1 else 'suggestions haven’t'} been decided. "
             "Undecided suggestions aren’t used."
         )
+
+
+def reword(draft, job):
+    """Ask Claude once per draft and résumé for bullet rewrites. Failures fall back to rules-only edits."""
+    import rewording
+
+    known = draft.get("rewrites") or {}
+    if not rewording.enabled() or known.get("resume") == draft["base_resume"]:
+        return
+    with st.spinner("Looking for bullets to reword for this role…"):
+        try:
+            items, spent = rewording.propose(base_resume(draft)["lines"], job)
+        except rewording.RewordError:
+            items, spent = [], 0.0
+            st.caption("AI rewording isn’t available right now, so only BrightSwipe’s own edits are shown.")
+    draft["rewrites"] = {"resume": draft["base_resume"], "items": items}
+    try:
+        store().record_usage("resume_rewording", workflow.VERSION, job["id"], cost_usd=spent)
+    except accounts.AccountError:
+        pass  # The cost view misses this one call; the edits still work.
+    persist()
+
+
+def at_cap(employer, job):
+    plan = allowance()
+    heading(job["title"], employer_line(employer, job))
+    st.warning(
+        f"You’ve used all {plan['applications']} applications in your {plan['name']} plan for the last 30 days, "
+        "so BrightSwipe can’t prepare a new one yet. Drafts you’ve already started still work."
+    )
+    with st.container(key="step-actions", horizontal=True):
+        if plan["plan"] == "free" and st.button("See Pro", type="primary"):
+            go("account")
+        if st.button("Back to roles", type="tertiary"):
+            go("feed")
 
 
 def edits(draft, job):

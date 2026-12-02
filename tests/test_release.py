@@ -35,7 +35,7 @@ def test_evals_catch_answers_reused_across_different_choices(monkeypatch):
 
 
 def test_evals_catch_missing_freshness(monkeypatch):
-    monkeypatch.setattr(workflow, "stale_reason", lambda confirmed_at, now: None)
+    monkeypatch.setattr(workflow, "stale_reason", lambda confirmed_at, now, email=None: None)
     assert not evals.passed("needs_answer_authorization", evals.run()[0]["needs_answer_authorization"])
 
 

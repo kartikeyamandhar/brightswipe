@@ -9,6 +9,7 @@ from matching import BEHAVIORS
 VERSION = BEHAVIORS["version"]
 FRESH_DAYS = BEHAVIORS["packages"]["saved_answers"]["settings"]["fresh_days"]
 TERMS = BEHAVIORS["packages"]["needs_answer"]["settings"]["terms"]
+SCHOOL_TERMS = BEHAVIORS["packages"]["needs_answer"]["settings"].get("school_terms", {})
 CONFIRM_WINDOW = timedelta(hours=24)
 FRESH_FIELDS = {"graduation", "location"}
 FRESH_TOPICS = {"Sponsorship", "Work authorization"}
@@ -31,8 +32,24 @@ def parse_time(text):
     return value if value.tzinfo else value.replace(tzinfo=timezone.utc)
 
 
-def term_start(now):
-    """The most recent term start on or before now. Dates are the sample calendar in behaviors.json."""
+def school_calendar(email):
+    """The registrar's term starts for this student's school, found by email domain, or None."""
+    host = (email or "").rsplit("@", 1)[-1].casefold()
+    for domain, dates in SCHOOL_TERMS.items():
+        if host == domain or host.endswith("." + domain):
+            return [datetime.fromisoformat(day).replace(tzinfo=timezone.utc) for day in dates]
+    return None
+
+
+def term_start(now, email=None):
+    """The most recent term start on or before now.
+
+    The student's school calendar is used while it covers now (up to a year past its last listed
+    term); otherwise the general dates in behaviors.json.
+    """
+    listed = school_calendar(email)
+    if listed and listed[0] <= now < listed[-1] + timedelta(days=365):
+        return max(start for start in listed if start <= now)
     starts = [
         datetime(year, int(term[:2]), int(term[3:]), tzinfo=timezone.utc)
         for year in (now.year - 1, now.year) for term in TERMS
@@ -40,7 +57,7 @@ def term_start(now):
     return max(start for start in starts if start <= now)
 
 
-def stale_reason(confirmed_at, now):
+def stale_reason(confirmed_at, now, email=None):
     """Why an answer must be reconfirmed, or None if it is still fresh."""
     if not confirmed_at:
         return "You haven’t confirmed this yet."
@@ -48,7 +65,7 @@ def stale_reason(confirmed_at, now):
     when = f"{confirmed:%b} {confirmed.day}, {confirmed.year}"
     if now - confirmed >= timedelta(days=FRESH_DAYS):
         return f"You last confirmed this on {when}, {FRESH_DAYS} or more days ago."
-    if confirmed < term_start(now):
+    if confirmed < term_start(now, email):
         return f"A new term has started since you confirmed this on {when}."
     return None
 
@@ -85,7 +102,7 @@ def _when(confirmed_at):
 
 def prepare_application(catalog, employer_id, job, profile, resume, now, *, started_at=None):
     """Fill only what the student already approved. Everything else needs an answer."""
-    answers = []
+    answers, email = [], profile["fields"].get("email")
     for key, label in catalog["profile_fields"].items():
         value = profile["fields"].get(key)
         confirmed_at = profile.get("confirmed", {}).get(key)
@@ -93,7 +110,7 @@ def prepare_application(catalog, employer_id, job, profile, resume, now, *, star
         if not value:
             reason = "Your profile has no answer for this."
         elif key in FRESH_FIELDS:
-            reason = stale_reason(confirmed_at, now)
+            reason = stale_reason(confirmed_at, now, email)
         answers.append({
             "id": key, "text": label, "type": "text", "required": True,
             "value": None if reason else value, "last_value": value if reason else None,
@@ -110,7 +127,7 @@ def prepare_application(catalog, employer_id, job, profile, resume, now, *, star
         value = match["value"] if match else None
         reason, last_value = None, None
         if value and needs_freshness(question):
-            reason = stale_reason(match.get("confirmed_at"), now)
+            reason = stale_reason(match.get("confirmed_at"), now, email)
             if reason:
                 last_value, value = value, None
         elif value:

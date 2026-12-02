@@ -7,7 +7,7 @@ import streamlit as st
 import accounts
 import workflow
 from session import (
-    JOBS, drafts, go, load_applications, now, persist, profile, resume_bytes, state, store,
+    applications_left, drafts, go, open_job, load_applications, now, persist, profile, resume_bytes, state, store,
 )
 from matching import is_open
 from ui import answers_list, employer_line, heading, label_tag, paper, steps
@@ -19,7 +19,7 @@ def render():
     draft = drafts().get(current["job"])
     if not draft:
         go("feed")
-    employer, job = JOBS[draft["job_id"]]
+    employer, job = open_job(draft["job_id"])
     if workflow.remaining_review(draft) or not account_ready(draft):
         draft["step"] = "answers"
         go("answers")
@@ -80,6 +80,9 @@ def submit(draft, employer, job):
     if not is_open(job, moment.date()):
         st.error("This role closed while you were reviewing, so nothing was sent.")
         return
+    if applications_left() == 0:
+        st.error("You’ve reached your plan’s applications for the last 30 days, so nothing was sent. See Account for Pro.")
+        return
     try:
         resume_bytes(draft)
     except ValueError:
@@ -97,6 +100,11 @@ def submit(draft, employer, job):
         return
     if created:
         workflow.learn_answers(profile(), draft, moment)
+        if not any(row["id"] != record["id"] for row in state()["applications"] or []):
+            try:
+                store().complete_referral(moment)  # A first application finishes an invite.
+            except accounts.AccountError:
+                pass
     drafts().pop(draft["job_id"], None)
     persist()
     try:

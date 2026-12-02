@@ -6,8 +6,9 @@ from html import escape
 import streamlit as st
 
 import accounts
+import plans
 import workflow
-from session import EMPLOYERS, now, persist, reset, state, store, workspace
+from session import allowance, employers, now, persist, reset, site_url, state, store, workspace
 from ui import day, heading
 
 
@@ -15,6 +16,9 @@ def render():
     current = state()
     account = current["account"]
     heading("Account", f"Signed in as {account['email']}")
+
+    plan_section(account)
+    invite_section(account)
 
     st.subheader("Employer accounts")
     records = workspace()["employer_accounts"]
@@ -37,8 +41,70 @@ def render():
         delete()
 
 
+def plan_section(account):
+    current = allowance(refresh=True)
+    st.subheader("Your plan")
+    used = plans.applications_in_window(state()["applications"], now())
+    if current["plan"] == "pilot":
+        st.caption(
+            f"BrightSwipe is free during the pilot. Applications aren’t capped, and résumé tailoring covers "
+            f"{current['tailoring']} roles every 30 days."
+        )
+        return
+    cap = current["applications"]
+    tailoring = f"{current['tailoring']} roles" if current["tailoring"] else "not included"
+    st.html(
+        f'<div class="app"><h2>{escape(current["name"])}</h2><p>{used} of {cap} applications used in the last 30 days. '
+        f'Résumé tailoring: {escape(tailoring)}'
+        + (f', including {current["bonus"]} from invites' if current["bonus"] else "") + ".</p></div>"
+    )
+    subscription = current["subscription"] or {}
+    if current["plan"] == "pro":
+        if subscription.get("current_period_end"):
+            st.caption(f"Renews or ends {day(workflow.parse_time(subscription['current_period_end']))}.")
+        if subscription.get("stripe_customer_id") and plans.checkout_ready():
+            try:
+                st.link_button("Manage billing", plans.portal_url(subscription["stripe_customer_id"], site_url()))
+            except plans.BillingError:
+                st.caption("Billing can’t be reached right now. Try again shortly.")
+        return
+    pro = plans.PLANS["pro"]
+    price = accounts.environ.get("BRIGHTSWIPE_PRO_PRICE")
+    st.caption(
+        f"Pro raises the cap to {pro['applications']} applications every 30 days and adds résumé tailoring for "
+        f"{pro['tailoring']} roles" + (f", for {price}" if price else "") + "."
+    )
+    if not plans.checkout_ready():
+        st.caption("Upgrading isn’t available here yet.")
+        return
+    if st.button("Upgrade to Pro", type="primary"):
+        try:
+            state()["checkout"] = plans.checkout_url(account, site_url())
+        except plans.BillingError:
+            st.error("BrightSwipe couldn’t open checkout. Try again shortly.")
+    if state().get("checkout"):
+        st.link_button("Continue to secure checkout", state()["checkout"], type="primary")
+
+
+def invite_section(account):
+    st.subheader("Invite classmates")
+    try:
+        code = store().referral_code()
+    except accounts.AccountError:
+        st.caption("Your invite link can’t be loaded right now.")
+        return
+    counts = allowance()["referrals"]
+    st.caption(
+        f"When a classmate signs up with your link and approves their first application, you both get "
+        f"{plans.REFERRAL_BONUS} more résumé tailorings every 30 days (up to {plans.MAX_REFERRALS} classmates)."
+    )
+    st.code(f"{site_url()}/?ref={code}", language=None)
+    if counts["invited"] or counts["completed"]:
+        st.caption(f"{counts['invited']} invited, {counts['completed']} finished a first application.")
+
+
 def employer_account(employer_id, record):
-    name = EMPLOYERS[employer_id]["name"] if employer_id in EMPLOYERS else employer_id
+    name = employers()[employer_id]["name"] if employer_id in employers() else employer_id
     text = {
         "active": f"Connected as {record['email']}", "waiting": "Waiting for you to confirm the verification email",
         "disconnected": "Disconnected. BrightSwipe will ask again before your next application here",

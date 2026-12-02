@@ -12,10 +12,10 @@ import workflow
 from store import DemoStore, SupabaseStore, empty_workspace
 
 ROOT = Path(__file__).resolve().parent
+# The sample catalog: fictional employers for the sample account and the evals. Its profile
+# fields and common questions are shared with live roles.
 CATALOG = json.loads((ROOT / "catalog.json").read_text(encoding="utf-8"))
 QUESTIONS = CATALOG["questions"]
-EMPLOYERS = {item["id"]: item for item in CATALOG["employers"] if item["active"]}
-JOBS = {job["id"]: (employer, job) for employer in EMPLOYERS.values() for job in employer["jobs"]}
 CHECK_RESULTS = json.loads((ROOT / "check_results.json").read_text(encoding="utf-8"))
 STATE = "brightswipe"
 ON_VERCEL = environ.get("VERCEL") == "1"
@@ -38,6 +38,49 @@ def state():
 def reset(page="welcome", **extra):
     st.session_state.clear()
     st.session_state[STATE] = {**new_state(page), **extra}
+
+
+def live_jobs():
+    """Which roles this visit sees, from BRIGHTSWIPE_JOBS.
+
+    live (default): signed-in students see live roles; the sample account keeps its fictional ones.
+    sample: everyone sees the fictional roles, for moderated sessions. live-all: the sample account sees live roles too.
+    """
+    account = state().get("account")
+    mode = environ.get("BRIGHTSWIPE_JOBS", "live")
+    if not account or mode == "sample":
+        return False
+    return mode == "live-all" or not account.get("demo")
+
+
+def catalog():
+    if live_jobs():
+        import job_boards
+
+        return job_boards.live_catalog(CATALOG)
+    return CATALOG
+
+
+_INDEX = {}
+
+
+def _index(source):
+    """Employers and roles by id, rebuilt only when the catalog changes."""
+    if _INDEX.get("source") is not source:
+        employers_by_id = {item["id"]: item for item in source["employers"] if item["active"]}
+        _INDEX.update(
+            source=source, employers=employers_by_id,
+            jobs={job["id"]: (employer, job) for employer in employers_by_id.values() for job in employer["jobs"]},
+        )
+    return _INDEX
+
+
+def employers():
+    return _index(catalog())["employers"]
+
+
+def jobs():
+    return _index(catalog())["jobs"]
 
 
 def demo_enabled():
@@ -80,15 +123,68 @@ def drafts():
 
 
 def persist(*, resumes_before=None):
-    """Save the workspace. Returns False, with a notice, if it could not be saved."""
+    """Save the workspace. Returns False, with a notice, if it could not be saved.
+
+    If another tab or device saved first, this visit reloads the saved version instead of
+    overwriting it, and says so.
+    """
+    current = state()
     try:
+        current["revision"] = store().save_workspace(workspace(), current.get("revision"))
         if resumes_before is not None:
             store().save_resumes(profile()["resumes"], resumes_before)
-        store().save_workspace(workspace())
+    except accounts.Conflict:
+        reload_workspace()
+        current["notice"] = (
+            "You changed BrightSwipe in another tab or device, so this page loaded that version. "
+            "Your last change here wasn’t saved. Make it again if you still want it."
+        )
+        st.rerun()
     except accounts.AccountError:
         st.toast("BrightSwipe couldn’t save your progress. It’s still here while this page stays open.")
         return False
     return True
+
+
+def allowance(refresh=False):
+    """This student's plan and 30-day allowances. Fetched once per visit; not kept if storage fails."""
+    import plans
+
+    current = state()
+    if refresh or "allowance" not in current:
+        try:
+            subscription, referrals = store().subscription(), store().referrals()
+        except accounts.AccountError:
+            return {**plans.allowance(None, 0), "subscription": None, "referrals": {"invited": 0, "completed": 0}}
+        current["allowance"] = {
+            **plans.allowance(subscription, referrals["completed"]), "subscription": subscription, "referrals": referrals,
+        }
+    return current["allowance"]
+
+
+def applications_left():
+    """How many more applications fit in the 30-day cap, or None for no cap."""
+    import plans
+
+    cap = allowance()["applications"]
+    return None if cap is None else max(0, cap - plans.applications_in_window(state()["applications"], now()))
+
+
+def site_url():
+    """The public address, for invite links and billing returns."""
+    if environ.get("BRIGHTSWIPE_SITE_URL"):
+        return environ["BRIGHTSWIPE_SITE_URL"].rstrip("/")
+    try:
+        url = st.context.url or ""
+    except AttributeError:
+        url = ""
+    return url.split("?", 1)[0].rstrip("/") or "http://127.0.0.1:8501"
+
+
+def reload_workspace():
+    place = store()
+    loaded = place.load_workspace()
+    state().update(workspace=loaded, revision=place.revision)
 
 
 def load_account(account):
@@ -102,13 +198,13 @@ def load_account(account):
     current = state()
     place = store(account)
     loaded, rows = place.load_workspace(), place.list_applications()
-    current.update(account=account, workspace=loaded, applications=rows)
+    current.update(account=account, workspace=loaded, applications=rows, revision=place.revision)
     confirm_arrivals(rows)
     done = completed_jobs()
     resumes = {item["id"] for item in profile()["resumes"]} if profile() else set()
     for job_id, draft in list(drafts().items()):
         if (
-            job_id not in JOBS or job_id in done or not is_open(JOBS[job_id][1], now().date())
+            job_id not in jobs() or job_id in done or not is_open(jobs()[job_id][1], now().date())
             or draft["base_resume"] not in resumes
         ):
             drafts().pop(job_id)
@@ -136,7 +232,20 @@ def confirm_arrivals(rows):
 
 
 def employer_of(job_id):
-    return JOBS[job_id][0] if job_id in JOBS else None
+    """The employer for a role, even after the role has closed and left the feed."""
+    if job_id in jobs():
+        return jobs()[job_id][0]
+    return next((item for key, item in employers().items() if job_id.startswith(f"{key}-")), None)
+
+
+def open_job(job_id):
+    """The employer and role for a screen, or back to the feed with a note if the role has closed."""
+    if job_id in jobs():
+        return jobs()[job_id]
+    drafts().pop(job_id, None)
+    persist()
+    state()["notice"] = "That role is no longer listed by the employer, so its draft was removed."
+    go("feed")
 
 
 def completed_jobs():
@@ -154,7 +263,7 @@ def resume_bytes(draft):
     base = base_resume(draft)
     if not draft["resume"].get("job_id"):
         return base["content"]
-    _, job = JOBS[draft["job_id"]]
+    _, job = jobs()[draft["job_id"]]
     accepted = accepted_edits(draft)
     built = tailoring.tailored_file(base, accepted, draft["confirmations"], employer_of(job["id"])["name"], job)
     if built["sha256"] != draft["resume"]["sha256"]:
@@ -165,7 +274,9 @@ def resume_bytes(draft):
 def suggestions(draft):
     import tailoring
 
-    return tailoring.suggest(base_resume(draft)["lines"], JOBS[draft["job_id"]][1], draft["confirmations"])
+    rewrites = draft.get("rewrites") or {}
+    proposed = rewrites.get("items") if rewrites.get("resume") == draft["base_resume"] else None
+    return tailoring.suggest(base_resume(draft)["lines"], jobs()[draft["job_id"]][1], draft["confirmations"], proposed)
 
 
 def accepted_edits(draft):

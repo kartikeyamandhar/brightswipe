@@ -8,10 +8,18 @@ suggested and again when the tailored file is written.
 import re
 
 from matching import BEHAVIORS, SKILLS, find_skills, resume_facts
-from resume import build_docx, digest, entries, parse
+from resume import BULLET, build_docx, digest, edit_docx, entries, parse
 
 MAX_CONFIRMATIONS = BEHAVIORS["packages"]["resume_tailoring"]["settings"]["max_confirmations"]
 _CONNECTORS = {"using", "and", "with"}
+# Small words a reworded bullet may add. None of them makes a claim on its own.
+_REWORD_WORDS = _CONNECTORS | {"in", "to", "for", "by", "the", "a", "an", "of", "on"}
+# Words that limit a claim. A rewrite that drops one makes the student sound bigger than the résumé does.
+_QUALIFIERS = {
+    "helped", "help", "helping", "assisted", "assist", "contributed", "contribute", "supported", "support",
+    "participated", "shadowed", "team", "group", "co-led", "co-founded", "co-authored", "part", "partially",
+    "learning", "learned", "coursework", "class", "course",
+}
 
 
 def _tokens(text):
@@ -57,7 +65,28 @@ def grounded(suggestion, items, confirmations):
         if skill not in find_skills(original, line["kind"] == "skills"):
             return False
         return set(_tokens(suggestion["after"])) - set(_tokens(original)) <= _alias_tokens([skill])
+    if suggestion["kind"] == "reword":
+        return _reword_grounded(original, suggestion, items, line)
     return False
+
+
+def _reword_grounded(original, suggestion, items, line):
+    """A model's rewrite of one bullet: same claims, only the bullet's own words plus named skills."""
+    if line["role"] != "bullet" or len(suggestion["sources"]) != 1:
+        return False
+    named = resume_facts([item["text"] for item in items])["named"]
+    skills = suggestion.get("skills") or []
+    if any(skill not in named for skill in skills):
+        return False
+    before, after = set(_tokens(original)), set(_tokens(suggestion["after"]))
+    if after - before - _alias_tokens(skills) - _REWORD_WORDS:
+        return False
+    if (before & _QUALIFIERS) - after:
+        return False
+    numbers = lambda text: sorted(re.findall(r"\d[\d,.]*%?", text))
+    if numbers(original) != numbers(suggestion["after"]):
+        return False
+    return 0 < len(suggestion["after"]) <= len(original) + 40 and suggestion["after"] != original
 
 
 def _parts(text):
@@ -191,14 +220,40 @@ def _confirm_suggestions(items, wanted, confirmations):
     return suggestions
 
 
-def suggest(lines, job, confirmations=None):
-    """Return grounded suggestions for this role, strongest change first."""
+def _reword_suggestions(items, wanted, rewrites):
+    """Turn a model's proposed rewrites into suggestions. `grounded` decides which survive."""
+    by_id = {item["id"]: item for item in items}
+    named = resume_facts([item["text"] for item in items])["named"]
+    suggestions = []
+    for rewrite in rewrites or []:
+        line = by_id.get(rewrite.get("line"))
+        after = str(rewrite.get("after") or "")
+        if line is None:
+            continue
+        bullet = BULLET.match(line["text"])
+        after = (bullet.group() if bullet else "") + BULLET.sub("", after).strip()  # Match the line's own bullet mark.
+        skills = [skill for skill in find_skills(after) if skill in wanted and skill in named]
+        suggestions.append({
+            "id": f"reword:{line['id']}", "kind": "reword", "line": line["id"], "skill": None, "skills": skills,
+            "title": "Lead with what this posting asks for" + (f": {', '.join(skills[:2])}" if skills else ""),
+            "why": "Reworded by AI from this line alone. BrightSwipe checked that it adds no new claim.",
+            "before": line["text"], "after": after, "sources": [_source(line)],
+        })
+    return suggestions
+
+
+def suggest(lines, job, confirmations=None, rewrites=None):
+    """Return grounded suggestions for this role, strongest change first.
+
+    `rewrites` are a model's proposed bullet rewrites; each is kept only if it passes `grounded`.
+    """
     confirmations = confirmations or {}
     wanted = [*job["required"], *job["preferred"]]
     items = parse(lines)
     candidates = [
         *_move_suggestions(items, wanted), *_confirm_suggestions(items, wanted, confirmations),
-        *_skill_order_suggestions(items, wanted), *_term_suggestions(items, wanted),
+        *_skill_order_suggestions(items, wanted), *_reword_suggestions(items, wanted, rewrites),
+        *_term_suggestions(items, wanted),
     ]
     return [item for item in candidates if grounded(item, items, confirmations)]
 
@@ -213,8 +268,8 @@ def apply(lines, accepted, confirmations=None):
     text = {item["id"]: item["text"] for item in items}
     # Later edits to the same line build on earlier ones; the skills reorder rewrites
     # the whole line, so it runs before wording edits.
-    for suggestion in sorted(accepted, key=lambda item: {"skills": 0, "term": 1, "confirm": 2, "move": 3}[item["kind"]]):
-        if suggestion["kind"] == "skills":
+    for suggestion in sorted(accepted, key=lambda item: {"skills": 0, "reword": 0, "term": 1, "confirm": 2, "move": 3}[item["kind"]]):
+        if suggestion["kind"] in {"skills", "reword"}:
             text[suggestion["line"]] = suggestion["after"]
         elif suggestion["kind"] == "term":
             form = find_skills(suggestion["before"], True)[suggestion["skill"]]
@@ -224,7 +279,9 @@ def apply(lines, accepted, confirmations=None):
     # Check the combined result too, since each edit was checked on its own.
     for item in items:
         edits = [edit for edit in accepted if edit.get("line") == item["id"]]
-        allowed = _alias_tokens([edit["skill"] for edit in edits if edit.get("skill")]) | _CONNECTORS
+        allowed = _alias_tokens(
+            [edit["skill"] for edit in edits if edit.get("skill")] + [skill for edit in edits for skill in edit.get("skills") or []]
+        ) | (_REWORD_WORDS if any(edit["kind"] == "reword" for edit in edits) else _CONNECTORS)
         if set(_tokens(text[item["id"]])) - set(_tokens(item["text"])) - (allowed if edits else set()):
             raise ValueError("The edited line could not be traced to the résumé.")
     order = [item["id"] for item in items]
@@ -240,10 +297,14 @@ def apply(lines, accepted, confirmations=None):
 def tailored_file(resume, accepted, confirmations, employer, job):
     """Build the version tied to one application. The original is never changed."""
     items = apply(resume["lines"], accepted, confirmations)
-    content = build_docx(items)
+    content, kept_layout = None, False
+    if resume.get("name", "").lower().endswith(".docx") and resume.get("content"):
+        content = edit_docx(resume["content"], parse(resume["lines"]), items)
+        kept_layout = content is not None
+    content = content or build_docx(items)
     stem = re.sub(r"[^A-Za-z0-9]+", "-", f"{resume['label']} {employer} {job['title']}").strip("-")
     return {
         "name": f"{stem[:80]}.docx", "label": f"{resume['label']}, tailored", "content": content,
         "sha256": digest(content), "job_id": job["id"], "edits": [item["title"] for item in accepted],
-        "lines": [{"text": item["text"], "role": item["role"]} for item in items],
+        "lines": [{"text": item["text"], "role": item["role"]} for item in items], "kept_layout": kept_layout,
     }

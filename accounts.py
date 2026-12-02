@@ -20,6 +20,13 @@ class AccountError(RuntimeError):
         super().__init__("The account or application service could not complete the request.")
 
 
+class Conflict(AccountError):
+    """Someone saved from another tab or device since this one loaded."""
+
+    def __init__(self):
+        super().__init__(409)
+
+
 def configured():
     needed = ("SUPABASE_URL", "SUPABASE_PUBLISHABLE_KEY", "SUPABASE_SECRET_KEY")
     url = urlsplit(environ.get("SUPABASE_URL", ""))

@@ -6,9 +6,22 @@
     "api/index.py": {
       "includeFiles": "{*.py,*.js,*.css,*.html,*.json,views/*.py,sample_resumes/*.pdf,.streamlit/config.toml}",
       "maxDuration": 300
+    },
+    "api/cron.py": {
+      "includeFiles": "{*.py,*.json}",
+      "maxDuration": 120
+    },
+    "api/stripe_webhook.py": {
+      "includeFiles": "{*.py,*.json}",
+      "maxDuration": 30
     }
   },
+  "crons": [
+    { "path": "/api/cron", "schedule": "*/30 * * * *" }
+  ],
   "rewrites": [
-    { "source": "/(.*)", "destination": "/api/index" }
+    { "source": "/api/cron", "destination": "/api/cron" },
+    { "source": "/api/stripe_webhook", "destination": "/api/stripe_webhook" },
+    { "source": "/((?!api/cron$|api/stripe_webhook$).*)", "destination": "/api/index" }
   ]
 }

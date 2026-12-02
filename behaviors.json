@@ -1,26 +1,69 @@
 {
-  "version": "1.0.0",
-  "released": "2026-11-30",
-  "note": "First release. Rules only, no language model. Two labels, work-authorization answers reused only word for word, and reconfirmation after 90 days or a new term, as decided after the Part 2 prototype review.",
+  "version": "1.1.0",
+  "released": "2026-12-02",
+  "note": "Résumé tailoring can reword bullets with Claude when ANTHROPIC_API_KEY is set; every rewrite passes the same grounding check, which now also keeps limiting words such as 'helped'. Postings that name no skills earn half credit for skills instead of full. Freshness uses each pilot school's registrar calendar where listed. Prompted by the move to live Greenhouse and Ashby roles and the PRD's bullet-rewording example.",
   "packages": {
     "match_score": {
-      "engine": "rules", "prompt": null, "model": null,
-      "settings": {"required": 60, "preferred": 15, "level": 15, "evidence": 10}
+      "engine": "rules",
+      "prompt": null,
+      "model": null,
+      "settings": {
+        "required": 60,
+        "preferred": 15,
+        "level": 15,
+        "evidence": 10
+      }
     },
     "saved_answers": {
-      "engine": "rules", "prompt": null, "model": null,
-      "settings": {"match": "same words, response type, and choices", "fresh_days": 90}
+      "engine": "rules",
+      "prompt": null,
+      "model": null,
+      "settings": {
+        "match": "same words, response type, and choices",
+        "fresh_days": 90
+      }
     },
     "needs_answer": {
-      "engine": "rules", "prompt": null, "model": null,
-      "settings": {"terms": ["01-04", "03-29", "06-21", "09-21"]}
+      "engine": "rules",
+      "prompt": null,
+      "model": null,
+      "settings": {
+        "terms": [
+          "01-04",
+          "03-29",
+          "06-21",
+          "09-21"
+        ],
+        "school_terms": {
+          "ucla.edu": [
+            "2026-09-21",
+            "2027-01-04",
+            "2027-03-29"
+          ]
+        },
+        "school_terms_note": "Term start dates by email domain, from each registrar. UCLA 2026-27: registrar annual calendar PDF (Fall Sep 21, Winter Jan 4, Spring instruction Mar 29; the Term Calendar page says Mar 24, so confirm). Add each pilot school before inviting its students. Other schools use the general dates in `terms`."
+      }
     },
     "resume_tailoring": {
-      "engine": "rules", "prompt": null, "model": null,
-      "settings": {"max_confirmations": 2}
+      "engine": "rules + model",
+      "prompt": "rewording.PROMPT",
+      "model": "claude-opus-5-5",
+      "settings": {
+        "max_confirmations": 2,
+        "max_rewrites": 3,
+        "effort": "low",
+        "max_tokens": 4000,
+        "expected_output_tokens": 900,
+        "price_per_million": [
+          4.0,
+          20.0
+        ]
+      }
     }
   },
-  "limits": {"tailoring_per_month": 25},
+  "limits": {
+    "tailoring_per_month": 25
+  },
   "bars": {
     "match_reason_true": 1.0,
     "match_top_role": 0.8,

@@ -5,7 +5,7 @@ from html import escape
 import streamlit as st
 
 import workflow
-from session import JOBS, drafts, go, now, persist, state, workspace
+from session import drafts, open_job, go, now, persist, state, workspace
 from ui import employer_line, heading, label_tag, question_input, steps
 
 
@@ -14,9 +14,14 @@ def render():
     draft = drafts().get(current["job"])
     if not draft:
         go("feed")
-    employer, job = JOBS[draft["job_id"]]
+    employer, job = open_job(draft["job_id"])
     heading(job["title"], employer_line(employer, job))
     steps(1)
+    if job.get("form_source") == "standard":
+        st.caption(
+            f"{employer['name']} posts on Ashby, which doesn’t publish its application questions, so these are BrightSwipe’s "
+            "standard questions. The employer’s real form may ask more."
+        )
 
     answers = [item for item in draft["answers"] if item["id"] != "email"]
     sensitive = [item for item in answers if item.get("sensitive")]

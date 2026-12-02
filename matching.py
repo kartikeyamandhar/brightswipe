@@ -93,7 +93,8 @@ def score_resume(facts, graduation, job):
                 "line": ids[0], "evidence": by_id[ids[0]]["text"],
             })
         matched = sum(1 for item in have if item["group"] == group)
-        earned[group] = matched / len(wanted) if wanted else 1.0
+        # A posting that names no skills at all can't show a fit, so it earns half, not full, credit.
+        earned[group] = matched / len(wanted) if wanted else 1.0 if job["required"] or job["preferred"] else 0.5
     level, _ = _level(graduation, job.get("grad_window"))
     level_value = {"fits": 1.0, "open": 1.0, "unknown": 0.5, "outside": 0.0}[level]
     evidence = shown / len(have) if have else 0.0
@@ -134,6 +135,8 @@ def reason(result, job, graduation):
             f"It asks for graduation between {month_label(low)} and {month_label(high)}; "
             f"your profile says {month_label(graduation)}."
         )
+    if not job["required"] and not job["preferred"]:
+        parts.append("The posting doesn’t name specific skills, so skills count for half.")
     return " ".join(parts) or "BrightSwipe found no listed skills in your résumé for this role."
 
 

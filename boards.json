@@ -1,0 +1,33 @@
+{
+  "note": "Public job boards BrightSwipe reads. Add or remove a company by its board name: the part after boards.greenhouse.io/ or jobs.ashbyhq.com/. Only US software engineering internships and new-grad roles are kept.",
+  "refresh_minutes": 30,
+  "boards": [
+    {"source": "greenhouse", "board": "stripe", "name": "Stripe"},
+    {"source": "greenhouse", "board": "airbnb", "name": "Airbnb"},
+    {"source": "greenhouse", "board": "databricks", "name": "Databricks"},
+    {"source": "greenhouse", "board": "robinhood", "name": "Robinhood"},
+    {"source": "greenhouse", "board": "figma", "name": "Figma"},
+    {"source": "greenhouse", "board": "cloudflare", "name": "Cloudflare"},
+    {"source": "greenhouse", "board": "pinterest", "name": "Pinterest"},
+    {"source": "greenhouse", "board": "coinbase", "name": "Coinbase"},
+    {"source": "greenhouse", "board": "gusto", "name": "Gusto"},
+    {"source": "greenhouse", "board": "roblox", "name": "Roblox"},
+    {"source": "greenhouse", "board": "brex", "name": "Brex"},
+    {"source": "greenhouse", "board": "scaleai", "name": "Scale AI"},
+    {"source": "greenhouse", "board": "affirm", "name": "Affirm"},
+    {"source": "greenhouse", "board": "datadog", "name": "Datadog"},
+    {"source": "greenhouse", "board": "mongodb", "name": "MongoDB"},
+    {"source": "greenhouse", "board": "twitch", "name": "Twitch"},
+    {"source": "greenhouse", "board": "verkada", "name": "Verkada"},
+    {"source": "greenhouse", "board": "waymo", "name": "Waymo"},
+    {"source": "greenhouse", "board": "doordashusa", "name": "DoorDash"},
+    {"source": "ashby", "board": "ramp", "name": "Ramp"},
+    {"source": "ashby", "board": "notion", "name": "Notion"},
+    {"source": "ashby", "board": "perplexity", "name": "Perplexity"},
+    {"source": "ashby", "board": "sentry", "name": "Sentry"},
+    {"source": "ashby", "board": "snowflake", "name": "Snowflake"},
+    {"source": "ashby", "board": "quora", "name": "Quora"},
+    {"source": "ashby", "board": "decagon", "name": "Decagon"},
+    {"source": "ashby", "board": "sierra", "name": "Sierra"}
+  ]
+}
